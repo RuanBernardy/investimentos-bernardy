@@ -1,94 +1,99 @@
 {
-  "updatedAt": "2026-11-29T18:59:27.125Z",
+  "updatedAt": "2026-11-30T23:54:50.949Z",
   "quotes": {
     "MXRF11": {
       "price": 8.96,
-      "change": 3.11,
-      "time": "2026-11-29T06:59:39.000Z"
+      "change": 0,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "HGLG11": {
-      "price": 146.3,
-      "change": 0.92,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 147.1,
+      "change": 0.55,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "LVBI11": {
-      "price": 104,
-      "change": 1.45,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 104.69,
+      "change": 0.66,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "TRXF11": {
-      "price": 57.07,
-      "change": 4.99,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 57,
+      "change": -0.12,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "XPML11": {
-      "price": 90.25,
-      "change": 5.56,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 90.16,
+      "change": -0.1,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "KNCR11": {
-      "price": 103.9,
-      "change": 0.14,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 104.61,
+      "change": 0.68,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "BTLG11": {
-      "price": 97.8,
-      "change": 1.35,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 98,
+      "change": 0.2,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "KNRI11": {
-      "price": 151.72,
-      "change": 1.15,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 154,
+      "change": 1.5,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "RZTR11": {
-      "price": 69,
-      "change": 5.34,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 70.16,
+      "change": 1.68,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "EGIE3": {
-      "price": 26.45,
-      "change": -0.41,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 27.05,
+      "change": 2.27,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "ALUP11": {
-      "price": 34.54,
-      "change": -1.31,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 34.89,
+      "change": 1.01,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "BBSE3": {
-      "price": 37.34,
-      "change": -0.59,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 38.16,
+      "change": 2.2,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "ITUB4": {
-      "price": 42.73,
-      "change": 0.4,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 43.82,
+      "change": 2.55,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "CMIG4": {
-      "price": 11.32,
-      "change": 0.27,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 11.47,
+      "change": 1.33,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "WEGE3": {
-      "price": 49.87,
-      "change": -2.9,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 50.43,
+      "change": 1.12,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "ITSA4": {
-      "price": 14.09,
-      "change": 0.71,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 14.45,
+      "change": 2.56,
+      "time": "2026-11-30T22:55:20.000Z"
     },
     "PSSA3": {
-      "price": 43.65,
-      "change": 1.37,
-      "time": "2026-11-29T06:59:39.000Z"
+      "price": 45.5,
+      "change": 4.24,
+      "time": "2026-11-30T22:55:20.000Z"
     }
   },
   "dividends": {
     "MXRF11": [
+      {
+        "rate": 0.095,
+        "paymentDate": "2026-12-14",
+        "label": "RENDIMENTO"
+      },
       {
         "rate": 0.095,
         "paymentDate": "2026-11-16",
@@ -158,6 +163,11 @@
     "HGLG11": [
       {
         "rate": 1.17,
+        "paymentDate": "2026-12-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.17,
         "paymentDate": "2026-11-16",
         "label": "RENDIMENTO"
       },
@@ -221,6 +231,6766 @@
         "paymentDate": "2025-11-14",
         "label": "RENDIMENTO"
       }
+    ],
+    "KNRI11": [
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-12-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-11-16",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-10-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-09-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-08-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.38,
+        "paymentDate": "2026-07-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-06-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-05-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-04-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-03-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.88,
+        "paymentDate": "2026-02-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.25,
+        "paymentDate": "2026-01-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2025-12-12",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2025-11-14",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "TRXF11": [
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-12-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-11-16",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-10-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-09-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-08-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.5,
+        "paymentDate": "2026-07-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-06-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-05-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-04-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-03-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2026-02-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-01-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2025-12-12",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.93,
+        "paymentDate": "2025-11-14",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "KNCR11": [
+      {
+        "rate": 1,
+        "paymentDate": "2026-12-11",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-11-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.13,
+        "paymentDate": "2026-10-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.15,
+        "paymentDate": "2026-09-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.25,
+        "paymentDate": "2026-08-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-07-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-06-12",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.1,
+        "paymentDate": "2026-05-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.15,
+        "paymentDate": "2026-04-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-03-12",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.2,
+        "paymentDate": "2026-02-12",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.3,
+        "paymentDate": "2026-01-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.11,
+        "paymentDate": "2025-12-11",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.33,
+        "paymentDate": "2025-11-13",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "RZTR11": [
+      {
+        "rate": 0.85,
+        "paymentDate": "2026-12-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.85,
+        "paymentDate": "2026-11-09",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.85,
+        "paymentDate": "2026-10-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.85,
+        "paymentDate": "2026-09-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.9,
+        "paymentDate": "2026-08-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.9,
+        "paymentDate": "2026-07-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-06-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-05-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-04-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-03-06",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-02-06",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2026-01-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2025-12-05",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1,
+        "paymentDate": "2025-11-07",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "LVBI11": [
+      {
+        "rate": 1,
+        "paymentDate": "2026-12-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-11-09",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-10-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-09-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-08-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-07-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-06-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-05-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-04-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-03-06",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-02-06",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-01-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2025-12-05",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2025-11-07",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "BTLG11": [
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-11-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-10-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-09-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-08-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-07-24",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-06-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-05-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-04-24",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-03-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-02-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.79,
+        "paymentDate": "2026-01-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.79,
+        "paymentDate": "2025-12-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.79,
+        "paymentDate": "2025-11-25",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "XPML11": [
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-11-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-10-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-09-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-08-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-07-24",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-06-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-05-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-04-24",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-03-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-02-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2026-01-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2025-12-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.92,
+        "paymentDate": "2025-11-25",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "EGIE3": [
+      {
+        "rate": 0.48828975686,
+        "paymentDate": "2026-05-20",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.08754276626,
+        "paymentDate": "2026-05-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.629594249264,
+        "paymentDate": "2025-12-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.626058108714,
+        "paymentDate": "2025-12-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.81660463625,
+        "paymentDate": "2025-05-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.218856915643,
+        "paymentDate": "2025-02-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.870573738879,
+        "paymentDate": "2024-07-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.126937011071,
+        "paymentDate": "2024-07-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.671627712607,
+        "paymentDate": "2023-12-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.27388624014,
+        "paymentDate": "2023-09-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.175085532521,
+        "paymentDate": "2023-07-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.413914806214,
+        "paymentDate": "2022-12-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.505895874286,
+        "paymentDate": "2022-12-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.481308105714,
+        "paymentDate": "2022-07-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.559108862857,
+        "paymentDate": "2022-03-17",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.052525659786,
+        "paymentDate": "2022-03-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.691165817786,
+        "paymentDate": "2021-11-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.5336555255,
+        "paymentDate": "2021-07-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.153199840929,
+        "paymentDate": "2021-04-05",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.485400236786,
+        "paymentDate": "2021-01-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.593266956071,
+        "paymentDate": "2021-01-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.309901392571,
+        "paymentDate": "2020-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.782106994214,
+        "paymentDate": "2020-01-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.0671478,
+        "paymentDate": "2019-09-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.714285714286,
+        "paymentDate": "2019-09-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.347544782071,
+        "paymentDate": "2019-03-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.254090528,
+        "paymentDate": "2019-01-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.696792610571,
+        "paymentDate": "2018-06-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.4645238035,
+        "paymentDate": "2018-03-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.02744329914,
+        "paymentDate": "2018-01-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.4482678065,
+        "paymentDate": "2017-06-21",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.473278080071,
+        "paymentDate": "2017-02-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.706028856143,
+        "paymentDate": "2016-10-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.229251897071,
+        "paymentDate": "2016-05-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.343605357571,
+        "paymentDate": "2016-02-24",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.340625934357,
+        "paymentDate": "2015-09-24",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.415952870429,
+        "paymentDate": "2014-11-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.5053274075,
+        "paymentDate": "2014-09-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.267880864786,
+        "paymentDate": "2014-02-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.839937907643,
+        "paymentDate": "2013-09-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.3022414005,
+        "paymentDate": "2013-05-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.630778866714,
+        "paymentDate": "2013-03-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.759169780357,
+        "paymentDate": "2012-09-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.27793734,
+        "paymentDate": "2012-02-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.720054565786,
+        "paymentDate": "2011-10-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.212291208214,
+        "paymentDate": "2011-05-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.3130749935,
+        "paymentDate": "2010-10-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.089635715286,
+        "paymentDate": "2010-05-20",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.380817801857,
+        "paymentDate": "2009-08-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.192594085786,
+        "paymentDate": "2009-05-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.635011951286,
+        "paymentDate": "2008-10-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.500392838,
+        "paymentDate": "2008-05-20",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.096297042857,
+        "paymentDate": "2008-05-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.394015304,
+        "paymentDate": "2007-10-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.096297042857,
+        "paymentDate": "2007-10-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.430259977571,
+        "paymentDate": "2007-05-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.108334285714,
+        "paymentDate": "2007-05-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.124748571429,
+        "paymentDate": "2006-10-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.354547857143,
+        "paymentDate": "2006-10-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.504892857143,
+        "paymentDate": "2006-05-05",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.043442857143,
+        "paymentDate": "2006-04-19",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.133502857143,
+        "paymentDate": "2005-11-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.154294285714,
+        "paymentDate": "2005-11-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16086,
+        "paymentDate": "2005-11-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.120367857143,
+        "paymentDate": "2005-07-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.366620714286,
+        "paymentDate": "2005-04-20",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.279036428571,
+        "paymentDate": "2005-04-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.281553571429,
+        "paymentDate": "2004-04-20",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.157573571429,
+        "paymentDate": "2004-04-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.098483571429,
+        "paymentDate": "2004-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.201736428571,
+        "paymentDate": "2003-04-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.018199706143,
+        "paymentDate": "2002-05-13",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.029358865143,
+        "paymentDate": "2002-04-18",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.057814877357,
+        "paymentDate": "2002-04-18",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.54420747574,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.188305495143,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.244025460929,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.566119244286,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.1731919885,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.240742607214,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 7.14286e-7,
+        "paymentDate": "",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "ALUP11": [
+      {
+        "rate": 0.21,
+        "paymentDate": "2027-01-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.21,
+        "paymentDate": "2026-10-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.21,
+        "paymentDate": "2026-07-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.03,
+        "paymentDate": "2026-06-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.33,
+        "paymentDate": "2026-02-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.3,
+        "paymentDate": "2026-01-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.21,
+        "paymentDate": "2025-10-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.21,
+        "paymentDate": "2025-07-08",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.230769230769,
+        "paymentDate": "2025-06-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.230769230769,
+        "paymentDate": "2025-01-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.173076923077,
+        "paymentDate": "2024-10-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.201923076923,
+        "paymentDate": "2024-07-08",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2024-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.115384615385,
+        "paymentDate": "2024-01-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.115384615385,
+        "paymentDate": "2023-10-05",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.115384615385,
+        "paymentDate": "2023-07-05",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.38461538462,
+        "paymentDate": "2023-05-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.317307692308,
+        "paymentDate": "2022-11-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.432692307692,
+        "paymentDate": "2022-08-31",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.432692307692,
+        "paymentDate": "2022-05-31",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.230769230769,
+        "paymentDate": "2021-11-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.288461538462,
+        "paymentDate": "2021-08-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.288461538462,
+        "paymentDate": "2021-05-31",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.346153846154,
+        "paymentDate": "2020-11-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.317307692308,
+        "paymentDate": "2020-06-17",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.432692307692,
+        "paymentDate": "2019-07-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.173076923077,
+        "paymentDate": "2018-12-19",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.317307692308,
+        "paymentDate": "2018-06-20",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.201923076923,
+        "paymentDate": "2018-02-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.197109800584,
+        "paymentDate": "2017-07-24",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.295664700875,
+        "paymentDate": "2017-06-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.461538461538,
+        "paymentDate": "2016-07-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.15384615385,
+        "paymentDate": "2015-05-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.461538461538,
+        "paymentDate": "2014-10-17",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.721153846154,
+        "paymentDate": "2014-05-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.894230769231,
+        "paymentDate": "2014-05-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.346153846154,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      }
+    ],
+    "BBSE3": [
+      {
+        "rate": 1.98328466981,
+        "paymentDate": "2026-09-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 2.54996501627,
+        "paymentDate": "2026-03-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.05684162552,
+        "paymentDate": "2026-03-02",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.9420951555,
+        "paymentDate": "2025-08-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.04783204654,
+        "paymentDate": "2025-03-06",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 2.27232921286,
+        "paymentDate": "2025-03-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.39090855697,
+        "paymentDate": "2024-08-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.24187556069,
+        "paymentDate": "2024-02-22",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.01941294557,
+        "paymentDate": "2024-02-22",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.60763676191,
+        "paymentDate": "2023-08-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.03870357341,
+        "paymentDate": "2023-03-01",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 1.83987360636,
+        "paymentDate": "2023-03-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.0360445282,
+        "paymentDate": "2022-08-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.93004838205,
+        "paymentDate": "2022-02-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.52087499717,
+        "paymentDate": "2021-08-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.47612143422,
+        "paymentDate": "2021-02-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.875255324,
+        "paymentDate": "2020-08-24",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.352298117,
+        "paymentDate": "2020-04-30",
+        "label": "REST CAP DIN"
+      },
+      {
+        "rate": 1.910841223,
+        "paymentDate": "2020-02-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.898819266,
+        "paymentDate": "2019-08-21",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006701098,
+        "paymentDate": "2019-02-26",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.683892528,
+        "paymentDate": "2019-02-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.67719143,
+        "paymentDate": "2019-02-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.352301189,
+        "paymentDate": "2019-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.78804379,
+        "paymentDate": "2018-08-21",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.957634719,
+        "paymentDate": "2018-03-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.791637498,
+        "paymentDate": "2017-08-22",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.85303058,
+        "paymentDate": "2017-03-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.8321572499,
+        "paymentDate": "2016-08-24",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.819149218,
+        "paymentDate": "2016-08-24",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.016950573,
+        "paymentDate": "2016-08-24",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.837774669,
+        "paymentDate": "2016-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.8838,
+        "paymentDate": "2015-08-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.865729214,
+        "paymentDate": "2015-08-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.018039855,
+        "paymentDate": "2015-08-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.013479373,
+        "paymentDate": "2015-02-26",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.7985,
+        "paymentDate": "2015-02-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.785018243,
+        "paymentDate": "2015-02-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.6086,
+        "paymentDate": "2014-08-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.010896015,
+        "paymentDate": "2014-08-29",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.597661398,
+        "paymentDate": "2014-08-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.009073041,
+        "paymentDate": "2014-02-26",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.5897,
+        "paymentDate": "2014-02-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.580577043,
+        "paymentDate": "2014-02-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.4148,
+        "paymentDate": "2013-08-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.4089240635,
+        "paymentDate": "2013-08-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.0058639053,
+        "paymentDate": "2013-08-30",
+        "label": "RENDIMENTO"
+      }
+    ],
+    "ITUB4": [
+      {
+        "rate": 0.018182,
+        "paymentDate": "2028-01-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-12-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-11-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-10-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-09-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-08-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-06-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-05-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-03-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-02-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2027-01-04",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-12-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-11-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-10-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-09-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.36188,
+        "paymentDate": "2026-08-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.34888,
+        "paymentDate": "2026-08-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-08-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-06-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-05-04",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.358980582524,
+        "paymentDate": "2026-03-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-03-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018182,
+        "paymentDate": "2026-02-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2026-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.81380873786,
+        "paymentDate": "2025-12-19",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-12-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-11-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-10-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-09-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.352815533981,
+        "paymentDate": "2025-08-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.324368932039,
+        "paymentDate": "2025-08-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-08-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-06-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01713592233,
+        "paymentDate": "2025-05-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2025-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.294298323036,
+        "paymentDate": "2025-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.10408649603,
+        "paymentDate": "2025-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.274104148279,
+        "paymentDate": "2025-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.240935569285,
+        "paymentDate": "2025-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2025-03-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2025-02-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2025-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-12-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-11-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-10-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-09-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.221535745808,
+        "paymentDate": "2024-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.213415710503,
+        "paymentDate": "2024-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-08-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-06-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-05-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.993049426302,
+        "paymentDate": "2024-03-08",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.218217122683,
+        "paymentDate": "2024-03-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237687555163,
+        "paymentDate": "2024-03-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-03-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-02-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2024-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-12-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-11-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-10-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-09-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.235039717564,
+        "paymentDate": "2023-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.231244483672,
+        "paymentDate": "2023-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-08-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-07-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-06-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-05-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-04-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.429108561342,
+        "paymentDate": "2023-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-03-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-02-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2023-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-12-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-11-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-10-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-09-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.270520741395,
+        "paymentDate": "2022-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-08-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-06-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-05-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012056487202,
+        "paymentDate": "2022-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.233496028244,
+        "paymentDate": "2022-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-03-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-02-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2022-01-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015578111209,
+        "paymentDate": "2021-12-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-11-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-09-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.091650485437,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.043018534863,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.049849955869,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.044695498676,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-08-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-06-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-05-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.044642541924,
+        "paymentDate": "2021-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.085090026478,
+        "paymentDate": "2021-03-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.04427184466,
+        "paymentDate": "2021-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.056451897617,
+        "paymentDate": "2021-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-03-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-02-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2021-01-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-12-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-11-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-09-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.046690203001,
+        "paymentDate": "2020-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-08-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-06-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-05-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.462047661077,
+        "paymentDate": "2020-03-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.426478375993,
+        "paymentDate": "2020-03-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.033150926743,
+        "paymentDate": "2020-03-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-03-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-02-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2020-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-12-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-11-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-09-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.694527802295,
+        "paymentDate": "2019-08-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-08-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-06-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-05-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.927360988526,
+        "paymentDate": "2019-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.661429832304,
+        "paymentDate": "2019-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.009355692851,
+        "paymentDate": "2019-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-03-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-02-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013239187997,
+        "paymentDate": "2019-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-12-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-11-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-09-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.367166813769,
+        "paymentDate": "2018-08-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.073668726096,
+        "paymentDate": "2018-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-08-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-07-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-06-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-05-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-04-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.675963518682,
+        "paymentDate": "2018-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.567107972933,
+        "paymentDate": "2018-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.076728449544,
+        "paymentDate": "2018-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.085025007355,
+        "paymentDate": "2018-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-03-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-02-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2018-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-12-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-11-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-10-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-09-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.234774933804,
+        "paymentDate": "2017-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-08-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-07-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-06-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-05-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-04-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.456251838776,
+        "paymentDate": "2017-03-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.277375698735,
+        "paymentDate": "2017-03-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-03-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-02-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2017-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008826125331,
+        "paymentDate": "2016-12-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-11-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-10-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-09-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.213431758004,
+        "paymentDate": "2016-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-08-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-06-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-05-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "2016-03-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.105913503972,
+        "paymentDate": "2016-02-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.244135975822,
+        "paymentDate": "2016-02-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.111797587526,
+        "paymentDate": "2016-02-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.185081173607,
+        "paymentDate": "2015-08-24",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.261622888599,
+        "paymentDate": "2015-02-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.148949982858,
+        "paymentDate": "2015-02-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.158315887755,
+        "paymentDate": "2014-08-24",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.231473038983,
+        "paymentDate": "2014-02-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.09000746894,
+        "paymentDate": "2014-02-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.122632966031,
+        "paymentDate": "2013-08-21",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.153683051092,
+        "paymentDate": "2013-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.125389937084,
+        "paymentDate": "2013-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.111484514574,
+        "paymentDate": "2012-08-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.167347339108,
+        "paymentDate": "2012-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.115744557308,
+        "paymentDate": "2012-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.108751656971,
+        "paymentDate": "2011-08-22",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.086406527157,
+        "paymentDate": "2011-03-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.153441916598,
+        "paymentDate": "2011-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.099066088113,
+        "paymentDate": "2010-08-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.15448683274,
+        "paymentDate": "2010-03-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.07137581034,
+        "paymentDate": "2010-03-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.073071058907,
+        "paymentDate": "2009-08-31",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008023750301,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.007294318455,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006631198596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00602836236,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004822689888,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.079209027855,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.028132357679,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.142360690515,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.05480329418,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.255748706173,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.025574870617,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004384263534,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.12166331308,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.030689844741,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.44573345933,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.050053675351,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.060648978893,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.303244894463,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008768527069,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007672461185,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007672461185,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.120567247196,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007672461185,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007672461185,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007672461185,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.076724611852,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.00838061291,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.076724611852,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.076724611852,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.076724611852,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.27874353087,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.72813054314,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.745324800848,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.062110400071,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.321512659189,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 2.09713939062,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.569954259472,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047496188289,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.869545600989,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.04126258942,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.387276612205,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036535529453,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.840317177426,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.03395548353,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.387276612205,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.211906070829,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.07511641101,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.32881976508,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031055200035,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.27143642498,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.2740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 2.81323576791,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.2740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.2740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.2740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.2740164709,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 5.60455021814,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 2.12636781418,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 2.1921317672,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 4.36234221673,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.7573589667,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237480941447,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 1.40661788395,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.193638306103,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.193638306103,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.19836536607,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.16440988254,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.22759378963,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.131527906032,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.131527906032,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      }
+    ],
+    "CMIG4": [
+      {
+        "rate": 0.03495670057,
+        "paymentDate": "2027-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.11020257159,
+        "paymentDate": "2027-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.11500002917,
+        "paymentDate": "2027-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.03495670057,
+        "paymentDate": "2027-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.11020257159,
+        "paymentDate": "2027-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.11500002917,
+        "paymentDate": "2027-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.11817794282,
+        "paymentDate": "2026-12-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.11840131614,
+        "paymentDate": "2026-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.10569805115,
+        "paymentDate": "2026-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.10430345358,
+        "paymentDate": "2026-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.09455892373,
+        "paymentDate": "2026-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.11817794282,
+        "paymentDate": "2026-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.11840131614,
+        "paymentDate": "2026-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.10569805115,
+        "paymentDate": "2026-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.10430345358,
+        "paymentDate": "2026-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.09455892373,
+        "paymentDate": "2026-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.1458748316,
+        "paymentDate": "2025-12-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.3294059034,
+        "paymentDate": "2025-12-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.09790375563,
+        "paymentDate": "2025-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.08260111039,
+        "paymentDate": "2025-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.07510604422,
+        "paymentDate": "2025-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.067525334177,
+        "paymentDate": "2025-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.3294059034,
+        "paymentDate": "2025-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.09790375563,
+        "paymentDate": "2025-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.08260111039,
+        "paymentDate": "2025-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.07510604422,
+        "paymentDate": "2025-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.067525334177,
+        "paymentDate": "2025-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.093180231523,
+        "paymentDate": "2024-12-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.231161844438,
+        "paymentDate": "2024-12-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.073054959862,
+        "paymentDate": "2024-12-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.074579771139,
+        "paymentDate": "2024-12-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.074147706323,
+        "paymentDate": "2024-12-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.4963597647,
+        "paymentDate": "2024-08-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.093180231523,
+        "paymentDate": "2024-06-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.231161844438,
+        "paymentDate": "2024-06-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.073054959862,
+        "paymentDate": "2024-06-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.074579771139,
+        "paymentDate": "2024-06-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.074147706323,
+        "paymentDate": "2024-06-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.043488407723,
+        "paymentDate": "2023-12-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.090103342739,
+        "paymentDate": "2023-12-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.069669927762,
+        "paymentDate": "2023-12-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.082415490362,
+        "paymentDate": "2023-12-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.061698576539,
+        "paymentDate": "2023-12-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.043488407723,
+        "paymentDate": "2023-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.090103342739,
+        "paymentDate": "2023-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.069669927762,
+        "paymentDate": "2023-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.082415490362,
+        "paymentDate": "2023-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.061698576539,
+        "paymentDate": "2023-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.229776125908,
+        "paymentDate": "2022-12-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.111337091392,
+        "paymentDate": "2022-12-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.217057794577,
+        "paymentDate": "2022-12-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.229776125908,
+        "paymentDate": "2022-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.217057794577,
+        "paymentDate": "2022-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.235267744208,
+        "paymentDate": "2021-12-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.109820562469,
+        "paymentDate": "2021-12-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.03040099725,
+        "paymentDate": "2021-12-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.235267744208,
+        "paymentDate": "2021-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.109820562469,
+        "paymentDate": "2021-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.03040099725,
+        "paymentDate": "2021-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.192114106538,
+        "paymentDate": "2020-12-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.211009477754,
+        "paymentDate": "2020-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.055389988077,
+        "paymentDate": "2019-12-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.346767700769,
+        "paymentDate": "2019-12-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.055389988077,
+        "paymentDate": "2019-12-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.384837555385,
+        "paymentDate": "2018-12-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.093676753846,
+        "paymentDate": "2017-12-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.116153588462,
+        "paymentDate": "2017-12-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.093676753462,
+        "paymentDate": "2017-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.116153588462,
+        "paymentDate": "2017-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.265299686923,
+        "paymentDate": "2016-12-20",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.061133467692,
+        "paymentDate": "2016-12-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.061133467692,
+        "paymentDate": "2016-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.346820554615,
+        "paymentDate": "2015-12-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.672468144615,
+        "paymentDate": "2014-12-19",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.369246144615,
+        "paymentDate": "2014-09-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.672468144615,
+        "paymentDate": "2014-07-08",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.686230769231,
+        "paymentDate": "2014-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.426198499231,
+        "paymentDate": "2013-12-19",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.36086396,
+        "paymentDate": "2013-10-31",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.08259188077,
+        "paymentDate": "2013-01-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.958544894615,
+        "paymentDate": "2011-12-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.673076923077,
+        "paymentDate": "2011-06-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 1.01492988846,
+        "paymentDate": "2010-12-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.577253667692,
+        "paymentDate": "2010-06-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.686349513077,
+        "paymentDate": "2008-06-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.181529031577,
+        "paymentDate": "2006-08-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 2.12851688,
+        "paymentDate": "2006-01-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.432822692308,
+        "paymentDate": "2005-12-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.094917115385,
+        "paymentDate": "2005-12-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.237292692308,
+        "paymentDate": "2005-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.169230769231,
+        "paymentDate": "2004-12-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.237292692308,
+        "paymentDate": "2004-12-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.355939230769,
+        "paymentDate": "2004-12-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.23729285,
+        "paymentDate": "2003-12-22",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.284751419231,
+        "paymentDate": "2003-12-22",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.270191812515,
+        "paymentDate": "2002-09-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.249260411462,
+        "paymentDate": "2002-09-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.234740387485,
+        "paymentDate": "2001-09-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.217800359531,
+        "paymentDate": "2001-09-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.452488692308,
+        "paymentDate": "2000-11-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.193600307692,
+        "paymentDate": "1999-05-31",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.123420207692,
+        "paymentDate": "1999-05-31",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.0895224,
+        "paymentDate": "1999-05-31",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.070303487692,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.343097220769,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.32392367,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.225539974615,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.618881691538,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.766835915385,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.147954223846,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.729644937692,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.731503530769,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.393115158596,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.566112721538,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.200591952827,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.548086455385,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.186274888615,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.231360530423,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.335769385208,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.403397692308,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.474585384615,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.242000403846,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.032644773077,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.209355630769,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.323811923077,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.135988823077,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.355383384615,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.215566423077,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.236821269231,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.262044423077,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.122570969231,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.2865,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.098115384615,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      }
+    ],
+    "WEGE3": [
+      {
+        "rate": 0.412831673,
+        "paymentDate": "2028-08-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.412831673,
+        "paymentDate": "2027-08-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.107212121,
+        "paymentDate": "2027-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.104424242,
+        "paymentDate": "2027-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.100121212,
+        "paymentDate": "2027-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.412831673,
+        "paymentDate": "2026-08-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.111294118,
+        "paymentDate": "2025-12-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.3417,
+        "paymentDate": "2025-12-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.110235294,
+        "paymentDate": "2025-12-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.1714503823,
+        "paymentDate": "2025-08-13",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.094058824,
+        "paymentDate": "2025-08-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.080705882,
+        "paymentDate": "2025-08-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.302652686,
+        "paymentDate": "2025-03-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.079764706,
+        "paymentDate": "2025-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.070058824,
+        "paymentDate": "2025-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.1875520617,
+        "paymentDate": "2024-08-14",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.062764706,
+        "paymentDate": "2024-08-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.057764706,
+        "paymentDate": "2024-08-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.297942793,
+        "paymentDate": "2024-03-13",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.071941176,
+        "paymentDate": "2024-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.059823529,
+        "paymentDate": "2024-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.1452022924,
+        "paymentDate": "2023-08-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.058294118,
+        "paymentDate": "2023-08-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.053235294,
+        "paymentDate": "2023-08-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.22630373,
+        "paymentDate": "2023-03-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.054352941,
+        "paymentDate": "2023-03-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.044117647,
+        "paymentDate": "2023-03-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.131948,
+        "paymentDate": "2022-08-17",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.043294118,
+        "paymentDate": "2022-08-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036764706,
+        "paymentDate": "2022-08-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.205203678,
+        "paymentDate": "2022-03-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.032,
+        "paymentDate": "2022-03-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020705882,
+        "paymentDate": "2022-03-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.158175,
+        "paymentDate": "2021-08-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.020529412,
+        "paymentDate": "2021-08-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0169117645,
+        "paymentDate": "2021-08-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.1746788515,
+        "paymentDate": "2021-03-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.0184411765,
+        "paymentDate": "2021-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017235294,
+        "paymentDate": "2021-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.063400795,
+        "paymentDate": "2020-08-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.019117647,
+        "paymentDate": "2020-08-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015117647,
+        "paymentDate": "2020-08-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0838807055,
+        "paymentDate": "2020-03-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.019117647,
+        "paymentDate": "2020-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0204411765,
+        "paymentDate": "2020-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.044551189,
+        "paymentDate": "2019-08-14",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.0214411765,
+        "paymentDate": "2019-08-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0232058825,
+        "paymentDate": "2019-08-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0414528795,
+        "paymentDate": "2019-03-13",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.0257058825,
+        "paymentDate": "2019-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.019647059,
+        "paymentDate": "2019-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0411972025,
+        "paymentDate": "2018-08-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.0195882355,
+        "paymentDate": "2018-08-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020180995385,
+        "paymentDate": "2018-08-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031582766539,
+        "paymentDate": "2018-03-14",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.021945701539,
+        "paymentDate": "2018-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.022352941154,
+        "paymentDate": "2018-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020385786539,
+        "paymentDate": "2017-08-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.023303167308,
+        "paymentDate": "2017-08-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.025113122308,
+        "paymentDate": "2017-08-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.024495863077,
+        "paymentDate": "2017-03-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.030271493077,
+        "paymentDate": "2017-03-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.022361031539,
+        "paymentDate": "2017-03-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013962786154,
+        "paymentDate": "2016-08-17",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.025656108462,
+        "paymentDate": "2016-08-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021266968462,
+        "paymentDate": "2016-08-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031133280769,
+        "paymentDate": "2016-03-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.022624434231,
+        "paymentDate": "2016-03-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018778919231,
+        "paymentDate": "2015-08-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031922800769,
+        "paymentDate": "2015-08-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.016063348462,
+        "paymentDate": "2015-08-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.014705882308,
+        "paymentDate": "2015-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.029882105577,
+        "paymentDate": "2014-08-13",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012356421894,
+        "paymentDate": "2014-08-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013574660577,
+        "paymentDate": "2014-08-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.038905424556,
+        "paymentDate": "2014-03-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012530455917,
+        "paymentDate": "2014-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01131221716,
+        "paymentDate": "2014-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.027367046746,
+        "paymentDate": "2013-08-21",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.010442045858,
+        "paymentDate": "2013-08-21",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.009571877219,
+        "paymentDate": "2013-08-21",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.030473372781,
+        "paymentDate": "2013-03-13",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.011312217456,
+        "paymentDate": "2013-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.014792899408,
+        "paymentDate": "2012-08-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.011312217456,
+        "paymentDate": "2012-08-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.011312217456,
+        "paymentDate": "2012-08-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020710059172,
+        "paymentDate": "2012-03-14",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012182387574,
+        "paymentDate": "2012-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.014349112426,
+        "paymentDate": "2011-08-17",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.024112426036,
+        "paymentDate": "2011-03-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008701705621,
+        "paymentDate": "2011-03-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008179603254,
+        "paymentDate": "2011-03-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.015828402367,
+        "paymentDate": "2010-08-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.030325443787,
+        "paymentDate": "2010-03-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002610511686,
+        "paymentDate": "2010-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.006961364497,
+        "paymentDate": "2010-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01701183432,
+        "paymentDate": "2009-08-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006961364497,
+        "paymentDate": "2009-08-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007831534911,
+        "paymentDate": "2009-08-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020857988166,
+        "paymentDate": "2009-03-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006961364497,
+        "paymentDate": "2009-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.006787330325,
+        "paymentDate": "2009-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.024112426036,
+        "paymentDate": "2008-08-13",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006787330325,
+        "paymentDate": "2008-08-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.006613296154,
+        "paymentDate": "2008-08-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.019082840237,
+        "paymentDate": "2008-03-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017403411095,
+        "paymentDate": "2008-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.001914375148,
+        "paymentDate": "2008-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.02899408284,
+        "paymentDate": "2007-08-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00208840932,
+        "paymentDate": "2007-08-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00208840932,
+        "paymentDate": "2007-08-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.024408284024,
+        "paymentDate": "2007-03-14",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.001740341124,
+        "paymentDate": "2007-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004350852811,
+        "paymentDate": "2007-03-14",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020118343195,
+        "paymentDate": "2006-08-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00208840932,
+        "paymentDate": "2006-08-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00208840932,
+        "paymentDate": "2006-08-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017603550296,
+        "paymentDate": "2006-03-15",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.001740341124,
+        "paymentDate": "2006-03-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.001914375148,
+        "paymentDate": "2006-03-15",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.014201183432,
+        "paymentDate": "2005-08-17",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002436477663,
+        "paymentDate": "2005-08-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.001740341124,
+        "paymentDate": "2005-08-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.019082840237,
+        "paymentDate": "2005-03-16",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.001914375148,
+        "paymentDate": "2005-03-16",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020814479615,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.039932040577,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013800905,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.010268011834,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012182387574,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01131221716,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.010093977811,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008701705473,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007483466716,
+        "paymentDate": "",
+        "label": "JCP"
+      }
+    ],
+    "ITSA4": [
+      {
+        "rate": 0.0242425,
+        "paymentDate": "2027-01-04",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0242425,
+        "paymentDate": "2026-10-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.116,
+        "paymentDate": "2026-08-31",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.138,
+        "paymentDate": "2026-08-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0242425,
+        "paymentDate": "2026-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0242425,
+        "paymentDate": "2026-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017843137255,
+        "paymentDate": "2026-03-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.023068137255,
+        "paymentDate": "2026-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.760160784314,
+        "paymentDate": "2025-12-19",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.023068137255,
+        "paymentDate": "2025-10-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.182254901961,
+        "paymentDate": "2025-08-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.057941176471,
+        "paymentDate": "2025-08-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.023068137255,
+        "paymentDate": "2025-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.090431372549,
+        "paymentDate": "2025-04-22",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.023068137255,
+        "paymentDate": "2025-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.400147058824,
+        "paymentDate": "2025-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.099117647059,
+        "paymentDate": "2025-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.056960784314,
+        "paymentDate": "2025-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.045191409897,
+        "paymentDate": "2025-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021969654529,
+        "paymentDate": "2025-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021969654529,
+        "paymentDate": "2024-10-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.088328664799,
+        "paymentDate": "2024-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.065359477124,
+        "paymentDate": "2024-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021969654529,
+        "paymentDate": "2024-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021969654529,
+        "paymentDate": "2024-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.280578898226,
+        "paymentDate": "2024-03-08",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.074136321195,
+        "paymentDate": "2024-03-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.045796096216,
+        "paymentDate": "2024-03-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.103596994353,
+        "paymentDate": "2024-03-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.045796096216,
+        "paymentDate": "2024-03-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021969654529,
+        "paymentDate": "2024-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2023-10-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.039571384109,
+        "paymentDate": "2023-10-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.045831666,
+        "paymentDate": "2023-10-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.043928682584,
+        "paymentDate": "2023-10-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.101729580721,
+        "paymentDate": "2023-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.068738606554,
+        "paymentDate": "2023-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2023-07-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2023-04-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.125383486728,
+        "paymentDate": "2023-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2023-01-02",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2022-10-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.009159219243,
+        "paymentDate": "2022-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.100813658797,
+        "paymentDate": "2022-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2022-07-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2022-04-01",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.118571873194,
+        "paymentDate": "2022-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.137583922458,
+        "paymentDate": "2022-03-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020923480503,
+        "paymentDate": "2022-01-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2021-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.033204392868,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.016362100396,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018949802143,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.016966786715,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013744164332,
+        "paymentDate": "2021-08-26",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2021-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2021-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.018496287404,
+        "paymentDate": "2021-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.090391712241,
+        "paymentDate": "2021-03-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2021-01-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2020-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2020-08-26",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2020-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2020-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.2009692766,
+        "paymentDate": "2020-03-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.193321773154,
+        "paymentDate": "2020-03-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.005291005291,
+        "paymentDate": "2020-03-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2020-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2019-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.302787781779,
+        "paymentDate": "2019-08-23",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2019-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2019-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.403005646703,
+        "paymentDate": "2019-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.27664399093,
+        "paymentDate": "2019-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.007202881152,
+        "paymentDate": "2019-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.017784891735,
+        "paymentDate": "2019-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2018-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008536748033,
+        "paymentDate": "2018-08-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.177137521675,
+        "paymentDate": "2018-08-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2018-07-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.164510248544,
+        "paymentDate": "2018-04-05",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2018-04-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.098039215686,
+        "paymentDate": "2018-03-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.332577475435,
+        "paymentDate": "2018-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.149446445245,
+        "paymentDate": "2018-03-07",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2018-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2017-10-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.070250322351,
+        "paymentDate": "2017-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2017-07-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.042683740163,
+        "paymentDate": "2017-06-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.202747765773,
+        "paymentDate": "2017-04-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.105642256903,
+        "paymentDate": "2017-04-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2017-04-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.04357298475,
+        "paymentDate": "2017-03-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.04357298475,
+        "paymentDate": "2017-03-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2017-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2016-10-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.070250322351,
+        "paymentDate": "2016-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2016-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2016-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.094526699569,
+        "paymentDate": "2016-02-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.067137966298,
+        "paymentDate": "2016-02-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.107509670535,
+        "paymentDate": "2016-02-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2016-01-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2015-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.076919656752,
+        "paymentDate": "2015-08-24",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2015-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.031657107287,
+        "paymentDate": "2015-04-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338667912,
+        "paymentDate": "2015-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.04419545596,
+        "paymentDate": "2015-03-30",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.15483526744,
+        "paymentDate": "2015-02-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.037259348184,
+        "paymentDate": "2015-02-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2015-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.01333866969,
+        "paymentDate": "2014-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.072918056111,
+        "paymentDate": "2014-08-25",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2014-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338667912,
+        "paymentDate": "2014-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.076475034458,
+        "paymentDate": "2014-02-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01333866969,
+        "paymentDate": "2014-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2013-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.063136365657,
+        "paymentDate": "2013-08-21",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338667912,
+        "paymentDate": "2013-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.086256724912,
+        "paymentDate": "2013-06-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.013338668801,
+        "paymentDate": "2013-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338667912,
+        "paymentDate": "2013-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.013338667912,
+        "paymentDate": "2012-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.01333866969,
+        "paymentDate": "2012-07-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.119887955182,
+        "paymentDate": "2012-06-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012449425103,
+        "paymentDate": "2012-04-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.011453470277,
+        "paymentDate": "2012-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.124494242141,
+        "paymentDate": "2012-03-13",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "2012-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "2011-10-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.069361077764,
+        "paymentDate": "2011-08-22",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "2011-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.099328620337,
+        "paymentDate": "2011-06-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.07771997688,
+        "paymentDate": "2011-03-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "2011-01-03",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.063669912409,
+        "paymentDate": "2010-08-20",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.064914854831,
+        "paymentDate": "2010-06-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.09644515584,
+        "paymentDate": "2010-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.031123560535,
+        "paymentDate": "2010-03-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.04552932284,
+        "paymentDate": "2009-08-31",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.122715752968,
+        "paymentDate": "2009-06-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.116668889778,
+        "paymentDate": "2009-03-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.037970743853,
+        "paymentDate": "2009-03-17",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "2008-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.038682139523,
+        "paymentDate": "2008-08-25",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "2008-07-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.010670934151,
+        "paymentDate": "2008-04-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.153839313503,
+        "paymentDate": "2008-03-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.075585789872,
+        "paymentDate": "2008-03-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.020452625495,
+        "paymentDate": "2008-03-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.010670935041,
+        "paymentDate": "2008-01-02",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.010670935041,
+        "paymentDate": "2007-10-01",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.045351469477,
+        "paymentDate": "2007-08-27",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.101373882886,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.055666711129,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.11186696901,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.09781690454,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.041972344493,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449425103,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.01244942377,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449425103,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.01244942377,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.012449424214,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.010670934151,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.010670935041,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.064914854831,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.100244542261,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.010670935041,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.113378684807,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.010670935041,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.042683740163,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.010670935041,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008447823574,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.026677337602,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008447823574,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.033791294296,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.120937263794,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008447823574,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.033791294296,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.008447823574,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.006509270375,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.009959538482,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.011826953893,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.006509270375,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.023298208172,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.09915077142,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.006509270375,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021875417723,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.006509270375,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004979769686,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.012982970966,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004979769686,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.052020808323,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.066693344004,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004979769686,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.018229514028,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004979769686,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.003556978347,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.004801920768,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.038806633765,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.003556978347,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.04232803966,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.003556978347,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.016922324485,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.003556978347,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.050686941443,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.036636876973,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.016922324485,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.026455026455,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.047761326753,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.01538393135,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.051754034947,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.014192343604,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.00251656218,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.021008403361,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008981370326,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.008847983638,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.010279667423,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.006891645547,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.00533546752,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.003912676182,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.002134187008,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.001689564715,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.004455115379,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      }
+    ],
+    "PSSA3": [
+      {
+        "rate": 0.54231784082,
+        "paymentDate": "2027-12-31",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.52065720703,
+        "paymentDate": "2027-04-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.51280364554,
+        "paymentDate": "2027-04-30",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.88610135766,
+        "paymentDate": "2026-11-27",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.53760384028,
+        "paymentDate": "2026-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.5338043587,
+        "paymentDate": "2026-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.4832081062,
+        "paymentDate": "2026-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.4327368133,
+        "paymentDate": "2026-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.4788939515,
+        "paymentDate": "2025-11-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.4210513312,
+        "paymentDate": "2025-11-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.12691131299,
+        "paymentDate": "2025-04-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.4098231569,
+        "paymentDate": "2025-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.31918046848,
+        "paymentDate": "2025-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.29935563114,
+        "paymentDate": "2025-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.09359840086,
+        "paymentDate": "2024-11-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.29169001539,
+        "paymentDate": "2024-11-28",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.53022069535,
+        "paymentDate": "2024-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.58940881104,
+        "paymentDate": "2024-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.08777106007,
+        "paymentDate": "2023-11-29",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.62330389068,
+        "paymentDate": "2023-04-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.03717026792,
+        "paymentDate": "2022-11-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.41032952435,
+        "paymentDate": "2022-11-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.2773017152,
+        "paymentDate": "2022-04-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.345755455,
+        "paymentDate": "2022-04-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.46172425049,
+        "paymentDate": "2021-10-29",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.23109303774,
+        "paymentDate": "2021-04-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.128804707045,
+        "paymentDate": "2021-04-12",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.27981023262,
+        "paymentDate": "2021-04-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.298398885,
+        "paymentDate": "2021-04-12",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.492456685,
+        "paymentDate": "2020-08-28",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.318542545,
+        "paymentDate": "2020-04-09",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.357283785,
+        "paymentDate": "2020-04-09",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.38484327,
+        "paymentDate": "2019-04-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.385060885,
+        "paymentDate": "2019-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.353747185,
+        "paymentDate": "2019-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.46397536,
+        "paymentDate": "2018-12-05",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.773292265,
+        "paymentDate": "2018-06-07",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.04257052,
+        "paymentDate": "2018-04-11",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.37455184,
+        "paymentDate": "2018-04-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.37676292,
+        "paymentDate": "2018-04-11",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.050032005,
+        "paymentDate": "2017-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.54322235,
+        "paymentDate": "2017-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.070777705,
+        "paymentDate": "2016-04-08",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.15861771,
+        "paymentDate": "2016-04-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.39510595,
+        "paymentDate": "2016-04-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.30993554,
+        "paymentDate": "2015-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.31811655,
+        "paymentDate": "2015-04-09",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.19981835,
+        "paymentDate": "2014-04-10",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.09480563,
+        "paymentDate": "2014-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.27575602,
+        "paymentDate": "2014-04-10",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.184334495,
+        "paymentDate": "2013-04-09",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.09805346,
+        "paymentDate": "2013-04-05",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.300346715,
+        "paymentDate": "2013-04-05",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.100101905,
+        "paymentDate": "2012-04-05",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.29248757,
+        "paymentDate": "2012-04-05",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.13291741,
+        "paymentDate": "2011-04-06",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.097362445,
+        "paymentDate": "2011-04-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.1727496675,
+        "paymentDate": "2011-04-06",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.0348317475,
+        "paymentDate": "2010-04-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.202803706,
+        "paymentDate": "2010-04-08",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.2237610605,
+        "paymentDate": "2009-04-03",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.116666666667,
+        "paymentDate": "2008-04-04",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.1909654145,
+        "paymentDate": "2008-04-04",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.10516775,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.78698741,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.09136044,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.15,
+        "paymentDate": "",
+        "label": "DIVIDENDO"
+      },
+      {
+        "rate": 0.041622801667,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.141712632833,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.033616666667,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.15995,
+        "paymentDate": "",
+        "label": "JCP"
+      },
+      {
+        "rate": 0.135,
+        "paymentDate": "",
+        "label": "JCP"
+      }
     ]
   },
   "indicators": {
@@ -239,40 +7009,132 @@
       "navPerShare": 165.02474631029,
       "equity": 7656899371.48,
       "asOf": "2026-10-01 00:00:00+00"
+    },
+    "LVBI11": {
+      "priceToNav": 0.86607385,
+      "dividendYield12m": 0.08798077,
+      "dividendYield1m": 0.0076923077,
+      "navPerShare": 120.082135,
+      "equity": 1935551694.43,
+      "asOf": "2026-10-01 00:00:00+00"
+    },
+    "TRXF11": {
+      "priceToNav": 0.5903368,
+      "dividendYield12m": 0.20676363,
+      "dividendYield1m": 0.016295778,
+      "navPerShare": 96.6736267805162,
+      "equity": 6035402288.12,
+      "asOf": "2026-09-01 00:00:00+00"
+    },
+    "XPML11": {
+      "priceToNav": 0.8631159,
+      "dividendYield12m": 0.12099723,
+      "dividendYield1m": 0.008864266,
+      "navPerShare": 104.56301,
+      "equity": 7095985899.73,
+      "asOf": "2026-10-01 00:00:00+00"
+    },
+    "KNCR11": {
+      "priceToNav": 1.0167807,
+      "dividendYield12m": 0.13176131,
+      "dividendYield1m": 0.010587103,
+      "navPerShare": 102.185259550577,
+      "equity": 12593203888.12,
+      "asOf": "2026-10-01 00:00:00+00"
+    },
+    "BTLG11": {
+      "priceToNav": 0.9214039,
+      "dividendYield12m": 0.098773,
+      "dividendYield1m": 0.008282209,
+      "navPerShare": 106.142381,
+      "equity": 7530928775.36,
+      "asOf": "2026-10-01 00:00:00+00"
+    },
+    "KNRI11": {
+      "priceToNav": 0.92978245,
+      "dividendYield12m": 0.08772739,
+      "dividendYield1m": 0.0072501977,
+      "navPerShare": 163.177960471417,
+      "equity": 4602278866.5,
+      "asOf": "2026-10-01 00:00:00+00"
+    },
+    "RZTR11": {
+      "priceToNav": 0.68792325,
+      "dividendYield12m": 0.16449276,
+      "dividendYield1m": 0.01231884,
+      "navPerShare": 100.301884025967,
+      "equity": 1890863033.13,
+      "asOf": "2026-10-01 00:00:00+00"
+    },
+    "EGIE3": {
+      "priceToBook": 1.7573873,
+      "dividendYield": 0.0414,
+      "trailingEps": 2.7787617404801077,
+      "trailingPE": 9.518628,
+      "beta": 0.8367823
+    },
+    "ALUP11": {
+      "priceToBook": 1.1894969904540764,
+      "dividendYield": 0.0284,
+      "trailingEps": 3.1269932860175507,
+      "trailingPE": 11.157683054841128,
+      "beta": 0.93125576
+    },
+    "BBSE3": {
+      "priceToBook": 5.3783,
+      "dividendYield": 0.1203,
+      "trailingEps": 4.732818584526631,
+      "trailingPE": 7.8895903,
+      "beta": 0.37048957
+    },
+    "ITUB4": {
+      "priceToBook": 2.0551233,
+      "dividendYield": 0.0708,
+      "trailingEps": 4.330240902344423,
+      "trailingPE": 9.867811,
+      "beta": 1.0723213
+    },
+    "CMIG4": {
+      "priceToBook": 1.0546066,
+      "dividendYield": 0.0993,
+      "trailingEps": 1.9272419081398935,
+      "trailingPE": 5.8736787,
+      "beta": 0.8541423
+    },
+    "WEGE3": {
+      "priceToBook": 10.48865,
+      "dividendYield": 0.0397,
+      "trailingEps": 1.4935261047619104,
+      "trailingPE": 33.390778,
+      "beta": 0.3326667
+    },
+    "ITSA4": {
+      "priceToBook": 1.6126978,
+      "dividendYield": 0.0781,
+      "trailingEps": 1.686242892279765,
+      "trailingPE": 8.355854,
+      "beta": 1.0890898
+    },
+    "PSSA3": {
+      "priceToBook": 1.68897,
+      "dividendYield": 0.0659,
+      "trailingEps": 5.708632196617415,
+      "trailingPE": 7.646315,
+      "beta": 0.6200221
     }
   },
-  "fx": {},
-  "macro": {},
-  "errors": [
-    {
-      "what": "fii/dividends LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/dividends EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "fii/indicators LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/statistics EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "dólar",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "macro",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
+  "fx": {
+    "USDBRL": {
+      "bid": 5.5495,
+      "ask": 5.5501,
+      "at": "2026-11-30 16:07:36"
     }
-  ]
+  },
+  "macro": {
+    "[object object]": {
+      "value": 0.14,
+      "date": "2026-10-01"
+    }
+  },
+  "errors": []
 }
