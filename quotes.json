@@ -1,162 +1,157 @@
 {
-  "updatedAt": "2026-12-01T03:33:16.111Z",
+  "updatedAt": "2026-12-02T08:29:28.392Z",
   "quotes": {
     "MXRF11": {
-      "price": 8.96,
-      "change": 0,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 8.8,
+      "change": -1.79,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "HGLG11": {
-      "price": 147.1,
-      "change": 0.55,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 143.51,
+      "change": -2.44,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "LVBI11": {
-      "price": 104.69,
-      "change": 0.66,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 100.11,
+      "change": -4.37,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "TRXF11": {
-      "price": 57,
-      "change": -0.12,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 54.72,
+      "change": -4,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "XPML11": {
-      "price": 90.16,
-      "change": -0.1,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 89.35,
+      "change": -0.9,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "KNCR11": {
-      "price": 104.61,
-      "change": 0.68,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 102.85,
+      "change": -1.68,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "BTLG11": {
-      "price": 98,
-      "change": 0.2,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 97.67,
+      "change": -0.34,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "KNRI11": {
-      "price": 154,
-      "change": 1.5,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 147.93,
+      "change": -3.94,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "RZTR11": {
-      "price": 70.16,
-      "change": 1.68,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 67.02,
+      "change": -4.48,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "EGIE3": {
-      "price": 27.05,
-      "change": 2.27,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 26.34,
+      "change": -2.62,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "ALUP11": {
-      "price": 34.89,
-      "change": 1.01,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 35,
+      "change": 0.32,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "BBSE3": {
-      "price": 38.16,
-      "change": 2.2,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 36.81,
+      "change": -3.54,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "ITUB4": {
-      "price": 43.82,
-      "change": 2.55,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 42.34,
+      "change": -3.38,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "CMIG4": {
-      "price": 11.47,
-      "change": 1.33,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 11.29,
+      "change": -1.57,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "WEGE3": {
-      "price": 50.43,
-      "change": 1.12,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 49.51,
+      "change": -1.82,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "ITSA4": {
-      "price": 14.45,
-      "change": 2.56,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 13.95,
+      "change": -3.46,
+      "time": "2026-12-01T21:30:30.000Z"
     },
     "PSSA3": {
-      "price": 45.5,
-      "change": 4.24,
-      "time": "2026-11-30T22:55:20.000Z"
+      "price": 44.43,
+      "change": -2.35,
+      "time": "2026-12-01T21:30:30.000Z"
     }
   },
   "dividends": {
-    "MXRF11": [
+    "KNRI11": [
       {
-        "rate": 0.095,
+        "rate": 1.1,
         "paymentDate": "2026-12-14",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.095,
+        "rate": 1.1,
         "paymentDate": "2026-11-16",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.1,
         "paymentDate": "2026-10-15",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.1,
         "paymentDate": "2026-09-15",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.1,
         "paymentDate": "2026-08-14",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.38,
         "paymentDate": "2026-07-14",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.1,
         "paymentDate": "2026-06-15",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.1,
         "paymentDate": "2026-05-15",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.095,
+        "rate": 1.1,
         "paymentDate": "2026-04-15",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.1,
         "paymentDate": "2026-03-13",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 0.88,
         "paymentDate": "2026-02-13",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1.25,
         "paymentDate": "2026-01-15",
         "label": "RENDIMENTO"
       },
       {
-        "rate": 0.1,
+        "rate": 1,
         "paymentDate": "2025-12-12",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.1,
-        "paymentDate": "2025-11-14",
         "label": "RENDIMENTO"
       }
     ],
@@ -225,83 +220,6 @@
         "rate": 1.1,
         "paymentDate": "2025-12-12",
         "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2025-11-14",
-        "label": "RENDIMENTO"
-      }
-    ],
-    "KNRI11": [
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-12-14",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-11-16",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-10-15",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-09-15",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-08-14",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.38,
-        "paymentDate": "2026-07-14",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-06-15",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-05-15",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-04-15",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2026-03-13",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.88,
-        "paymentDate": "2026-02-13",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.25,
-        "paymentDate": "2026-01-15",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1,
-        "paymentDate": "2025-12-12",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1,
-        "paymentDate": "2025-11-14",
-        "label": "RENDIMENTO"
       }
     ],
     "TRXF11": [
@@ -369,10 +287,72 @@
         "rate": 0.93,
         "paymentDate": "2025-12-12",
         "label": "RENDIMENTO"
+      }
+    ],
+    "MXRF11": [
+      {
+        "rate": 0.095,
+        "paymentDate": "2026-12-14",
+        "label": "RENDIMENTO"
       },
       {
-        "rate": 0.93,
-        "paymentDate": "2025-11-14",
+        "rate": 0.095,
+        "paymentDate": "2026-11-16",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-10-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-09-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-08-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-07-14",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-06-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-05-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.095,
+        "paymentDate": "2026-04-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-03-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-02-13",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2026-01-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.1,
+        "paymentDate": "2025-12-12",
         "label": "RENDIMENTO"
       }
     ],
@@ -441,10 +421,72 @@
         "rate": 1.11,
         "paymentDate": "2025-12-11",
         "label": "RENDIMENTO"
+      }
+    ],
+    "LVBI11": [
+      {
+        "rate": 1,
+        "paymentDate": "2026-12-07",
+        "label": "RENDIMENTO"
       },
       {
-        "rate": 1.33,
-        "paymentDate": "2025-11-13",
+        "rate": 0.8,
+        "paymentDate": "2026-11-09",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-10-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-09-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-08-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-07-07",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-06-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-05-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-04-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-03-06",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-02-06",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2026-01-08",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.75,
+        "paymentDate": "2025-12-05",
         "label": "RENDIMENTO"
       }
     ],
@@ -513,150 +555,6 @@
         "rate": 1,
         "paymentDate": "2025-12-05",
         "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1,
-        "paymentDate": "2025-11-07",
-        "label": "RENDIMENTO"
-      }
-    ],
-    "LVBI11": [
-      {
-        "rate": 1,
-        "paymentDate": "2026-12-07",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.8,
-        "paymentDate": "2026-11-09",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.8,
-        "paymentDate": "2026-10-07",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.8,
-        "paymentDate": "2026-09-08",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-08-07",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-07-07",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-06-08",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-05-08",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-04-08",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-03-06",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-02-06",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2026-01-08",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2025-12-05",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.75,
-        "paymentDate": "2025-11-07",
-        "label": "RENDIMENTO"
-      }
-    ],
-    "BTLG11": [
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-11-25",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-10-23",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-09-25",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-08-25",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-07-24",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-06-25",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-05-25",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.81,
-        "paymentDate": "2026-04-24",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.8,
-        "paymentDate": "2026-03-25",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.8,
-        "paymentDate": "2026-02-25",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.79,
-        "paymentDate": "2026-01-23",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.79,
-        "paymentDate": "2025-12-23",
-        "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.79,
-        "paymentDate": "2025-11-25",
-        "label": "RENDIMENTO"
       }
     ],
     "XPML11": [
@@ -719,10 +617,67 @@
         "rate": 0.92,
         "paymentDate": "2025-12-23",
         "label": "RENDIMENTO"
+      }
+    ],
+    "BTLG11": [
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-11-25",
+        "label": "RENDIMENTO"
       },
       {
-        "rate": 0.92,
-        "paymentDate": "2025-11-25",
+        "rate": 0.81,
+        "paymentDate": "2026-10-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-09-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-08-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-07-24",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-06-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-05-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.81,
+        "paymentDate": "2026-04-24",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-03-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.8,
+        "paymentDate": "2026-02-25",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.79,
+        "paymentDate": "2026-01-23",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.79,
+        "paymentDate": "2025-12-23",
         "label": "RENDIMENTO"
       }
     ],
@@ -6995,139 +6950,139 @@
   },
   "indicators": {
     "MXRF11": {
-      "priceToNav": 0.9777537,
-      "dividendYield12m": 0.1328125,
-      "dividendYield1m": 0.010602678,
+      "priceToNav": 0.9602938,
+      "dividendYield12m": 0.13522728,
+      "dividendYield1m": 0.0107954545,
       "navPerShare": 9.163862,
       "equity": 5197799914.65,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "HGLG11": {
-      "priceToNav": 0.8865337,
-      "dividendYield12m": 0.09213944,
-      "dividendYield1m": 0.007997266,
+      "priceToNav": 0.8696272,
+      "dividendYield12m": 0.093930736,
+      "dividendYield1m": 0.008152742,
       "navPerShare": 165.02474631029,
       "equity": 7656899371.48,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "LVBI11": {
-      "priceToNav": 0.86607385,
-      "dividendYield12m": 0.08798077,
-      "dividendYield1m": 0.0076923077,
+      "priceToNav": 0.8336794,
+      "dividendYield12m": 0.09139946,
+      "dividendYield1m": 0.00799121,
       "navPerShare": 120.082135,
       "equity": 1935551694.43,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "TRXF11": {
-      "priceToNav": 0.5903368,
-      "dividendYield12m": 0.20676363,
-      "dividendYield1m": 0.016295778,
+      "priceToNav": 0.56602824,
+      "dividendYield12m": 0.21564327,
+      "dividendYield1m": 0.016995614,
       "navPerShare": 96.6736267805162,
       "equity": 6035402288.12,
       "asOf": "2026-09-01 00:00:00+00"
     },
     "XPML11": {
-      "priceToNav": 0.8631159,
-      "dividendYield12m": 0.12099723,
-      "dividendYield1m": 0.008864266,
+      "priceToNav": 0.8545087,
+      "dividendYield12m": 0.122216,
+      "dividendYield1m": 0.008953554,
       "navPerShare": 104.56301,
       "equity": 7095985899.73,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "KNCR11": {
-      "priceToNav": 1.0167807,
-      "dividendYield12m": 0.13176131,
-      "dividendYield1m": 0.010587103,
+      "priceToNav": 1.0065053,
+      "dividendYield12m": 0.13310647,
+      "dividendYield1m": 0.010695187,
       "navPerShare": 102.185259550577,
       "equity": 12593203888.12,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "BTLG11": {
-      "priceToNav": 0.9214039,
-      "dividendYield12m": 0.098773,
-      "dividendYield1m": 0.008282209,
+      "priceToNav": 0.92017907,
+      "dividendYield12m": 0.098904476,
+      "dividendYield1m": 0.008293232,
       "navPerShare": 106.142381,
       "equity": 7530928775.36,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "KNRI11": {
-      "priceToNav": 0.92978245,
-      "dividendYield12m": 0.08772739,
-      "dividendYield1m": 0.0072501977,
+      "priceToNav": 0.90655625,
+      "dividendYield12m": 0.089974985,
+      "dividendYield1m": 0.0074359495,
       "navPerShare": 163.177960471417,
       "equity": 4602278866.5,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "RZTR11": {
-      "priceToNav": 0.68792325,
-      "dividendYield12m": 0.16449276,
-      "dividendYield1m": 0.01231884,
+      "priceToNav": 0.66818285,
+      "dividendYield12m": 0.16935243,
+      "dividendYield1m": 0.012682782,
       "navPerShare": 100.301884025967,
       "equity": 1890863033.13,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "EGIE3": {
-      "priceToBook": 1.7573873,
-      "dividendYield": 0.0414,
+      "priceToBook": 1.7500787,
+      "dividendYield": 0.0425,
       "trailingEps": 2.7787617404801077,
-      "trailingPE": 9.518628,
-      "beta": 0.8367823
+      "trailingPE": 9.479042,
+      "beta": 0.8408677
     },
     "ALUP11": {
-      "priceToBook": 1.1894969904540764,
-      "dividendYield": 0.0284,
+      "priceToBook": 1.19324719592699,
+      "dividendYield": 0.0283,
       "trailingEps": 3.1269932860175507,
-      "trailingPE": 11.157683054841128,
-      "beta": 0.93125576
+      "trailingPE": 11.192860616779578,
+      "beta": 0.9222488
     },
     "BBSE3": {
-      "priceToBook": 5.3783,
-      "dividendYield": 0.1203,
+      "priceToBook": 5.301961,
+      "dividendYield": 0.1247,
       "trailingEps": 4.732818584526631,
-      "trailingPE": 7.8895903,
-      "beta": 0.37048957
+      "trailingPE": 7.7776065,
+      "beta": 0.38337326
     },
     "ITUB4": {
-      "priceToBook": 2.0551233,
-      "dividendYield": 0.0708,
+      "priceToBook": 2.036366,
+      "dividendYield": 0.0733,
       "trailingEps": 4.330240902344423,
-      "trailingPE": 9.867811,
-      "beta": 1.0723213
+      "trailingPE": 9.777747,
+      "beta": 1.0760031
     },
     "CMIG4": {
-      "priceToBook": 1.0546066,
-      "dividendYield": 0.0993,
+      "priceToBook": 1.0518117,
+      "dividendYield": 0.1009,
       "trailingEps": 1.9272419081398935,
-      "trailingPE": 5.8736787,
-      "beta": 0.8541423
+      "trailingPE": 5.8581123,
+      "beta": 0.85294247
     },
     "WEGE3": {
-      "priceToBook": 10.48865,
-      "dividendYield": 0.0397,
+      "priceToBook": 10.412935,
+      "dividendYield": 0.0405,
       "trailingEps": 1.4935261047619104,
-      "trailingPE": 33.390778,
-      "beta": 0.3326667
+      "trailingPE": 33.14974,
+      "beta": 0.33813006
     },
     "ITSA4": {
-      "priceToBook": 1.6126978,
-      "dividendYield": 0.0781,
+      "priceToBook": 1.596674,
+      "dividendYield": 0.0809,
       "trailingEps": 1.686242892279765,
-      "trailingPE": 8.355854,
-      "beta": 1.0890898
+      "trailingPE": 8.27283,
+      "beta": 1.0928701
     },
     "PSSA3": {
-      "priceToBook": 1.68897,
-      "dividendYield": 0.0659,
+      "priceToBook": 1.7191509,
+      "dividendYield": 0.0675,
       "trailingEps": 5.708632196617415,
-      "trailingPE": 7.646315,
-      "beta": 0.6200221
+      "trailingPE": 7.7829504,
+      "beta": 0.6287938
     }
   },
   "fx": {
     "USDBRL": {
-      "bid": 5.5495,
-      "ask": 5.5501,
-      "at": "2026-11-30 16:07:36"
+      "bid": 5.568,
+      "ask": 5.5686,
+      "at": "2026-12-01 16:08:23"
     }
   },
   "macro": {
