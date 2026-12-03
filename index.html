@@ -116,6 +116,8 @@
   .gate .err{color:var(--rose);font-size:12.5px;min-height:18px;margin-bottom:8px}
   .linkbtn{background:none;border:0;color:var(--mut);font-size:12px;cursor:pointer;text-decoration:underline;margin-top:10px}
   .fab{position:fixed;right:16px;bottom:18px;z-index:20;border-radius:999px;padding:13px 20px;font-size:15px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  #view{padding-bottom:96px}   /* espaço no fim da página para o botão Lançar não cobrir o conteúdo */
+  .fab{transition:opacity .2s,transform .2s}.fab.fab-hide{opacity:0;transform:translateY(20px);pointer-events:none}
   .lbtn{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;font-size:14px}
   .lbtn small{display:block;color:var(--mut);font-weight:500;margin-top:2px}
   #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16223a;border:1px solid #2a3a5e;padding:9px 16px;border-radius:12px;font-size:13px;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -330,7 +332,8 @@ function normalize(raw) {
   if (!s.mercado) s.mercado = { ifixPVP: 0.82, ifixDY: 13.45, at: '2026-11-11' };   // valores do painel que você fotografou; edite em Análise
   s.fx = (s.fx && typeof s.fx === 'object') ? s.fx : { rate: 0, at: 0, manual: false };
   s.plan = s.plan || { amort: 2000, tesouro: 3900, fii: 0 };
-  if (s.plan.caixa === undefined) s.plan.caixa = null;   // null = automático (o que sobrar)
+  if (s.plan.caixa === undefined) s.plan.caixa = null;
+  s.plan.extra = toArr(s.plan.extra); s.plan.off = (s.plan.off && typeof s.plan.off === 'object') ? s.plan.off : {};   // metas extras e metas padrão removidas   // null = automático (o que sobrar)
   s.meli = { usd: Number(s.meli && s.meli.usd) || 0, entries: toArr(s.meli && s.meli.entries) };   // Meli Dólar (Mercado Pago): saldo em US$, 1 Meli Dólar = 1 dólar
   s.yieldByMonth = s.yieldByMonth || {};
   s.snapshots = s.snapshots || {};
@@ -352,6 +355,12 @@ function loadState() {
 }
 
 let state = loadState();
+state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
+(function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
+let lastCurM = curMonth();
+function checkMonthRoll() { const c = curMonth(); if (c === lastCurM) return; if (state.selectedMonth === lastCurM) state.selectedMonth = c; lastCurM = c; if (!gateLocked) render(); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkMonthRoll(); });
+setInterval(checkMonthRoll, 60000);
 let tab = (() => { try { return localStorage.getItem(TABK) || 'hoje'; } catch (e) { return 'hoje'; } })();
 let uiMsg = { quotes: '' };
 
@@ -667,6 +676,9 @@ function passiveMonthly() {
   return { caixa, fii, cupons: cup, total: caixa + fii + cup };
 }
 const aportesOfMonth = m => state.aportes.filter(a => (a.date || '').slice(0, 7) === m);
+const planExtras = () => toArr(state.plan.extra).map(g => ({ ...g, amount: Number(g.amount) || 0 }));
+const aporteGoal = a => a.goal && planExtras().some(g => g.id === a.goal) ? a.goal : '';   // meta extra a que o aporte pertence (vazio = pelo tipo)
+const planOff = c => !!(state.plan.off && state.plan.off[c]);
 
 /* =========================================================
    UI helpers: modal, toast, formulários
@@ -731,7 +743,43 @@ const A = {
       fields: [{ k: 'tesouro', label: 'Meta — Tesouro Direto (R$)', value: state.plan.tesouro }, { k: 'fii', label: 'Meta — Renda variável: FIIs, ações, ETFs (R$)', value: state.plan.fii },
                { k: 'caixa', label: 'Meta — Renda Fixa: cofrinhos, CDB… (R$)', value: Number(state.plan.caixa) > 0 ? state.plan.caixa : '', hint: 'Vazio = automático (o que sobrar depois das outras metas e do financiamento).' },
                { k: 'amort', label: 'Financiamento — separar da renda (R$) · não é investimento', value: state.plan.amort, hint: 'Valor que você pretende amortizar no mês. Sai da conta antes de calcular as metas.' }],
-      onSubmit(v) { state.plan = { amort: num(v.amort), tesouro: num(v.tesouro), caixa: String(v.caixa).trim() === '' || !(num(v.caixa) > 0) ? null : num(v.caixa), fii: num(v.fii) }; save(); } });
+      onSubmit(v) {
+        const off = { ...state.plan.off }; if (num(v.tesouro) > 0) off.tesouro = false; if (num(v.fii) > 0) off.fii = false; if (num(v.caixa) > 0) off.caixa = false;
+        state.plan = { ...state.plan, amort: num(v.amort), tesouro: num(v.tesouro), caixa: String(v.caixa).trim() === '' || !(num(v.caixa) > 0) ? null : num(v.caixa), fii: num(v.fii), off }; save(); } });
+  },
+  addMeta() {
+    const base = { tesouro: 'Tesouro Direto', caixa: 'Renda Fixa', fii: 'Renda variável (FIIs, ações, ETFs)' }, offs = Object.keys(base).filter(c => planOff(c));
+    openForm({ title: 'Nova meta', note: 'Crie uma meta própria (ex.: Reserva de emergência, Cripto, ETF no exterior). Ao registrar um aporte, escolha a qual meta ele pertence. Metas removidas voltam por aqui também.',
+      fields: [...(offs.length ? [{ k: 'tipo', label: 'O que adicionar', type: 'select', value: 'new', options: [['new', 'Meta nova (nome livre)'], ...offs.map(c => [c, `Voltar a meta: ${base[c]}`])] }] : []),
+               { k: 'name', label: 'Nome da meta (se for nova)', value: '' }, { k: 'amount', label: 'Valor da meta no mês (R$)', value: '' }],
+      onSubmit(v) {
+        const t = v.tipo || 'new', amt = num(v.amount);
+        if (t === 'new') { if (!String(v.name).trim()) { toast('Dê um nome à meta'); return false; } if (!(amt > 0)) { toast('Informe o valor da meta'); return false; } state.plan.extra = [...planExtras(), { id: uid('mt'), name: String(v.name).trim(), amount: amt }]; }
+        else { state.plan.off = { ...state.plan.off, [t]: false }; if (t === 'caixa') state.plan.caixa = amt > 0 ? amt : null; else if (amt > 0) state.plan[t] = amt; }
+        save(); toast('Meta adicionada');
+      } });
+  },
+  editMeta(id) {
+    const g = planExtras().find(x => x.id === id); if (!g) return;
+    const m = state.selectedMonth, cur = aportesOfMonth(m).filter(a => a.goal === id).reduce((t, a) => t + a.amount, 0);
+    openForm({ title: 'Editar meta', note: 'Para trocar o valor investido, digite o total correto: o sistema cria um ajuste com a diferença, sem mexer em saldos.',
+      fields: [{ k: 'name', label: 'Nome da meta', value: g.name, required: true }, { k: 'amount', label: 'Valor da meta (R$)', value: g.amount }, { k: 'inv', label: `Investido em ${mlabel(m)} (R$)`, value: Math.round(cur * 100) / 100 }],
+      onSubmit(v) {
+        if (!String(v.name).trim()) { toast('Dê um nome à meta'); return false; }
+        state.plan.extra = planExtras().map(x => x.id === id ? { ...x, name: String(v.name).trim(), amount: num(v.amount) } : x);
+        const diff = Math.round((num(v.inv) - cur) * 100) / 100;
+        if (v.inv !== '' && Math.abs(diff) >= 0.005) { const today = todayStr(), date = today.slice(0, 7) === m ? today : m + '-28'; state.aportes.push({ id: uid('ap'), date, cat: 'caixa', kind: 'ajuste', target: '', label: 'Ajuste manual', amount: diff, noBal: true, goal: id }); }
+        save();
+      } });
+  },
+  delMeta(id) {
+    const base = { tesouro: 'Tesouro Direto', caixa: 'Renda Fixa', fii: 'Renda variável' };
+    if (base[id]) {
+      if (!confirm(`Remover a meta de ${base[id]}? Os aportes já feitos continuam contando no total. Dá para voltar em “+ Meta”.`)) return;
+      state.plan.off = { ...state.plan.off, [id]: true }; if (id === 'caixa') state.plan.caixa = null; else state.plan[id] = 0; save(); return;
+    }
+    const g = planExtras().find(x => x.id === id); if (!g || !confirm(`Excluir a meta “${g.name}”? Os aportes feitos nela voltam a contar pelo tipo (Tesouro, Renda Fixa…).`)) return;
+    state.plan.extra = planExtras().filter(x => x.id !== id); save();
   },
   async addMeli() {
     if (!fxRate()) { try { state.fx = { rate: await fetchFx(), at: Date.now(), manual: false }; } catch (e) { toast('Preciso da cotação do dólar: toque em ↻ Dólar ou informe em ⚙'); return; } }
@@ -1087,7 +1135,7 @@ function aporteForm(preset) {
   openForm({ title: 'Registrar aporte', note: 'O aporte conta na meta do mês. Escolha abaixo se o saldo do destino também deve ser alterado. Para FIIs, ações e ETFs use “Registrar compra” na aba Ações & FIIs.',
     fields: [{ k: 'dest', label: 'Destino', type: 'select', value: preset || opts[0][0], options: opts },
              { row: [{ k: 'v', label: 'Valor (R$)', value: '', required: true }, { k: 'd', label: 'Data', type: 'date', value: todayStr() }] },
-             { k: 'bal', label: 'O que fazer com os saldos?', type: 'select', value: '0', options: [['0', 'Só registrar (não muda nenhum saldo)'], ['1', 'Somar ao saldo do destino']], hint: 'Só registrar mostra o aporte na meta do mês sem mexer em valores. Depois você atualiza o saldo quando o dinheiro estiver investido.' }, ...debitFields()],
+             { k: 'bal', label: 'O que fazer com os saldos?', type: 'select', value: '0', options: [['0', 'Só registrar (não muda nenhum saldo)'], ['1', 'Somar ao saldo do destino']], hint: 'Só registrar mostra o aporte na meta do mês sem mexer em valores. Depois você atualiza o saldo quando o dinheiro estiver investido.' }, ...(planExtras().length ? [{ k: 'goal', label: 'Conta para qual meta?', type: 'select', value: '', options: [['', 'Automático (pelo tipo do destino)'], ...planExtras().map(g => [g.id, g.name])] }] : []), ...debitFields()],
     onOpen: debitOnOpen,
     onSubmit(v) {
       const amount = num(v.v); if (amount <= 0) { toast('Informe um valor'); return false; }
@@ -1096,7 +1144,7 @@ function aporteForm(preset) {
         const a = kind === 'account' ? state.accounts.find(x => x.id === target) : null, t = kind === 'tesouro' ? state.tesouro.find(x => x.id === target) : null;
         label = a ? a.name : t ? t.name : 'Amortização do financiamento'; cat = kind === 'account' ? 'caixa' : kind === 'tesouro' ? 'tesouro' : 'amort';
         const dbt = debitApply(v, amount, kind === 'account' ? target : null); if (!dbt) return false;
-        state.aportes.push({ id: uid('ap'), date: v.d || todayStr(), cat, kind, target, label, amount, noBal: true, ...dbt });
+        state.aportes.push({ id: uid('ap'), date: v.d || todayStr(), cat, kind, target, label, amount, noBal: true, goal: v.goal || '', ...dbt });
         save(); toast(dbt.debit ? `Aporte de ${brl(amount)} registrado e descontado da conta` : `Aporte de ${brl(amount)} registrado (saldos intactos)`); return;
       }
       if (kind === 'account') { const a = state.accounts.find(x => x.id === target); if (a.cap > 0 && (a.balance || 0) + amount > a.cap + 0.005) { toast(`${a.name} aceita no máximo ${brl(a.cap)}: cabem mais ${brl(Math.max(0, a.cap - (a.balance || 0)))}`); return false; } label = a.name; cat = 'caixa'; }
@@ -1104,7 +1152,7 @@ function aporteForm(preset) {
       if (kind === 'account') { const a = state.accounts.find(x => x.id === target); a.balance = (a.balance || 0) + amount; }
       if (kind === 'tesouro') { const t = state.tesouro.find(x => x.id === target); t.amount = (t.amount || 0) + amount; label = t.name; cat = 'tesouro'; }
       if (kind === 'amort') { state.amortAccumulated += amount; label = 'Amortização do financiamento'; cat = 'amort'; }
-      state.aportes.push({ id: uid('ap'), date: v.d || todayStr(), cat, kind, target, label, amount, ...dbt });
+      state.aportes.push({ id: uid('ap'), date: v.d || todayStr(), cat, kind, target, label, amount, goal: v.goal || '', ...dbt });
       save(); toast(`Aporte de ${brl(amount)} registrado`);
     } });
 }
@@ -1768,8 +1816,8 @@ function lastBackupAt() { try { return Number(localStorage.getItem(LBK)) || 0; }
 function daysTo(ds) { const a = new Date(todayStr() + 'T12:00:00'), b = new Date(ds + 'T12:00:00'); return Math.round((b - a) / 864e5); }
 function viewHoje() {
   const m = curMonth(), T = totals(), inc = incomeFor(m), exp = totalExpenses(), sobra = inc.value - exp, plan = state.plan;
-  const ap = aportesOfMonth(m).filter(a => a.cat !== 'amort'), invested = ap.reduce((s, a) => s + a.amount, 0), dn = c => ap.filter(a => a.cat === c).reduce((s, a) => s + a.amount, 0),
-    goalDone = dn('tesouro') + dn('fii'), goalPlan = (Number(plan.tesouro) || 0) + (Number(plan.fii) || 0);   // meta só de Tesouro e renda variável; a renda fixa é o que sobra, sem meta
+  const ap = aportesOfMonth(m).filter(a => a.cat !== 'amort'), invested = ap.reduce((s, a) => s + a.amount, 0), dn = c => ap.filter(a => a.cat === c && !aporteGoal(a)).reduce((s, a) => s + a.amount, 0),
+    goalDone = dn('tesouro') + dn('fii') + ap.filter(a => aporteGoal(a)).reduce((s, a) => s + a.amount, 0), goalPlan = (Number(plan.tesouro) || 0) + (Number(plan.fii) || 0) + planExtras().reduce((s, g) => s + g.amount, 0);   // meta só de Tesouro e renda variável; a renda fixa é o que sobra, sem meta
   const rend = state.yieldByMonth[m] || 0;
   // pendências
   const todo = [];
@@ -1817,10 +1865,14 @@ function viewHoje() {
 function viewResumo() {
   const m = state.selectedMonth, inc = incomeFor(m), exp = totalExpenses(), sobra = inc.value - exp;
   const T = totals(), P = passiveMonthly(), ap = aportesOfMonth(m);
-  const done = c => ap.filter(a => a.cat === c).reduce((s, a) => s + a.amount, 0);
-  const plan = state.plan, caixaAuto = Math.max(0, sobra - plan.amort - plan.tesouro - plan.fii), caixaIsAuto = !(Number(plan.caixa) > 0), caixaPlan = caixaIsAuto ? caixaAuto : Number(plan.caixa);   // vazio ou 0 = automático (o que sobra)
-  const rows = [['tesouro', 'Tesouro Direto', plan.tesouro, 'var(--cyan)'], ['caixa', 'Renda Fixa', caixaPlan, 'var(--brand)'], ['fii', 'Renda variável (FIIs, ações, ETFs)', plan.fii, 'var(--violet)']];
-  const totalDone = ap.filter(a => a.cat !== 'amort').reduce((s, a) => s + a.amount, 0), amortDone = done('amort');
+  const extras = planExtras(), extrasSum = extras.reduce((s, g) => s + g.amount, 0);
+  const done = c => ap.filter(a => a.cat === c && !aporteGoal(a)).reduce((s, a) => s + a.amount, 0);
+  const plan = state.plan, caixaAuto = Math.max(0, sobra - plan.amort - plan.tesouro - plan.fii - extrasSum), caixaIsAuto = !(Number(plan.caixa) > 0) && !planOff('caixa'), caixaPlan = planOff('caixa') ? 0 : caixaIsAuto ? caixaAuto : Number(plan.caixa);   // vazio ou 0 = automático (o que sobra)
+  const rows = [['tesouro', 'Tesouro Direto', plan.tesouro, 'var(--cyan)'], ['caixa', 'Renda Fixa', caixaPlan, 'var(--brand)'], ['fii', 'Renda variável (FIIs, ações, ETFs)', plan.fii, 'var(--violet)']].filter(r => !(planOff(r[0]) && !(done(r[0]) > 0)))
+    .map(([c, name, planned, color]) => ({ id: c, name, planned: Number(planned) || 0, dn: done(c), color, auto: c === 'caixa' && caixaIsAuto, edit: 'editCatAporte' }))
+    .concat(extras.map(g => ({ id: g.id, name: g.name, planned: g.amount, dn: ap.filter(a => aporteGoal(a) === g.id).reduce((s, a) => s + a.amount, 0), color: 'var(--amber)', auto: false, edit: 'editMeta' })));
+  const metasSum = rows.reduce((s, r) => s + r.planned, 0), avail = Math.max(0, sobra - plan.amort);
+  const totalDone = ap.filter(a => a.cat !== 'amort').reduce((s, a) => s + a.amount, 0), amortDone = ap.filter(a => a.cat === 'amort').reduce((s, a) => s + a.amount, 0);
   const tot = T.patrimonio || 1;
   const next3 = [0, 1, 2].map(i => { const mm = addMonths(curMonth(), i); return { m: mm, cup: couponsInMonth(mm), fii: P.fii }; });
   const ySoFar = state.yieldByMonth[curMonth()] || 0;
@@ -1834,12 +1886,13 @@ function viewResumo() {
 
   <div class="grid cols2" style="margin-top:12px">
     <div class="card">
-      <h2>Investimentos de ${mlabel(m)} <span class="sub">${brl(totalDone)} de ${brl(Math.max(0, sobra - plan.amort))}</span></h2>
-      ${rows.map(([c, name, planned, color]) => `<div class="item"><div class="row between"><span class="name">${name} <button class="btn sm ghost" data-act="editCatAporte" data-id="${c}" title="Corrigir o valor investido">✎</button></span><span class="num mut">${planned > 0 ? `${brl(done(c))} / ${brl(planned)}${c === 'caixa' && caixaIsAuto ? ' <small>(automática)</small>' : ''}` : `${brl(done(c))} <small>investidos · sem meta</small>`}</span></div><div style="margin-top:7px">${progress(planned > 0 ? done(c) : done(c) > 0 ? 1 : 0, planned > 0 ? planned : 1, color)}</div></div>`).join('')}
+      <h2>Investimentos de ${mlabel(m)} <span class="sub">${brl(totalDone)} de ${brl(metasSum)}</span></h2>
+      ${rows.map(r => `<div class="item"><div class="row between"><span class="name">${esc(r.name)} <button class="btn sm ghost" data-act="${r.edit}" data-id="${r.id}" title="${r.edit === 'editMeta' ? 'Editar meta' : 'Corrigir o valor investido'}">✎</button><button class="btn sm ghost" data-act="delMeta" data-id="${r.id}" title="Excluir meta">✕</button></span><span class="num mut">${r.planned > 0 ? `${brl(r.dn)} / ${brl(r.planned)}${r.auto ? ' <small>(automática)</small>' : ''}` : `${brl(r.dn)} <small>investidos · sem meta</small>`}</span></div><div style="margin-top:7px">${progress(r.planned > 0 ? r.dn : r.dn > 0 ? 1 : 0, r.planned > 0 ? r.planned : 1, r.color)}</div></div>`).join('')}
       <div class="item"><div class="row between"><span class="lbl">Total investido em ${mlabel(m)}</span><b class="num green" style="font-size:18px">${brl(totalDone)}</b></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn primary" data-act="addAporte">+ Registrar aporte</button><button class="btn" data-act="addTrade" data-v="C">+ Compra de ativo</button><button class="btn ghost" data-act="editPlan">Editar metas</button></div>
+      <div class="item"><div class="row between"><span class="lbl">Soma das metas</span><b class="num" style="font-size:16px">${brl(metasSum)}</b></div><div class="hint">${totalDone + 0.005 >= metasSum ? 'Metas do mês batidas.' : `Faltam ${brl(metasSum - totalDone)} para bater todas.`} Disponível para investir: renda ${brl(inc.value)} − despesas ${brl(exp)} − financiamento ${brl(plan.amort)} = <b>${brl(avail)}</b>.</div></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" data-act="addAporte">+ Registrar aporte</button><button class="btn" data-act="addTrade" data-v="C">+ Compra de ativo</button><button class="btn ghost" data-act="addMeta">+ Meta</button><button class="btn ghost" data-act="editPlan">Editar metas</button></div>
       <div class="item" style="margin-top:14px"><div class="row between"><span class="name">Financiamento <small class="mut">(não é investimento)</small> <button class="btn sm ghost" data-act="editCatAporte" data-id="amort" title="Corrigir o valor pago no mês">✎</button></span><span class="num mut">${plan.amort > 0 ? `${brl(amortDone)} / ${brl(plan.amort)}` : brl(amortDone)}</span></div><div style="margin-top:7px">${progress(plan.amort > 0 ? amortDone : amortDone > 0 ? 1 : 0, plan.amort > 0 ? plan.amort : 1, 'var(--blue)')}</div><div class="hint">Total amortizado até agora: <b>${brl(state.amortAccumulated)}</b></div><div class="row" style="margin-top:8px"><button class="btn sm primary" data-act="amortizar">+ Registrar amortização</button></div></div>
-      ${(() => { const metas = plan.amort + plan.tesouro + plan.fii + (plan.caixa != null && plan.caixa !== '' ? Number(plan.caixa) : 0); return sobra < metas ? `<div class="hint rose" style="margin-top:10px">As metas somam mais do que a sobra do mês (${brl(metas)}).</div>` : ''; })()}
+      ${(() => { const metas = plan.amort + plan.tesouro + plan.fii + extrasSum + (plan.caixa != null && plan.caixa !== '' ? Number(plan.caixa) : 0); return sobra < metas ? `<div class="hint rose" style="margin-top:10px">As metas somam mais do que a sobra do mês (${brl(metas)}).</div>` : ''; })()}
     </div>
 
     <div class="card">
