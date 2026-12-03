@@ -333,7 +333,7 @@ function normalize(raw) {
   s.fx = (s.fx && typeof s.fx === 'object') ? s.fx : { rate: 0, at: 0, manual: false };
   s.plan = s.plan || { amort: 2000, tesouro: 3900, fii: 0 };
   if (s.plan.caixa === undefined) s.plan.caixa = null;
-  s.plan.extra = toArr(s.plan.extra); s.plan.off = (s.plan.off && typeof s.plan.off === 'object') ? s.plan.off : {};   // metas extras e metas padrão removidas   // null = automático (o que sobrar)
+  s.plan.extra = toArr(s.plan.extra); s.plan.off = (s.plan.off && typeof s.plan.off === 'object') ? s.plan.off : {}; s.plan.names = (s.plan.names && typeof s.plan.names === 'object') ? s.plan.names : {};   // metas extras e metas padrão removidas   // null = automático (o que sobrar)
   s.meli = { usd: Number(s.meli && s.meli.usd) || 0, entries: toArr(s.meli && s.meli.entries) };   // Meli Dólar (Mercado Pago): saldo em US$, 1 Meli Dólar = 1 dólar
   s.yieldByMonth = s.yieldByMonth || {};
   s.snapshots = s.snapshots || {};
@@ -712,6 +712,8 @@ const aportesOfMonth = m => state.aportes.filter(a => (a.date || '').slice(0, 7)
 const planExtras = () => toArr(state.plan.extra).map(g => ({ ...g, amount: Number(g.amount) || 0 }));
 const aporteGoal = a => { const ex = planExtras(); if (a.goal && ex.some(g => g.id === a.goal)) return a.goal; if (a.kind && a.target) { const g = ex.find(x => x.dest === `${a.kind}:${a.target}`); if (g) return g.id; } return ''; };
 const goalDestOpts = () => [['', 'Nenhum: escolho a meta ao registrar o aporte'], ...state.accounts.map(a => [`account:${a.id}`, `Renda fixa — ${a.name}`]), ...state.tesouro.filter(t => !t.blocked).map(t => [`tesouro:${t.id}`, `Tesouro — ${t.name}`])];   // meta extra a que o aporte pertence (vazio = pelo tipo)
+const BASE_NAMES = { tesouro: 'Tesouro Direto', caixa: 'Renda Fixa', fii: 'Renda variável (FIIs, ações, ETFs)' };
+const baseName = c => (state.plan.names && String(state.plan.names[c] || '').trim()) || BASE_NAMES[c];
 const planOff = c => !!(state.plan.off && state.plan.off[c]);
 
 /* =========================================================
@@ -782,7 +784,7 @@ const A = {
         state.plan = { ...state.plan, amort: num(v.amort), tesouro: num(v.tesouro), caixa: String(v.caixa).trim() === '' || !(num(v.caixa) > 0) ? null : num(v.caixa), fii: num(v.fii), off }; save(); } });
   },
   addMeta() {
-    const base = { tesouro: 'Tesouro Direto', caixa: 'Renda Fixa', fii: 'Renda variável (FIIs, ações, ETFs)' }, offs = Object.keys(base).filter(c => planOff(c));
+    const base = { tesouro: baseName('tesouro'), caixa: baseName('caixa'), fii: baseName('fii') }, offs = Object.keys(base).filter(c => planOff(c));
     openForm({ title: 'Nova meta', note: 'Crie uma meta própria (ex.: Reserva de emergência, Cripto, ETF no exterior). Ao registrar um aporte, escolha a qual meta ele pertence. Metas removidas voltam por aqui também.',
       fields: [...(offs.length ? [{ k: 'tipo', label: 'O que adicionar', type: 'select', value: 'new', options: [['new', 'Meta nova (nome livre)'], ...offs.map(c => [c, `Voltar a meta: ${base[c]}`])] }] : []),
                { k: 'name', label: 'Nome da meta (se for nova)', value: '' }, { k: 'amount', label: 'Valor da meta no mês (R$)', value: '' },
@@ -792,6 +794,22 @@ const A = {
         if (t === 'new') { if (!String(v.name).trim()) { toast('Dê um nome à meta'); return false; } if (!(amt > 0)) { toast('Informe o valor da meta'); return false; } state.plan.extra = [...planExtras(), { id: uid('mt'), name: String(v.name).trim(), amount: amt, dest: v.dest || '' }]; }
         else { state.plan.off = { ...state.plan.off, [t]: false }; if (t === 'caixa') state.plan.caixa = amt > 0 ? amt : null; else if (amt > 0) state.plan[t] = amt; }
         save(); toast('Meta adicionada');
+      } });
+  },
+  editBase(c) {
+    const m = state.selectedMonth, cur = aportesOfMonth(m).filter(a => a.cat === c && !aporteGoal(a)).reduce((t, a) => t + a.amount, 0), isC = c === 'caixa';
+    openForm({ title: 'Editar meta', note: 'Para trocar o valor investido, digite o total correto: o sistema cria um ajuste com a diferença, sem mexer em saldos.',
+      fields: [{ k: 'name', label: 'Nome da meta', value: baseName(c), required: true },
+               { k: 'amount', label: 'Valor da meta (R$)', value: isC ? (Number(state.plan.caixa) > 0 ? state.plan.caixa : '') : state.plan[c], hint: isC ? 'Vazio = automático (o que sobrar depois das outras metas e do financiamento).' : '' },
+               { k: 'inv', label: `Investido em ${mlabel(m)} (R$)`, value: Math.round(cur * 100) / 100 }],
+      onSubmit(v) {
+        const nm = String(v.name).trim(); if (!nm) { toast('Dê um nome à meta'); return false; }
+        state.plan.names = { ...state.plan.names, [c]: nm === BASE_NAMES[c] ? '' : nm };
+        const amt = num(v.amount); if (isC) state.plan.caixa = amt > 0 ? amt : null; else state.plan[c] = amt;
+        if (amt > 0) state.plan.off = { ...state.plan.off, [c]: false };
+        const diff = Math.round((num(v.inv) - cur) * 100) / 100;
+        if (v.inv !== '' && Math.abs(diff) >= 0.005) { const today = todayStr(), date = today.slice(0, 7) === m ? today : m + '-28'; state.aportes.push({ id: uid('ap'), date, cat: c, kind: 'ajuste', target: '', label: 'Ajuste manual', amount: diff, noBal: true }); }
+        save();
       } });
   },
   editMeta(id) {
@@ -808,7 +826,7 @@ const A = {
       } });
   },
   delMeta(id) {
-    const base = { tesouro: 'Tesouro Direto', caixa: 'Renda Fixa', fii: 'Renda variável' };
+    const base = { tesouro: baseName('tesouro'), caixa: baseName('caixa'), fii: baseName('fii') };
     if (base[id]) {
       if (!confirm(`Remover a meta de ${base[id]}? Os aportes já feitos continuam contando no total. Dá para voltar em “+ Meta”.`)) return;
       state.plan.off = { ...state.plan.off, [id]: true }; if (id === 'caixa') state.plan.caixa = null; else state.plan[id] = 0; save(); return;
@@ -1904,8 +1922,8 @@ function viewResumo() {
   const extras = planExtras(), extrasSum = extras.reduce((s, g) => s + g.amount, 0);
   const done = c => ap.filter(a => a.cat === c && !aporteGoal(a)).reduce((s, a) => s + a.amount, 0);
   const plan = state.plan, caixaAuto = Math.max(0, sobra - plan.amort - plan.tesouro - plan.fii - extrasSum), caixaIsAuto = !(Number(plan.caixa) > 0) && !planOff('caixa'), caixaPlan = planOff('caixa') ? 0 : caixaIsAuto ? caixaAuto : Number(plan.caixa);   // vazio ou 0 = automático (o que sobra)
-  const rows = [['tesouro', 'Tesouro Direto', plan.tesouro, 'var(--cyan)'], ['caixa', 'Renda Fixa', caixaPlan, 'var(--brand)'], ['fii', 'Renda variável (FIIs, ações, ETFs)', plan.fii, 'var(--violet)']].filter(r => !(planOff(r[0]) && !(done(r[0]) > 0)))
-    .map(([c, name, planned, color]) => ({ id: c, name, planned: Number(planned) || 0, dn: done(c), color, auto: c === 'caixa' && caixaIsAuto, edit: 'editCatAporte' }))
+  const rows = [['tesouro', baseName('tesouro'), plan.tesouro, 'var(--cyan)'], ['caixa', baseName('caixa'), caixaPlan, 'var(--brand)'], ['fii', baseName('fii'), plan.fii, 'var(--violet)']].filter(r => !(planOff(r[0]) && !(done(r[0]) > 0)))
+    .map(([c, name, planned, color]) => ({ id: c, name, planned: Number(planned) || 0, dn: done(c), color, auto: c === 'caixa' && caixaIsAuto, edit: 'editBase' }))
     .concat(extras.map(g => ({ id: g.id, name: g.name, planned: g.amount, dn: ap.filter(a => aporteGoal(a) === g.id).reduce((s, a) => s + a.amount, 0), color: 'var(--amber)', auto: false, edit: 'editMeta' })));
   const metasSum = rows.reduce((s, r) => s + r.planned, 0), avail = Math.max(0, sobra - plan.amort);
   const totalDone = ap.filter(a => a.cat !== 'amort').reduce((s, a) => s + a.amount, 0), amortDone = ap.filter(a => a.cat === 'amort').reduce((s, a) => s + a.amount, 0);
@@ -1923,7 +1941,7 @@ function viewResumo() {
   <div class="grid cols2" style="margin-top:12px">
     <div class="card">
       <h2>Investimentos de ${mlabel(m)} <span class="sub">${brl(totalDone)} de ${brl(metasSum)}</span></h2>
-      ${rows.map(r => `<div class="item"><div class="row between"><span class="name">${esc(r.name)} <button class="btn sm ghost" data-act="${r.edit}" data-id="${r.id}" title="${r.edit === 'editMeta' ? 'Editar meta' : 'Corrigir o valor investido'}">✎</button><button class="btn sm ghost" data-act="delMeta" data-id="${r.id}" title="Excluir meta">✕</button></span><span class="num mut">${r.planned > 0 ? `${brl(r.dn)} / ${brl(r.planned)}${r.auto ? ' <small>(automática)</small>' : ''}` : `${brl(r.dn)} <small>investidos · sem meta</small>`}</span></div><div style="margin-top:7px">${progress(r.planned > 0 ? r.dn : r.dn > 0 ? 1 : 0, r.planned > 0 ? r.planned : 1, r.color)}</div></div>`).join('')}
+      ${rows.map(r => `<div class="item"><div class="row between"><span class="name">${esc(r.name)} <button class="btn sm ghost" data-act="${r.edit}" data-id="${r.id}" title="Editar meta">✎</button><button class="btn sm ghost" data-act="delMeta" data-id="${r.id}" title="Excluir meta">✕</button></span><span class="num mut">${r.planned > 0 ? `${brl(r.dn)} / ${brl(r.planned)}${r.auto ? ' <small>(automática)</small>' : ''}` : `${brl(r.dn)} <small>investidos · sem meta</small>`}</span></div><div style="margin-top:7px">${progress(r.planned > 0 ? r.dn : r.dn > 0 ? 1 : 0, r.planned > 0 ? r.planned : 1, r.color)}</div></div>`).join('')}
       <div class="item"><div class="row between"><span class="lbl">Total investido em ${mlabel(m)}</span><b class="num green" style="font-size:18px">${brl(totalDone)}</b></div></div>
       <div class="item"><div class="row between"><span class="lbl">Soma das metas</span><b class="num" style="font-size:16px">${brl(metasSum)}</b></div><div class="hint">${totalDone + 0.005 >= metasSum ? 'Metas do mês batidas.' : `Faltam ${brl(metasSum - totalDone)} para bater todas.`} Disponível para investir: renda ${brl(inc.value)} − despesas ${brl(exp)} − financiamento ${brl(plan.amort)} = <b>${brl(avail)}</b>.</div></div>
       <div class="row" style="margin-top:12px"><button class="btn primary" data-act="addAporte">+ Registrar aporte</button><button class="btn" data-act="addTrade" data-v="C">+ Compra de ativo</button><button class="btn ghost" data-act="addMeta">+ Meta</button><button class="btn ghost" data-act="editPlan">Editar metas</button></div>
