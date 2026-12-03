@@ -1,90 +1,95 @@
 {
-  "updatedAt": "2026-12-03T15:36:17.572Z",
+  "updatedAt": "2026-12-03T17:08:44.337Z",
   "quotes": {
     "MXRF11": {
-      "price": 8.81,
-      "change": 0.11,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 8.8,
+      "change": 0,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "HGLG11": {
-      "price": 143.1,
-      "change": 0.06,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 143.04,
+      "change": 0.01,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "LVBI11": {
-      "price": 101.27,
-      "change": -0.94,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 102,
+      "change": -0.22,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "TRXF11": {
-      "price": 53.46,
-      "change": -1.55,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 53.38,
+      "change": -1.69,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "XPML11": {
-      "price": 89.51,
-      "change": -0.43,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 89.76,
+      "change": -0.16,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "KNCR11": {
-      "price": 102.36,
-      "change": 0.07,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 102.34,
+      "change": 0.05,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "BTLG11": {
-      "price": 97.23,
-      "change": -0.58,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 97.19,
+      "change": -0.62,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "KNRI11": {
-      "price": 149.43,
-      "change": -0.29,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 149.95,
+      "change": 0.05,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "RZTR11": {
-      "price": 69.57,
-      "change": -0.6,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 69.7,
+      "change": -0.41,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "EGIE3": {
-      "price": 25.83,
-      "change": 0.16,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 25.97,
+      "change": 0.7,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "ALUP11": {
-      "price": 34.58,
-      "change": -0.29,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 34.66,
+      "change": -0.06,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "BBSE3": {
-      "price": 36.17,
-      "change": -1.31,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 36.07,
+      "change": -1.58,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "ITUB4": {
-      "price": 40.53,
-      "change": -1.96,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 40.86,
+      "change": -1.16,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "CMIG4": {
-      "price": 11.2,
-      "change": -0.27,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 11.25,
+      "change": 0.18,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "WEGE3": {
-      "price": 49.05,
-      "change": 0.86,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 49.01,
+      "change": 0.78,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "ITSA4": {
-      "price": 13.45,
-      "change": -1.32,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 13.51,
+      "change": -0.88,
+      "time": "2026-12-03T17:08:30.000Z"
     },
     "PSSA3": {
-      "price": 43.34,
-      "change": -1.28,
-      "time": "2026-12-03T15:35:30.000Z"
+      "price": 43.27,
+      "change": -1.44,
+      "time": "2026-12-03T17:08:30.000Z"
+    },
+    "SPXI11": {
+      "price": 57.2,
+      "change": 0.51,
+      "time": "2026-12-03T17:08:30.000Z"
     }
   },
   "dividends": {
@@ -6974,11 +6979,11 @@
       "asOf": "2026-10-01 00:00:00+00"
     },
     "TRXF11": {
-      "priceToNav": 0.5616837,
+      "priceToNav": 0.5656144,
       "dividendYield12m": 0.21731123,
       "dividendYield1m": 0.017127072,
-      "navPerShare": 96.6736267805162,
-      "equity": 6035402288.12,
+      "navPerShare": 96.0018017617646,
+      "equity": 5993459781.25,
       "asOf": "2026-09-01 00:00:00+00"
     },
     "XPML11": {
@@ -7023,56 +7028,56 @@
     },
     "EGIE3": {
       "priceToBook": 1.7135357,
-      "dividendYield": 0.0434,
+      "dividendYield": 0.0431,
       "trailingEps": 2.7787617404801077,
       "trailingPE": 9.281113,
       "beta": 0.8429255
     },
     "ALUP11": {
-      "priceToBook": 1.1823375072785145,
-      "dividendYield": 0.0285,
+      "priceToBook": 1.1816556517379848,
+      "dividendYield": 0.0286,
       "trailingEps": 3.1269932860175502,
-      "trailingPE": 11.090525891140452,
+      "trailingPE": 11.084129970788005,
       "beta": 0.9222503
     },
     "BBSE3": {
       "priceToBook": 5.2789154,
-      "dividendYield": 0.1252,
+      "dividendYield": 0.1273,
       "trailingEps": 4.732818584526631,
       "trailingPE": 7.7437997,
       "beta": 0.38325942
     },
     "ITUB4": {
       "priceToBook": 1.9882705,
-      "dividendYield": 0.075,
+      "dividendYield": 0.0759,
       "trailingEps": 4.330240902344423,
       "trailingPE": 9.546813,
       "beta": 1.0781262
     },
     "CMIG4": {
       "priceToBook": 1.0462219,
-      "dividendYield": 0.1015,
+      "dividendYield": 0.1013,
       "trailingEps": 1.9272419081398935,
       "trailingPE": 5.82698,
       "beta": 0.85216534
     },
     "WEGE3": {
       "priceToBook": 10.227854,
-      "dividendYield": 0.0319,
+      "dividendYield": 0.0316,
       "trailingEps": 1.4935261047619104,
       "trailingPE": 32.560528,
       "beta": 0.3409211
     },
     "ITSA4": {
       "priceToBook": 1.5600477,
-      "dividendYield": 0.0828,
+      "dividendYield": 0.0836,
       "trailingEps": 1.686242892279765,
       "trailingPE": 8.083058,
       "beta": 1.0950336
     },
     "PSSA3": {
       "priceToBook": 1.6986433,
-      "dividendYield": 0.0683,
+      "dividendYield": 0.0693,
       "trailingEps": 5.708632196617415,
       "trailingPE": 7.6901083,
       "beta": 0.62925255
@@ -7080,9 +7085,9 @@
   },
   "fx": {
     "USDBRL": {
-      "bid": 5.5906,
-      "ask": 5.5912,
-      "at": "2026-12-02 16:03:17"
+      "bid": 5.6059,
+      "ask": 5.6065,
+      "at": "2026-12-03 16:07:19"
     }
   },
   "macro": {
