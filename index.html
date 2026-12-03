@@ -710,7 +710,8 @@ function passiveMonthly() {
 }
 const aportesOfMonth = m => state.aportes.filter(a => (a.date || '').slice(0, 7) === m);
 const planExtras = () => toArr(state.plan.extra).map(g => ({ ...g, amount: Number(g.amount) || 0 }));
-const aporteGoal = a => a.goal && planExtras().some(g => g.id === a.goal) ? a.goal : '';   // meta extra a que o aporte pertence (vazio = pelo tipo)
+const aporteGoal = a => { const ex = planExtras(); if (a.goal && ex.some(g => g.id === a.goal)) return a.goal; if (a.kind && a.target) { const g = ex.find(x => x.dest === `${a.kind}:${a.target}`); if (g) return g.id; } return ''; };
+const goalDestOpts = () => [['', 'Nenhum: escolho a meta ao registrar o aporte'], ...state.accounts.map(a => [`account:${a.id}`, `Renda fixa — ${a.name}`]), ...state.tesouro.filter(t => !t.blocked).map(t => [`tesouro:${t.id}`, `Tesouro — ${t.name}`])];   // meta extra a que o aporte pertence (vazio = pelo tipo)
 const planOff = c => !!(state.plan.off && state.plan.off[c]);
 
 /* =========================================================
@@ -784,22 +785,23 @@ const A = {
     const base = { tesouro: 'Tesouro Direto', caixa: 'Renda Fixa', fii: 'Renda variável (FIIs, ações, ETFs)' }, offs = Object.keys(base).filter(c => planOff(c));
     openForm({ title: 'Nova meta', note: 'Crie uma meta própria (ex.: Reserva de emergência, Cripto, ETF no exterior). Ao registrar um aporte, escolha a qual meta ele pertence. Metas removidas voltam por aqui também.',
       fields: [...(offs.length ? [{ k: 'tipo', label: 'O que adicionar', type: 'select', value: 'new', options: [['new', 'Meta nova (nome livre)'], ...offs.map(c => [c, `Voltar a meta: ${base[c]}`])] }] : []),
-               { k: 'name', label: 'Nome da meta (se for nova)', value: '' }, { k: 'amount', label: 'Valor da meta no mês (R$)', value: '' }],
+               { k: 'name', label: 'Nome da meta (se for nova)', value: '' }, { k: 'amount', label: 'Valor da meta no mês (R$)', value: '' },
+               { k: 'dest', label: 'Destino ligado à meta (opcional)', type: 'select', value: '', options: goalDestOpts(), hint: 'Todo aporte para esse destino soma nesta meta automaticamente.' }],
       onSubmit(v) {
         const t = v.tipo || 'new', amt = num(v.amount);
-        if (t === 'new') { if (!String(v.name).trim()) { toast('Dê um nome à meta'); return false; } if (!(amt > 0)) { toast('Informe o valor da meta'); return false; } state.plan.extra = [...planExtras(), { id: uid('mt'), name: String(v.name).trim(), amount: amt }]; }
+        if (t === 'new') { if (!String(v.name).trim()) { toast('Dê um nome à meta'); return false; } if (!(amt > 0)) { toast('Informe o valor da meta'); return false; } state.plan.extra = [...planExtras(), { id: uid('mt'), name: String(v.name).trim(), amount: amt, dest: v.dest || '' }]; }
         else { state.plan.off = { ...state.plan.off, [t]: false }; if (t === 'caixa') state.plan.caixa = amt > 0 ? amt : null; else if (amt > 0) state.plan[t] = amt; }
         save(); toast('Meta adicionada');
       } });
   },
   editMeta(id) {
     const g = planExtras().find(x => x.id === id); if (!g) return;
-    const m = state.selectedMonth, cur = aportesOfMonth(m).filter(a => a.goal === id).reduce((t, a) => t + a.amount, 0);
+    const m = state.selectedMonth, cur = aportesOfMonth(m).filter(a => aporteGoal(a) === id).reduce((t, a) => t + a.amount, 0);
     openForm({ title: 'Editar meta', note: 'Para trocar o valor investido, digite o total correto: o sistema cria um ajuste com a diferença, sem mexer em saldos.',
-      fields: [{ k: 'name', label: 'Nome da meta', value: g.name, required: true }, { k: 'amount', label: 'Valor da meta (R$)', value: g.amount }, { k: 'inv', label: `Investido em ${mlabel(m)} (R$)`, value: Math.round(cur * 100) / 100 }],
+      fields: [{ k: 'name', label: 'Nome da meta', value: g.name, required: true }, { k: 'amount', label: 'Valor da meta (R$)', value: g.amount }, { k: 'dest', label: 'Destino ligado à meta', type: 'select', value: g.dest || '', options: goalDestOpts(), hint: 'Todo aporte para esse destino soma nesta meta automaticamente.' }, { k: 'inv', label: `Investido em ${mlabel(m)} (R$)`, value: Math.round(cur * 100) / 100 }],
       onSubmit(v) {
         if (!String(v.name).trim()) { toast('Dê um nome à meta'); return false; }
-        state.plan.extra = planExtras().map(x => x.id === id ? { ...x, name: String(v.name).trim(), amount: num(v.amount) } : x);
+        state.plan.extra = planExtras().map(x => x.id === id ? { ...x, name: String(v.name).trim(), amount: num(v.amount), dest: v.dest || '' } : x);
         const diff = Math.round((num(v.inv) - cur) * 100) / 100;
         if (v.inv !== '' && Math.abs(diff) >= 0.005) { const today = todayStr(), date = today.slice(0, 7) === m ? today : m + '-28'; state.aportes.push({ id: uid('ap'), date, cat: 'caixa', kind: 'ajuste', target: '', label: 'Ajuste manual', amount: diff, noBal: true, goal: id }); }
         save();
