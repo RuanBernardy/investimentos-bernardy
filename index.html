@@ -725,19 +725,21 @@ function closeSheet() { $('modal').classList.add('hidden'); $('sheet').innerHTML
 $('modal').addEventListener('mousedown', e => { if (e.target === $('modal')) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
+let formBack = null, curBack = null;   // quando o formulário foi aberto de dentro de outra tela (ex.: Gerenciar metas), guarda como voltar
 function openForm({ title, fields, submit = 'Salvar', onSubmit, note, onOpen }) {
+  const back = formBack; formBack = null; curBack = back;
   const html = fields.map(f => {
     if (f.row) return `<div class="two">${f.row.map(fieldHTML).join('')}</div>`;
     return fieldHTML(f);
   }).join('');
   openSheet(`<form id="theForm"><h3>${esc(title)}</h3>${note ? `<p class="hint" style="margin:-6px 0 12px">${note}</p>` : ''}${html}
-    <div class="actions"><button type="button" class="btn" data-act="closeSheet">Cancelar</button><button class="btn primary">${esc(submit)}</button></div></form>`);
+    <div class="actions">${back ? '<button type="button" class="btn" data-act="backForm">← Voltar</button>' : '<button type="button" class="btn" data-act="closeSheet">Cancelar</button>'}<button class="btn primary">${esc(submit)}</button></div></form>`);
   if (onOpen) onOpen();
   $('theForm').onsubmit = e => {
     e.preventDefault();
     const v = {};
     fields.flatMap(f => f.row || [f]).forEach(f => { v[f.k] = $('f_' + f.k).value; });
-    if (onSubmit(v) !== false) closeSheet();
+    if (onSubmit(v) !== false) { closeSheet(); if (back) { curBack = null; back(); } }
   };
 }
 function fieldHTML(f) {
@@ -775,7 +777,7 @@ const A = {
 
   /* ---- plano / aportes ---- */
   metasSheet() { metasSheetOpen(); },
-  editAmort() {
+  editAmortPlan() {
     openForm({ title: 'Financiamento do mês', note: 'Não é investimento: esse valor sai da renda antes de calcular o que sobra para as metas.',
       fields: [{ k: 'amort', label: 'Parcela que pretendo amortizar no mês (R$)', value: state.plan.amort }],
       onSubmit(v) { state.plan.amort = num(v.amort); save(); } });
@@ -1068,6 +1070,11 @@ const A = {
   settings() { settingsSheet(); },
   recoverOld() { recoverLegacy(false); },
   syncNow() { pullNow(true); },
+  backForm() { const b = curBack; curBack = null; if (b) b(); else closeSheet(); },
+  mBase(id) { formBack = metasSheetOpen; A.editBase(id); },
+  mMeta(id) { formBack = metasSheetOpen; A.editMeta(id); },
+  mAmort() { formBack = metasSheetOpen; A.editAmortPlan(); },
+  mAdd() { formBack = metasSheetOpen; A.addMeta(); },
   delMetaS(id) { A.delMeta(id); metasSheetOpen(); },
   exportJSON() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1273,14 +1280,14 @@ function tradeForm(side) {
 function metasSheetOpen() {
   const m = state.selectedMonth, inc = incomeFor(m), exp = totalExpenses(), sobra = inc.value - exp, plan = state.plan, ex = planExtras(), exSum = ex.reduce((s, g) => s + g.amount, 0);
   const caixaAuto = !(Number(plan.caixa) > 0), caixaVal = caixaAuto ? Math.max(0, sobra - plan.amort - plan.tesouro - plan.fii - exSum) : Number(plan.caixa);
-  const items = [...['tesouro', 'caixa', 'fii'].filter(c => !planOff(c)).map(c => ({ id: c, name: baseName(c), val: c === 'caixa' ? caixaVal : Number(plan[c]) || 0, auto: c === 'caixa' && caixaAuto, ed: 'editBase' })), ...ex.map(g => ({ id: g.id, name: g.name, val: g.amount, auto: false, ed: 'editMeta' }))];
+  const items = [...['tesouro', 'caixa', 'fii'].filter(c => !planOff(c)).map(c => ({ id: c, name: baseName(c), val: c === 'caixa' ? caixaVal : Number(plan[c]) || 0, auto: c === 'caixa' && caixaAuto, ed: 'mBase' })), ...ex.map(g => ({ id: g.id, name: g.name, val: g.amount, auto: false, ed: 'mMeta' }))];
   const sum = items.reduce((s, r) => s + r.val, 0);
   openSheet(`<h3>Metas do mês</h3>
     <div class="hint" style="margin-bottom:8px">Toque em ✎ para editar o nome, o valor e o que já foi investido. A Renda Fixa fica com o que sobrar quando não tem valor definido.</div>
     ${items.map(r => `<div class="item"><div class="row between"><span class="name">${esc(r.name)}</span><span class="row" style="gap:6px"><span class="num mut">${brl(r.val)}${r.auto ? ' <small>(auto)</small>' : ''}</span><button type="button" class="btn sm ghost" data-act="${r.ed}" data-id="${r.id}" title="Editar">✎</button><button type="button" class="btn sm ghost" data-act="delMetaS" data-id="${r.id}" title="Excluir">✕</button></span></div></div>`).join('') || '<div class="hint">Nenhuma meta. Use “+ Meta”.</div>'}
     <div class="item"><div class="row between"><span class="lbl">Soma das metas</span><b class="num">${brl(sum)}</b></div></div>
-    <div class="item"><div class="row between"><span class="name">Financiamento <small class="mut">(não é investimento)</small></span><span class="row" style="gap:6px"><span class="num mut">${brl(plan.amort)}</span><button type="button" class="btn sm ghost" data-act="editAmort" title="Editar">✎</button></span></div></div>
-    <div class="actions"><button type="button" class="btn" data-act="closeSheet">Fechar</button><button type="button" class="btn primary" data-act="addMeta">+ Meta</button></div>`);
+    <div class="item"><div class="row between"><span class="name">Financiamento <small class="mut">(não é investimento)</small></span><span class="row" style="gap:6px"><span class="num mut">${brl(plan.amort)}</span><button type="button" class="btn sm ghost" data-act="mAmort" title="Editar">✎</button></span></div></div>
+    <div class="actions"><button type="button" class="btn" data-act="closeSheet">Fechar</button><button type="button" class="btn primary" data-act="mAdd">+ Meta</button></div>`);
 }
 function settingsSheet() {
   openSheet(`<form id="setForm"><h3>Configurações</h3>
