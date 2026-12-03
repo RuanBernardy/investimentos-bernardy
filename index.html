@@ -228,6 +228,7 @@ const CLASSES = {
   fii:     { l: 'FII',       cur: 'BRL', src: 'b3', freq: 12 },
   acao:    { l: 'Ação BR',   cur: 'BRL', src: 'b3', freq: 4 },
   etf:     { l: 'ETF BR',    cur: 'BRL', src: 'b3', freq: 2 },
+  etf_usd: { l: 'ETF BR · EUA', cur: 'BRL', src: 'b3', freq: 2, usd: true },   // negociado em reais na B3, mas acompanha índice dos EUA (ex.: SPXI11): conta como exposição ao dólar
   bdr:     { l: 'BDR',       cur: 'BRL', src: 'b3', freq: 4 },
   us_acao: { l: 'Ação EUA',  cur: 'USD', src: 'us', freq: 4 },
   us_etf:  { l: 'ETF EUA',   cur: 'USD', src: 'us', freq: 4 }
@@ -1506,7 +1507,7 @@ const CRIT = {
     { k: 'valor', l: 'Quanto você pretende aplicar', u: 'R$', hint: 'Opcional' }
   ] }
 };
-const critKey = c => c === 'bdr' ? 'us_acao' : c;
+const critKey = c => c === 'bdr' ? 'us_acao' : c === 'etf_usd' ? 'etf' : c;
 const critOf = c => CRIT[critKey(c)] || CRIT.fii;
 const VERDICTS = {
   buy:   { c: 'v-buy',   t: 'Bom candidato a compra', d: 'Os indicadores ficam bem acima das faixas de referência. Mesmo assim, leia os pontos de atenção e confirme os dados nas fontes oficiais antes de comprar.' },
@@ -1739,7 +1740,7 @@ function viewImposto() {
   const bar = (v, lim) => progress(Math.min(v, lim), lim, v > lim ? 'var(--rose)' : v > lim * 0.8 ? 'var(--amber)' : 'var(--brand)');
   const crit = (nm, v, lim, note) => `<div class="item"><div class="row between"><span>${nm}</span><span class="num ${v > lim ? 'rose' : ''}">${brl(v)} <span class="mut">/ ${brl(lim)}</span></span></div><div style="margin-top:6px">${bar(v, lim)}</div>${note ? `<div class="hint">${note}</div>` : ''}</div>`;
   const hold = E.holdings.sort((a, b) => a.ticker.localeCompare(b.ticker)).map(p => {
-    const c = p.cls, ref = c === 'fii' ? 'Grupo 07 · código 03 (FII)' : c === 'acao' ? 'Grupo 03 · código 01 (ações)' : c === 'etf' ? 'Grupo 07 · código 06 (ETF)' : c === 'us_etf' ? 'Exterior · grupo 07 · código 99' : c === 'us_acao' ? 'Exterior · ações' : 'BDR';
+    const c = p.cls, ref = c === 'fii' ? 'Grupo 07 · código 03 (FII)' : c === 'acao' ? 'Grupo 03 · código 01 (ações)' : c === 'etf' || c === 'etf_usd' ? 'Grupo 07 · código 06 (ETF)' : c === 'us_etf' ? 'Exterior · grupo 07 · código 99' : c === 'us_acao' ? 'Exterior · ações' : 'BDR';
     return `<div class="item"><div class="row between"><span><b>${esc(p.ticker)}</b> <small class="mut">${p.qty % 1 === 0 ? p.qty : nf(p.qty)} un. · ${ref}</small></span><b class="num">${brl(p.costBRL)}</b></div></div>`;
   }).join('');
   const rf = [...state.accounts.map(a => [a.name + (a.inst ? ' — ' + a.inst : ''), a.balance || 0]), ...state.tesouro.map(t => ['Tesouro — ' + t.name, t.amount || 0])].filter(x => x[1] > 0).map(([n, v]) => `<div class="item"><div class="row between"><span>${esc(n)}</span><b class="num">${brl(v)}</b></div></div>`).join('');
@@ -2080,19 +2081,19 @@ function viewCaixa() {
 }
 
 function divisaoCard(T) {
-  const COL = { fii: 'var(--violet)', acao: 'var(--brand)', etf: 'var(--cyan)', bdr: 'var(--amber)', us_acao: '#f472b6', us_etf: '#fb7185' };
+  const COL = { fii: 'var(--violet)', acao: 'var(--brand)', etf: 'var(--cyan)', etf_usd: '#38bdf8', bdr: 'var(--amber)', us_acao: '#f472b6', us_etf: '#fb7185' };
   const by = {}; T.pos.forEach(p => { const k = p.cls in CLASSES ? p.cls : 'fii'; by[k] = (by[k] || 0) + p.value; });
   const items = Object.keys(CLASSES).filter(k => by[k] > 0).map(k => [CLASSES[k].l, by[k], COL[k]]);
   if (T.meli > 0) items.push(['Meli Dólar', T.meli, '#facc15']);
   const total = items.reduce((t, i) => t + i[1], 0); if (!(total > 0)) return '';
-  const ext = (by.us_acao || 0) + (by.us_etf || 0), dolar = ext + (T.meli || 0), br = total - ext - (T.meli || 0);
+  const ext = (by.us_acao || 0) + (by.us_etf || 0) + (by.etf_usd || 0), dolar = ext + (T.meli || 0), br = total - dolar;
   const pc = v => total > 0 ? (v / total * 100).toFixed(1).replace('.', ',') + '%' : '0%';
   return `<div class="card" style="margin-top:12px"><h2>Divisão da carteira</h2><div class="hint" style="margin:-6px 0 10px">Quanto você tem em cada tipo de ativo e quanto está exposto ao dólar</div>
     <div style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:center;max-width:820px;margin:0 auto">
       <div style="flex:0 1 430px;min-width:260px">${pieChart(items)}</div>
       <div style="flex:0 1 230px;min-width:200px;display:grid;gap:12px">
         <div class="item"><div class="lbl">Brasil (reais)</div><b class="num">${brl(br)}</b> <small class="mut">${pc(br)}</small></div>
-        <div class="item"><div class="lbl">Exposição ao dólar</div><b class="num">${brl(dolar)}</b> <small class="mut">${pc(dolar)}</small><div class="hint">Ativos dos EUA + Meli Dólar</div></div>
+        <div class="item"><div class="lbl">Exposição ao dólar</div><b class="num">${brl(dolar)}</b> <small class="mut">${pc(dolar)}</small><div class="hint">Ativos dos EUA, ETFs de índice EUA (ex.: SPXI11) e Meli Dólar</div></div>
       </div>
     </div></div>`;
 }
