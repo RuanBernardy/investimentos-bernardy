@@ -359,7 +359,8 @@ state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
 let lastCurM = curMonth();
 function checkMonthRoll() { const c = curMonth(); if (c === lastCurM) return; if (state.selectedMonth === lastCurM) state.selectedMonth = c; lastCurM = c; if (!gateLocked) render(); }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkMonthRoll(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { checkMonthRoll(); if (synced) pullNow(false); } });
+window.addEventListener('online', () => { if (synced) pullNow(false); });
 setInterval(checkMonthRoll, 60000);
 let tab = (() => { try { return localStorage.getItem(TABK) || 'hoje'; } catch (e) { return 'hoje'; } })();
 let uiMsg = { quotes: '' };
@@ -382,7 +383,7 @@ function setSyncPill() {
   p.classList.remove('on', 'off');
   if (!fb) { t.textContent = 'Só neste aparelho'; return; }
   if (!authUser) { t.textContent = 'Desconectado'; return; }
-  if (fbConnected) { p.classList.add('on'); t.textContent = 'Sincronizado'; }
+  if (fbConnected) { p.classList.add('on'); t.textContent = 'Sincronizado'; p.title = 'Sincronização e configurações' + (lastSyncAt ? ' · última troca com a nuvem às ' + new Date(lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''); }
   else { p.classList.add('off'); t.textContent = 'Offline'; }
 }
 
@@ -427,9 +428,12 @@ $('gateVerOut').addEventListener('click', () => firebase.auth().signOut());
 function startSync() {
   stopSync();
   connRef = fb.ref('.info/connected'); connRef.on('value', s => { fbConnected = s.val() === true; setSyncPill(); });
+  fb.ref('.info/serverTimeOffset').once('value').then(o => { serverOff = Number(o.val()) || 0; }).catch(() => {});
   dataRef = fb.ref(dbPath());
   dataRef.on('value', snap => {
     const r = snap.val();
+    if (r && r.v >= 2) lastRemote = r.updatedAt || 0;
+    lastSyncAt = Date.now();
     if (!r) { if (!state.fiis.trades.length) recoverLegacy(true); else pushNow(); }
     else if (!(r.v >= 2)) {            // dados na nuvem ainda no formato antigo: migra a partir deles
       if (state.updatedAt > 1) pushNow();
@@ -511,14 +515,43 @@ $('gateReset').addEventListener('click', async () => {
 });
 function firstSyncDone() { if (synced) return; synced = true; applyDailyCompound(true); render(); if (fiiPositions().length) refreshQuotes(true); }
 function persistLocal() { try { localStorage.setItem(SK, JSON.stringify(state)); } catch (e) {} }
+let lastRemote = 0, pushBusy = false, pushAgain = false, serverOff = 0, lastSyncAt = 0;
+const nowS = () => Date.now() + serverOff;   // relógio corrigido pelo servidor: celular e computador não discordam por causa da hora
+function applyRemote(r) { lastRemote = r.updatedAt || 0; const m = state.selectedMonth; state = normalize(r); state.selectedMonth = m; persistLocal(); render(); }
 function pushNow() {
   if (!fb || !authUser) return;
   clearTimeout(pushTimer);
-  pushTimer = setTimeout(() => { fb.ref(dbPath()).set(JSON.parse(JSON.stringify(state))).catch(e => console.error(e)); }, 250);
+  pushTimer = setTimeout(doPush, 250);
+}
+function doPush() {   // só grava se ninguém mais mexeu na nuvem desde a última vez que vimos; senão traz a versão mais nova
+  if (!fb || !authUser) return;
+  if (pushBusy) { pushAgain = true; return; }
+  pushBusy = true; const snap = JSON.parse(JSON.stringify(state)), mine = snap.updatedAt || 0;
+  fb.ref(dbPath()).transaction(cur => { if (cur && (cur.updatedAt || 0) > lastRemote && (cur.updatedAt || 0) !== mine) return; return snap; }, (err, ok, ds) => {
+    pushBusy = false;
+    if (err) console.error(err);
+    else if (ok) { lastRemote = mine; lastSyncAt = Date.now(); setSyncPill(); }
+    else { const r = ds && ds.val(); if (r && r.v >= 2) { applyRemote(r); toast('Outro aparelho tinha dados mais novos: atualizei. Confira se seu último lançamento está aí.'); } }
+    if (pushAgain) { pushAgain = false; pushNow(); }
+  }, false);
+}
+async function pullNow(manual) {
+  if (!fb || !authUser) { if (manual) toast('Entre na conta para sincronizar'); return; }
+  try {
+    if (manual) { fb.goOffline(); fb.goOnline(); }
+    const r = (await fb.ref(dbPath()).once('value')).val();
+    if (r && r.v >= 2) {
+      const rt = r.updatedAt || 0, lt = state.updatedAt || 0;
+      if (rt > lt) { applyRemote(r); if (manual) toast('Atualizado com os dados mais novos da nuvem'); }
+      else if (lt > rt) { lastRemote = rt; pushNow(); if (manual) toast('Enviei os dados deste aparelho para a nuvem'); }
+      else { lastRemote = rt; if (manual) toast('Este aparelho já está igual à nuvem'); }
+    }
+    lastSyncAt = Date.now(); setSyncPill();
+  } catch (e) { if (manual) toast('Não consegui falar com a nuvem agora'); }
 }
 function save(rerender = true, bump = true) {
   updateSnapshot();
-  if (bump) state.updatedAt = Date.now();
+  if (bump) state.updatedAt = nowS();
   persistLocal();
   if (bump && synced) pushNow();
   if (rerender) render();
@@ -1008,6 +1041,7 @@ const A = {
   /* ---- configurações ---- */
   settings() { settingsSheet(); },
   recoverOld() { recoverLegacy(false); },
+  syncNow() { pullNow(true); },
   exportJSON() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `investimentos_backup_${todayStr()}.json`;
@@ -1220,7 +1254,7 @@ function settingsSheet() {
       <div class="hint">Conta gratuita em finnhub.io → copie a API key. Também fica só neste aparelho.</div></div>
     <div class="field"><label>Dólar (R$) — deixe vazio para automático</label><input id="s_fx" value="${state.fx && state.fx.manual && state.fx.rate ? String(state.fx.rate).replace('.', ',') : ''}" placeholder="${fxRate() ? 'atual: ' + fxRate().toFixed(4).replace('.', ',') : 'ex: 5,40'}" /></div>
     ${authUser ? `<div class="field"><label>Conta conectada</label><div class="row between"><span class="mut">${esc(authUser.email)}</span><button type="button" class="btn sm danger" data-act="logout">Sair</button></div></div>` : ''}
-    <div class="row" style="margin-bottom:6px"><button type="button" class="btn sm" data-act="exportJSON">⬇ Exportar backup</button><button type="button" class="btn sm" data-act="importJSON">⬆ Importar backup</button>${authUser ? '<button type="button" class="btn sm" data-act="recoverOld">↺ Recuperar dados antigos</button>' : ''}</div>
+    <div class="row" style="margin-bottom:6px"><button type="button" class="btn sm" data-act="exportJSON">⬇ Exportar backup</button><button type="button" class="btn sm" data-act="importJSON">⬆ Importar backup</button>${authUser ? '<button type="button" class="btn sm" data-act="syncNow">⟳ Sincronizar agora</button><button type="button" class="btn sm" data-act="recoverOld">↺ Recuperar dados antigos</button>' : ''}</div>
     <div class="actions"><button type="button" class="btn" data-act="closeSheet">Cancelar</button><button class="btn primary">Salvar</button></div></form>`);
   $('setForm').onsubmit = e => {
     e.preventDefault();
