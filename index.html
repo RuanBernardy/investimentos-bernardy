@@ -334,7 +334,8 @@ function normalize(raw) {
   s.fx = (s.fx && typeof s.fx === 'object') ? s.fx : { rate: 0, at: 0, manual: false };
   s.plan = s.plan || { amort: 2000, tesouro: 3900, fii: 0 };
   if (s.plan.caixa === undefined) s.plan.caixa = null;
-  s.plan.extra = toArr(s.plan.extra); s.plan.off = (s.plan.off && typeof s.plan.off === 'object') ? s.plan.off : {}; s.plan.names = (s.plan.names && typeof s.plan.names === 'object') ? s.plan.names : {};   // metas extras e metas padrão removidas   // null = automático (o que sobrar)
+  s.plan.extra = toArr(s.plan.extra); s.plan.off = (s.plan.off && typeof s.plan.off === 'object') ? s.plan.off : {}; s.plan.names = (s.plan.names && typeof s.plan.names === 'object') ? s.plan.names : {};
+  s.planM = (s.planM && typeof s.planM === 'object' && Object.keys(s.planM).length) ? s.planM : { '0000-00': JSON.parse(JSON.stringify(s.plan)) };   // metas por mês (linha do tempo)   // metas extras e metas padrão removidas   // null = automático (o que sobrar)
   s.meli = { usd: Number(s.meli && s.meli.usd) || 0, entries: toArr(s.meli && s.meli.entries) };   // Meli Dólar (Mercado Pago): saldo em US$, 1 Meli Dólar = 1 dólar
   s.yieldByMonth = s.yieldByMonth || {};
   s.snapshots = s.snapshots || {};
@@ -358,7 +359,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-04.1';
+const APP_VERSION = '2026-12-07.2';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -529,7 +530,7 @@ let lastRemote = 0, pushBusy = false, pushAgain = false, serverOff = 0, lastSync
 const nowS = () => Date.now() + serverOff;   // relógio corrigido pelo servidor: celular e computador não discordam por causa da hora
 const BASEK = 'FINANCE_SYNC_BASE', SNAPK = 'FINANCE_SNAPS';
 const getBase = () => { try { return Number(localStorage.getItem(BASEK)) || 0; } catch (e) { return 0; } };
-const setBase = v => { try { localStorage.setItem(BASEK, String(v || 0)); } catch (e) {} };
+const setBase = (v, st) => { try { localStorage.setItem(BASEK, String(v || 0)); if (st) localStorage.setItem(BASESK, JSON.stringify(st)); } catch (e) {} };
 function snapshotLocal(why) {   // guarda uma cópia deste aparelho antes de qualquer troca por dados da nuvem
   try {
     if (!(state.updatedAt > 1)) return;
@@ -540,7 +541,56 @@ function snapshotLocal(why) {   // guarda uma cópia deste aparelho antes de qua
 }
 const stSummary = st => `${(st.aportes || []).length} aportes · ${((st.fiis && st.fiis.trades) || []).length} compras/vendas · ${(st.incomeSources || []).length} fontes de renda · ${(st.expenses || []).length} despesas · ${(st.accounts || []).length} contas`;
 const fmtT = ms => ms > 1e12 ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
-function reconcile(r, manual) {   // decide entre nuvem e este aparelho; se os dois mudaram, pergunta (nunca apaga em silêncio)
+/* Junção de três vias: base (última versão em comum) x este aparelho x nuvem.
+   Registros têm id: cada lançamento é tratado sozinho, então alterações de aparelhos diferentes se somam em vez de uma apagar a outra. */
+const BASESK = 'FINANCE_SYNC_BASE_STATE';
+const _stable = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x);
+const _jeq = (a, b) => _stable(a) === _stable(b);
+const _isO = v => v && typeof v === 'object' && !Array.isArray(v);
+function mergeState(b, l, r, newerLocal, path) {
+  if (_jeq(l, r)) return l;
+  if (_jeq(b, l)) return r;
+  if (_jeq(b, r)) return l;
+  if (_isO(l) && _isO(r)) {
+    const bb = _isO(b) ? b : {}, out = {};
+    for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) {
+      const hasL = k in l, hasR = k in r;
+      if (hasL && hasR) out[k] = mergeState(bb[k], l[k], r[k], newerLocal, path + '.' + k);
+      else { const present = hasL ? l[k] : r[k]; if (!(k in bb) || !_jeq(bb[k], present)) out[k] = present; }   // só some se o outro lado apagou e este não mexeu
+    }
+    return out;
+  }
+  if (Array.isArray(l) && Array.isArray(r) && [...l, ...r].every(x => _isO(x) && x.id !== undefined)) {
+    const bm = new Map((Array.isArray(b) ? b : []).filter(_isO).map(x => [x.id, x])), lm = new Map(l.map(x => [x.id, x])), rm = new Map(r.map(x => [x.id, x])), out = [];
+    for (const id of [...l.map(x => x.id), ...r.map(x => x.id).filter(i => !lm.has(i))]) {
+      const bi = bm.get(id), li = lm.get(id), ri = rm.get(id);
+      if (li && ri) out.push(mergeState(bi, li, ri, newerLocal, path + '[]'));
+      else { const present = li || ri; if (!bi || !_jeq(bi, present)) out.push(present); }
+    }
+    return out;
+  }
+  if (/(^|\.)(earned|yieldByMonth)\./.test(path) && typeof l === 'number' && typeof r === 'number') return Math.max(l, r);
+  if (/\.lastCompound$/.test(path)) return String(l) > String(r) ? l : r;
+  return newerLocal ? l : r;
+}
+function autoMerge(r) {
+  try {
+    let b = {}; try { b = JSON.parse(localStorage.getItem(BASESK) || '{}'); } catch (e) {}
+    snapshotLocal('antes de juntar com a nuvem');
+    const merged = mergeState(b, JSON.parse(JSON.stringify(state)), JSON.parse(JSON.stringify(r)), (state.updatedAt || 0) >= (r.updatedAt || 0), '');
+    const m = state.selectedMonth; lastRemote = r.updatedAt || 0; merged.updatedAt = nowS(); merged.v = r.v || merged.v;
+    state = normalize(merged); state.selectedMonth = m; persistLocal(); render(); pushNow(); toast('Juntei as alterações dos dois aparelhos');
+  } catch (e) { console.error(e); conflictSheet(r); }
+}
+function reconcile(r, manual) {   // nuvem x este aparelho: se só um lado mudou, copia; se os dois mudaram, junta registro a registro
+  const rt = r.updatedAt || 0, lt = state.updatedAt || 0, base = getBase(), dirty = lt > Math.max(base, 1);
+  lastRemote = rt;
+  if (rt === lt) { setBase(rt, r); if (manual) toast('Este aparelho já está igual à nuvem'); return; }
+  if (!dirty) { if (rt > lt) { snapshotLocal('antes de receber a nuvem'); applyRemote(r); if (manual) toast('Atualizado com os dados mais novos da nuvem'); } return; }
+  if (rt === base) { pushNow(); if (manual) toast('Enviei os dados deste aparelho para a nuvem'); return; }
+  autoMerge(r);
+}
+function reconcileOld(r, manual) {   // decide entre nuvem e este aparelho; se os dois mudaram, pergunta (nunca apaga em silêncio)
   const rt = r.updatedAt || 0, lt = state.updatedAt || 0, base = getBase(), dirty = lt > Math.max(base, 1);
   lastRemote = rt;
   if (rt === lt) { setBase(rt); if (manual) toast('Este aparelho já está igual à nuvem'); return; }
@@ -560,7 +610,7 @@ function conflictSheet(r) {
     <div class="actions"><button type="button" class="btn" data-act="confCloud">Usar a da nuvem</button><button type="button" class="btn primary" data-act="confLocal">Manter a deste aparelho</button></div>`);
 }
 let _conf = null;
-function applyRemote(r) { lastRemote = r.updatedAt || 0; setBase(r.updatedAt || 0); const m = state.selectedMonth; state = normalize(r); state.selectedMonth = m; persistLocal(); render(); }
+function applyRemote(r) { lastRemote = r.updatedAt || 0; setBase(r.updatedAt || 0, r); const m = state.selectedMonth; state = normalize(r); state.selectedMonth = m; persistLocal(); render(); }
 function pushNow() {
   if (!fb || !authUser) return;
   clearTimeout(pushTimer);
@@ -573,8 +623,8 @@ function doPush() {   // só grava se ninguém mais mexeu na nuvem desde a últi
   fb.ref(dbPath()).transaction(cur => { if (cur && (cur.updatedAt || 0) > lastRemote && (cur.updatedAt || 0) !== mine) return; return snap; }, (err, ok, ds) => {
     pushBusy = false;
     if (err) console.error(err);
-    else if (ok) { lastRemote = mine; setBase(mine); lastSyncAt = Date.now(); setSyncPill(); }
-    else { const r = ds && ds.val(); if (r && r.v >= 2) conflictSheet(r); }
+    else if (ok) { lastRemote = mine; setBase(mine, snap); lastSyncAt = Date.now(); setSyncPill(); }
+    else { const r = ds && ds.val(); if (r && r.v >= 2) reconcile(r, false); }
     if (pushAgain) { pushAgain = false; pushNow(); }
   }, false);
 }
@@ -682,7 +732,8 @@ function srcFactor(x, m) {
   const from = s.length === 10 && s.slice(0, 7) === m ? +s.slice(8) : 1, to = e.length === 10 && e.slice(0, 7) === m ? +e.slice(8) : dim;
   return to < from ? 0 : Math.min(1, (to - from + 1) / dim);
 }
-const srcForecast = (x, m) => (Number(x.amount) || 0) * srcFactor(x, m);          // o que deveria cair, pelo cadastro
+const srcAmt = (x, m) => tlVal(x.tl, m, x.amount);   // valor mensal da fonte vigente no mês (reajustes valem do mês em diante)
+const srcForecast = (x, m) => (Number(srcAmt(x, m)) || 0) * srcFactor(x, m);          // o que deveria cair, pelo cadastro
 const srcHasReal = (x, m) => !!x.real && x.real[m] !== undefined && x.real[m] !== null && x.real[m] !== '';
 const srcAmount = (x, m) => srcHasReal(x, m) ? Number(x.real[m]) || 0 : srcForecast(x, m);   // se você informou o que ganhou, vale o real
 const fmtSrcDate = d => !d ? '' : d.length === 10 ? d.split('-').reverse().join('/') : mlabel(d);
@@ -692,7 +743,33 @@ function incomeFor(m) {
   const value = Math.round(state.incomeSources.reduce((s, x) => s + srcAmount(x, m), 0) * 100) / 100;
   return { value, manual: false };
 }
-const totalExpenses = () => state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+/* Linha do tempo: cada valor vale a partir do mês em que foi definido e é carregado para os meses seguintes; meses anteriores nunca mudam. */
+const tlVal = (tl, m, base) => { let best = null; for (const k of Object.keys(tl || {})) if (k <= m && (best === null || k > best)) best = k; return best === null ? base : Number(tl[best]) || 0; };
+function tlSet(tl, base, m, value, scope) {   // scope: 'from' = deste mês em diante · 'once' = só este mês
+  tl = { ...(tl || {}) };
+  if (scope === 'once') { const nx = addMonths(m, 1); if (tl[nx] === undefined) tl[nx] = tlVal(tl, nx, base); tl[m] = value; }
+  else { Object.keys(tl).forEach(k => { if (k > m) delete tl[k]; }); tl[m] = value; }
+  return tl;
+}
+const expAmount = (e, m) => (e.from && m < e.from) || (e.until && m > e.until) ? 0 : Number(tlVal(e.tl, m, e.amount)) || 0;
+const expActive = (e, m) => !((e.from && m < e.from) || (e.until && m > e.until));
+const totalExpenses = (m = state.selectedMonth) => state.expenses.reduce((s, e) => s + expAmount(e, m), 0);
+const clonePlan = p => JSON.parse(JSON.stringify(p));
+function planFor(m) { let best = null; for (const k of Object.keys(state.planM || {})) if (k <= m && (best === null || k > best)) best = k; return best === null ? state.plan : state.planM[best]; }
+function askScope(m, onPick, onCancel, what) {
+  _scopeCb = onPick; _scopeCancel = onCancel || null;
+  openSheet(`<h3>Aplicar a partir de quando?</h3><div class="hint" style="margin-bottom:12px">${what || 'Os meses anteriores não mudam. Os valores seguem para os próximos meses até você alterar de novo.'}</div>
+    <div class="actions" style="flex-direction:column;align-items:stretch;gap:8px"><button type="button" class="btn primary" data-act="scopeFrom">De ${mlabel(m)} em diante</button><button type="button" class="btn" data-act="scopeOnce">Só em ${mlabel(m)}</button><button type="button" class="btn ghost" data-act="scopeCancel">Cancelar</button></div>`);
+}
+function planCommit() {   // state.plan já tem a alteração (cópia do mês selecionado): pergunta o alcance e grava na linha do tempo
+  const np = clonePlan(state.plan), m = state.selectedMonth, back = curBack; curBack = null;
+  setTimeout(() => askScope(m, scope => {
+    const pm = state.planM;
+    if (scope === 'once') { const nx = addMonths(m, 1); if (!pm[nx]) pm[nx] = clonePlan(planFor(nx)); }
+    else Object.keys(pm).forEach(k => { if (k > m) delete pm[k]; });
+    pm[m] = np; save(); if (back) back();
+  }, () => { render(); if (back) back(); }), 0);
+}
 
 function lastRealCoupon(t) {   // último cupom que você registrou como recebido deste título
   const r = state.proventos.filter(x => x.kind === 'tesouro' && x.tid === t.id).sort((x, y) => (y.date || '').localeCompare(x.date || ''))[0];
@@ -758,20 +835,23 @@ const aporteGoal = a => { const ex = planExtras(); if (a.goal && ex.some(g => g.
 const goalDestOpts = () => [['', 'Nenhum: escolho a meta ao registrar o aporte'], ...state.accounts.map(a => [`account:${a.id}`, `Renda fixa — ${a.name}`]), ...state.tesouro.filter(t => !t.blocked).map(t => [`tesouro:${t.id}`, `Tesouro — ${t.name}`])];   // meta extra a que o aporte pertence (vazio = pelo tipo)
 const BASE_NAMES = { tesouro: 'Tesouro Direto', caixa: 'Renda Fixa', fii: 'Renda variável (FIIs, ações, ETFs)' };
 const baseName = c => (state.plan.names && String(state.plan.names[c] || '').trim()) || BASE_NAMES[c];
+const planTol = () => { const t = state.plan && state.plan.tol; return t === null || t === undefined || t === '' || isNaN(Number(t)) ? 3 : Math.max(0, Number(t)); };   // margem (%) para considerar a meta batida: cota inteira não fecha o valor exato
+const goalHit = (dn, planned) => planned > 0 && dn >= planned * (1 - planTol() / 100) - 0.005;
 const planOff = c => !!(state.plan.off && state.plan.off[c]);
 
 /* =========================================================
    UI helpers: modal, toast, formulários
    ========================================================= */
+let _scopeCb = null, _scopeCancel = null;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
 function openSheet(html) { $('sheet').innerHTML = html; $('modal').classList.remove('hidden'); const f = $('sheet').querySelector('input:not([type=hidden]),select'); if (f && !f.value) setTimeout(() => f.focus(), 30); }
-function closeSheet() { $('modal').classList.add('hidden'); $('sheet').innerHTML = ''; $('sheet').classList.remove('wide'); }
+function closeSheet() { $('modal').classList.add('hidden'); $('sheet').innerHTML = ''; $('sheet').classList.remove('wide'); curBack = null; if (_scopeCancel) { const c = _scopeCancel; _scopeCancel = null; _scopeCb = null; setTimeout(c, 0); } }
 $('modal').addEventListener('mousedown', e => { if (e.target === $('modal')) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 let formBack = null, curBack = null;   // quando o formulário foi aberto de dentro de outra tela (ex.: Gerenciar metas), guarda como voltar
 function openForm({ title, fields, submit = 'Salvar', onSubmit, note, onOpen }) {
-  const back = formBack; formBack = null; curBack = back;
+  const back = formBack; formBack = null; curBack = back; _scopeCancel = null;
   const html = fields.map(f => {
     if (f.row) return `<div class="two">${f.row.map(fieldHTML).join('')}</div>`;
     return fieldHTML(f);
@@ -814,17 +894,36 @@ const A = {
   },
   addExpense() {
     openForm({ title: 'Nova despesa fixa', fields: [{ k: 'n', label: 'Nome', required: true }, { k: 'v', label: 'Valor mensal (R$)', value: '' }],
-      onSubmit(v) { if (!v.n.trim()) return false; state.expenses.push({ id: uid('exp'), label: v.n.trim(), amount: num(v.v) }); save(); } });
+      onSubmit(v) { if (!v.n.trim()) return false; state.expenses.push({ id: uid('exp'), label: v.n.trim(), amount: num(v.v), from: state.selectedMonth }); save(); } });
   },
-  delExpense(id) { state.expenses = state.expenses.filter(e => e.id !== id); save(); },
-  expenseChange(id, el) { const e = state.expenses.find(x => x.id === id); if (e) { e.amount = num(el.value); save(); } },
+  delExpense(id) {
+    const e = state.expenses.find(x => x.id === id); if (!e) return; const m = state.selectedMonth;
+    openSheet(`<h3>Remover “${esc(e.label)}”</h3><div class="hint" style="margin-bottom:12px">Os meses anteriores continuam com o valor que tinham.</div>
+      <div class="actions" style="flex-direction:column;align-items:stretch;gap:8px"><button type="button" class="btn primary" data-act="expStop" data-id="${id}">Parar de contar de ${mlabel(m)} em diante</button><button type="button" class="btn" data-act="expSkip" data-id="${id}">Zerar só em ${mlabel(m)}</button><button type="button" class="btn ghost danger" data-act="expWipe" data-id="${id}">Apagar de vez (inclusive do histórico)</button><button type="button" class="btn ghost" data-act="closeSheet">Cancelar</button></div>`);
+  },
+  expStop(id) { const e = state.expenses.find(x => x.id === id); if (e) { const m = state.selectedMonth; if (e.from && e.from >= m) state.expenses = state.expenses.filter(x => x.id !== id); else e.until = addMonths(m, -1); } closeSheet(); save(); },
+  expSkip(id) { const e = state.expenses.find(x => x.id === id); if (e) e.tl = tlSet(e.tl, e.amount, state.selectedMonth, 0, 'once'); closeSheet(); save(); },
+  expWipe(id) { state.expenses = state.expenses.filter(x => x.id !== id); closeSheet(); save(); },
+  scopeFrom() { const cb = _scopeCb; _scopeCb = null; _scopeCancel = null; closeSheet(); if (cb) cb('from'); },
+  scopeOnce() { const cb = _scopeCb; _scopeCb = null; _scopeCancel = null; closeSheet(); if (cb) cb('once'); },
+  scopeCancel() { closeSheet(); },
+  report() {
+    let d = document.getElementById('reportView'); if (!d) { d = document.createElement('div'); d.id = 'reportView'; document.body.appendChild(d); }
+    d.style.cssText = 'position:fixed;inset:0;z-index:100;background:#fff;overflow:auto;display:block'; d.innerHTML = reportHtml(); document.body.style.overflow = 'hidden';
+  },
+  reportClose() { const d = document.getElementById('reportView'); if (d) d.remove(); document.body.style.overflow = ''; },
+  expenseChange(id, el) {
+    const e = state.expenses.find(x => x.id === id); if (!e) return; const m = state.selectedMonth, v = num(el.value);
+    if (Math.abs(v - expAmount(e, m)) < 0.005) return;
+    askScope(m, scope => { e.tl = tlSet(e.tl, e.amount, m, v, scope); save(); }, () => render());
+  },
 
   /* ---- plano / aportes ---- */
   metasSheet() { metasSheetOpen(); },
   editAmortPlan() {
     openForm({ title: 'Financiamento do mês', note: 'Não é investimento: esse valor sai da renda antes de calcular o que sobra para as metas.',
       fields: [{ k: 'amort', label: 'Parcela que pretendo amortizar no mês (R$)', value: state.plan.amort }],
-      onSubmit(v) { state.plan.amort = num(v.amort); save(); } });
+      onSubmit(v) { state.plan.amort = num(v.amort); planCommit(); } });
   },
   editPlan() {
     openForm({ title: 'Metas do mês', note: 'Metas de investimento: Tesouro e renda variável. A Renda Fixa fica com o que sobrar (deixe vazio). A parcela do financiamento não é investimento: ela só é separada da renda antes de calcular o que sobra.',
@@ -845,7 +944,7 @@ const A = {
         const t = v.tipo || 'new', amt = num(v.amount);
         if (t === 'new') { if (!String(v.name).trim()) { toast('Dê um nome à meta'); return false; } if (!(amt > 0)) { toast('Informe o valor da meta'); return false; } state.plan.extra = [...planExtras(), { id: uid('mt'), name: String(v.name).trim(), amount: amt, dest: v.dest || '' }]; }
         else { state.plan.off = { ...state.plan.off, [t]: false }; if (t === 'caixa') state.plan.caixa = amt > 0 ? amt : null; else if (amt > 0) state.plan[t] = amt; }
-        save(); toast('Meta adicionada');
+        planCommit(); toast('Meta adicionada');
       } });
   },
   editBase(c) {
@@ -861,7 +960,7 @@ const A = {
         if (amt > 0) state.plan.off = { ...state.plan.off, [c]: false };
         const diff = Math.round((num(v.inv) - cur) * 100) / 100;
         if (v.inv !== '' && Math.abs(diff) >= 0.005) { const today = todayStr(), date = today.slice(0, 7) === m ? today : m + '-28'; state.aportes.push({ id: uid('ap'), date, cat: c, kind: 'ajuste', target: '', label: 'Ajuste manual', amount: diff, noBal: true }); }
-        save();
+        planCommit();
       } });
   },
   editMeta(id) {
@@ -874,17 +973,17 @@ const A = {
         state.plan.extra = planExtras().map(x => x.id === id ? { ...x, name: String(v.name).trim(), amount: num(v.amount), dest: v.dest || '' } : x);
         const diff = Math.round((num(v.inv) - cur) * 100) / 100;
         if (v.inv !== '' && Math.abs(diff) >= 0.005) { const today = todayStr(), date = today.slice(0, 7) === m ? today : m + '-28'; state.aportes.push({ id: uid('ap'), date, cat: 'caixa', kind: 'ajuste', target: '', label: 'Ajuste manual', amount: diff, noBal: true, goal: id }); }
-        save();
+        planCommit();
       } });
   },
   delMeta(id) {
     const base = { tesouro: baseName('tesouro'), caixa: baseName('caixa'), fii: baseName('fii') };
     if (base[id]) {
       if (!confirm(`Remover a meta de ${base[id]}? Os aportes já feitos continuam contando no total. Dá para voltar em “+ Meta”.`)) return;
-      state.plan.off = { ...state.plan.off, [id]: true }; if (id === 'caixa') state.plan.caixa = null; else state.plan[id] = 0; save(); return;
+      state.plan.off = { ...state.plan.off, [id]: true }; if (id === 'caixa') state.plan.caixa = null; else state.plan[id] = 0; planCommit(); return;
     }
     const g = planExtras().find(x => x.id === id); if (!g || !confirm(`Excluir a meta “${g.name}”? Os aportes feitos nela voltam a contar pelo tipo (Tesouro, Renda Fixa…).`)) return;
-    state.plan.extra = planExtras().filter(x => x.id !== id); save();
+    state.plan.extra = planExtras().filter(x => x.id !== id); planCommit();
   },
   async addMeli() {
     if (!fxRate()) { try { state.fx = { rate: await fetchFx(), at: Date.now(), manual: false }; } catch (e) { toast('Preciso da cotação do dólar: toque em ↻ Dólar ou informe em ⚙'); return; } }
@@ -1122,9 +1221,11 @@ const A = {
   backForm() { const b = curBack; curBack = null; if (b) b(); else closeSheet(); },
   mBase(id) { formBack = metasSheetOpen; A.editBase(id); },
   mMeta(id) { formBack = metasSheetOpen; A.editMeta(id); },
+  mTol() { formBack = metasSheetOpen; openForm({ title: 'Margem para meta batida', note: 'Se você investiu pelo menos este percentual da meta, ela conta como batida (✓). Ex.: 3% de uma meta de R$ 1.200 = a partir de R$ 1.164.',
+      fields: [{ k: 'tol', label: 'Margem (%)', value: planTol() }], onSubmit(v) { state.plan.tol = Math.min(50, Math.max(0, num(v.tol))); planCommit(); } }); },
   mAmort() { formBack = metasSheetOpen; A.editAmortPlan(); },
   mAdd() { formBack = metasSheetOpen; A.addMeta(); },
-  delMetaS(id) { A.delMeta(id); metasSheetOpen(); },
+  delMetaS(id) { curBack = metasSheetOpen; A.delMeta(id); },
   exportJSON() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `investimentos_backup_${todayStr()}.json`;
@@ -1151,7 +1252,7 @@ function sourceForm(src) {
   const isNew = !src; src = src || { name: '', amount: '', start: curMonth() + '-01', end: '', prop: '1' };
   const asDate = (d, last) => !d ? '' : d.length === 10 ? d : (last ? (() => { const [y, mo] = d.split('-').map(Number); return d + '-' + pad(new Date(y, mo, 0).getDate()); })() : d + '-01');
   openForm({ title: isNew ? 'Nova fonte de renda' : 'Editar fonte de renda', note: 'Cadastre cada bolsa/projeto separadamente. Informe o dia em que começa e termina: no primeiro e no último mês o valor é pago proporcional aos dias (ex.: começa dia 16 de um mês de 30 dias = 15/30 do valor).',
-    fields: [{ k: 'n', label: 'Nome (ex: Projeto X)', value: src.name, required: true }, { k: 'v', label: 'Valor líquido mensal (R$)', value: src.amount },
+    fields: [{ k: 'n', label: 'Nome (ex: Projeto X)', value: src.name, required: true }, { k: 'v', label: 'Valor líquido mensal (R$)', value: isNew ? src.amount : srcAmt(src, state.selectedMonth), hint: isNew ? '' : `Valor vigente em ${mlabel(state.selectedMonth)}. Ao mudar, você escolhe se vale só neste mês ou daqui em diante.` },
              { k: 'once', label: 'Tipo', type: 'select', value: src.once ? '1' : '0', options: [['0', 'Recorrente (todo mês entre o início e o fim)'], ['1', 'Pagamento único (doação, trabalho de 1 dia)']], hint: 'Único: o valor inteiro entra só no mês da data de início, sem proporção.' },
              { row: [{ k: 's', label: 'Início (data)', type: 'date', value: asDate(src.start, false) }, { k: 'e', label: 'Fim (só recorrente)', type: 'date', value: asDate(src.end, true), hint: 'Vazio = sem fim' }] },
              { k: 'lag', label: 'Quando o dinheiro cai na conta', type: 'select', value: src.lag === '1' ? '1' : '0', options: [['0', 'No próprio mês'], ['1', 'No mês seguinte (paga o mês trabalhado)']], hint: 'Ex.: começou 19/10 e o 1º pagamento veio em novembro, proporcional aos dias de outubro.' },
@@ -1165,8 +1266,11 @@ function sourceForm(src) {
     onSubmit(v) {
       if (!v.n.trim()) return false;
       const data = { name: v.n.trim(), amount: num(v.v), start: v.s || '', end: v.once === '1' ? '' : (v.e || ''), prop: v.prop === '0' ? '0' : '1', lag: v.lag === '1' ? '1' : '0', once: v.once === '1', ir: v.ir || '' };
-      if (isNew) state.incomeSources.push({ id: uid('src'), ...data }); else Object.assign(src, data);
-      save();
+      if (isNew) { state.incomeSources.push({ id: uid('src'), ...data }); save(); return; }
+      const mm = state.selectedMonth, newAmt = data.amount, changed = Math.abs(newAmt - (Number(srcAmt(src, mm)) || 0)) >= 0.005;
+      if (changed) data.amount = src.amount;   // o valor-base não muda: a alteração entra na linha do tempo
+      Object.assign(src, data); save();
+      if (changed) setTimeout(() => askScope(mm, scope => { src.tl = tlSet(src.tl, src.amount, mm, newAmt, scope); save(); }, null, 'Os meses anteriores não mudam.'), 0);
     } });
 }
 const invAcc = () => { const a = state.accounts.find(x => x.inv); return a ? a.id : ''; };   // conta de investimentos: recebe proventos e paga compras por padrão
@@ -1335,6 +1439,7 @@ function metasSheetOpen() {
     <div class="hint" style="margin-bottom:8px">Toque em ✎ para editar o nome, o valor e o que já foi investido. A Renda Fixa fica com o que sobrar quando não tem valor definido.</div>
     ${items.map(r => `<div class="item"><div class="row between"><span class="name">${esc(r.name)}</span><span class="row" style="gap:6px"><span class="num mut">${brl(r.val)}${r.auto ? ' <small>(auto)</small>' : ''}</span><button type="button" class="btn sm ghost" data-act="${r.ed}" data-id="${r.id}" title="Editar">✎</button><button type="button" class="btn sm ghost" data-act="delMetaS" data-id="${r.id}" title="Excluir">✕</button></span></div></div>`).join('') || '<div class="hint">Nenhuma meta. Use “+ Meta”.</div>'}
     <div class="item"><div class="row between"><span class="lbl">Soma das metas</span><b class="num">${brl(sum)}</b></div></div>
+    <div class="item"><div class="row between"><span class="name">Margem para meta batida</span><span class="row" style="gap:6px"><span class="num mut">${String(planTol()).replace('.', ',')}%</span><button type="button" class="btn sm ghost" data-act="mTol" title="Editar">✎</button></span></div><div class="hint">Como cota é inteira, o valor nunca fecha exato. Dentro dessa margem (para baixo) a meta conta como batida.</div></div>
     <div class="item"><div class="row between"><span class="name">Financiamento <small class="mut">(não é investimento)</small></span><span class="row" style="gap:6px"><span class="num mut">${brl(plan.amort)}</span><button type="button" class="btn sm ghost" data-act="mAmort" title="Editar">✎</button></span></div></div>
     <div class="actions"><button type="button" class="btn" data-act="closeSheet">Fechar</button><button type="button" class="btn primary" data-act="mAdd">+ Meta</button></div>`);
 }
@@ -1952,7 +2057,7 @@ function meliPreview(r) {   // mostra a conversão enquanto digita
 function lastBackupAt() { try { return Number(localStorage.getItem(LBK)) || 0; } catch (e) { return 0; } }
 function daysTo(ds) { const a = new Date(todayStr() + 'T12:00:00'), b = new Date(ds + 'T12:00:00'); return Math.round((b - a) / 864e5); }
 function viewHoje() {
-  const m = curMonth(), T = totals(), inc = incomeFor(m), exp = totalExpenses(), sobra = inc.value - exp, plan = state.plan;
+  const m = curMonth(), T = totals(), inc = incomeFor(m), exp = totalExpenses(m), sobra = inc.value - exp, plan = planFor(m);
   const ap = aportesOfMonth(m).filter(a => a.cat !== 'amort'), invested = ap.reduce((s, a) => s + a.amount, 0), dn = c => ap.filter(a => a.cat === c && !aporteGoal(a)).reduce((s, a) => s + a.amount, 0),
     goalDone = dn('tesouro') + dn('fii') + ap.filter(a => aporteGoal(a)).reduce((s, a) => s + a.amount, 0), goalPlan = (Number(plan.tesouro) || 0) + (Number(plan.fii) || 0) + planExtras().reduce((s, g) => s + g.amount, 0);   // meta só de Tesouro e renda variável; a renda fixa é o que sobra, sem meta
   const rend = state.yieldByMonth[m] || 0;
@@ -2008,6 +2113,7 @@ function viewResumo() {
   const rows = [['tesouro', baseName('tesouro'), plan.tesouro, 'var(--cyan)'], ['caixa', baseName('caixa'), caixaPlan, 'var(--brand)'], ['fii', baseName('fii'), plan.fii, 'var(--violet)']].filter(r => !(planOff(r[0]) && !(done(r[0]) > 0)))
     .map(([c, name, planned, color]) => ({ id: c, name, planned: Number(planned) || 0, dn: done(c), color, auto: c === 'caixa' && caixaIsAuto, edit: 'editBase' }))
     .concat(extras.map(g => ({ id: g.id, name: g.name, planned: g.amount, dn: ap.filter(a => aporteGoal(a) === g.id).reduce((s, a) => s + a.amount, 0), color: 'var(--amber)', auto: false, edit: 'editMeta' })));
+  const missing = rows.filter(r => r.planned > 0 && !goalHit(r.dn, r.planned)), missingSum = missing.reduce((s, r) => s + (r.planned - r.dn), 0);
   const metasSum = rows.reduce((s, r) => s + r.planned, 0), avail = Math.max(0, sobra - plan.amort);
   const totalDone = ap.filter(a => a.cat !== 'amort').reduce((s, a) => s + a.amount, 0), amortDone = ap.filter(a => a.cat === 'amort').reduce((s, a) => s + a.amount, 0);
   const tot = T.patrimonio || 1;
@@ -2024,9 +2130,9 @@ function viewResumo() {
   <div class="grid cols2" style="margin-top:12px">
     <div class="card">
       <h2>Investimentos de ${mlabel(m)} <span class="sub">${brl(totalDone)} de ${brl(metasSum)}</span></h2>
-      ${rows.map(r => `<div class="item"><div class="row between"><span class="name">${esc(r.name)} <button class="btn sm ghost" data-act="${r.edit}" data-id="${r.id}" title="Editar meta">✎</button><button class="btn sm ghost" data-act="delMeta" data-id="${r.id}" title="Excluir meta">✕</button></span><span class="num mut">${r.planned > 0 ? `${brl(r.dn)} / ${brl(r.planned)}${r.auto ? ' <small>(automática)</small>' : ''}` : `${brl(r.dn)} <small>investidos · sem meta</small>`}</span></div><div style="margin-top:7px">${progress(r.planned > 0 ? r.dn : r.dn > 0 ? 1 : 0, r.planned > 0 ? r.planned : 1, r.color)}</div></div>`).join('')}
+      ${rows.map(r => `<div class="item"><div class="row between"><span class="name">${esc(r.name)} <button class="btn sm ghost" data-act="${r.edit}" data-id="${r.id}" title="Editar meta">✎</button><button class="btn sm ghost" data-act="delMeta" data-id="${r.id}" title="Excluir meta">✕</button></span><span class="num mut">${r.planned > 0 ? `${brl(r.dn)} / ${brl(r.planned)}${r.auto ? ' <small>(automática)</small>' : ''}${goalHit(r.dn, r.planned) ? ' <b class="green">✓</b>' : ''}` : `${brl(r.dn)} <small>investidos · sem meta</small>`}</span></div><div style="margin-top:7px">${progress(r.planned > 0 ? (goalHit(r.dn, r.planned) ? r.planned : r.dn) : r.dn > 0 ? 1 : 0, r.planned > 0 ? r.planned : 1, r.color)}</div>${goalHit(r.dn, r.planned) && Math.abs(r.dn - r.planned) >= 0.005 ? `<div class="hint">Meta batida: ${r.dn > r.planned ? `${brl(r.dn - r.planned)} acima` : `${brl(r.planned - r.dn)} abaixo, dentro da margem de ${String(planTol()).replace('.', ',')}%`}.</div>` : ''}</div>`).join('')}
       <div class="item"><div class="row between"><span class="lbl">Total investido em ${mlabel(m)}</span><b class="num green" style="font-size:18px">${brl(totalDone)}</b></div></div>
-      <div class="item"><div class="row between"><span class="lbl">Soma das metas</span><b class="num" style="font-size:16px">${brl(metasSum)}</b></div><div class="hint">${totalDone + 0.005 >= metasSum ? 'Metas do mês batidas.' : `Faltam ${brl(metasSum - totalDone)} para bater as metas.`}</div></div>
+      <div class="item"><div class="row between"><span class="lbl">Soma das metas</span><b class="num" style="font-size:16px">${brl(metasSum)}</b></div><div class="hint">${missing.length === 0 ? 'Todas as metas do mês batidas.' : `Faltam ${brl(missingSum)} para bater ${missing.length === 1 ? 'a meta de ' + esc(missing[0].name) : 'as metas'}.`}</div></div>
       <div class="item"><div class="row between"><span class="lbl">Disponível para investir</span><b class="num" style="font-size:16px">${brl(avail)}</b></div><div class="hint">Renda ${brl(inc.value)} − despesas ${brl(exp)} − financiamento ${brl(plan.amort)}.${metasSum > avail + 0.005 ? ` <span class="rose">As metas passam ${brl(metasSum - avail)} do que está disponível.</span>` : avail > metasSum + 0.005 ? ` Sobram ${brl(avail - metasSum)} sem meta.` : ''}</div></div>
       <div class="row" style="margin-top:12px"><button class="btn primary" data-act="addAporte">+ Registrar aporte</button><button class="btn" data-act="addTrade" data-v="C">+ Compra de ativo</button><button class="btn ghost" data-act="addMeta">+ Meta</button><button class="btn ghost" data-act="metasSheet">Gerenciar metas</button></div>
       <div class="item" style="margin-top:14px"><div class="row between"><span class="name">Financiamento <small class="mut">(não é investimento)</small> <button class="btn sm ghost" data-act="editCatAporte" data-id="amort" title="Corrigir o valor pago no mês">✎</button></span><span class="num mut">${plan.amort > 0 ? `${brl(amortDone)} / ${brl(plan.amort)}` : brl(amortDone)}</span></div><div style="margin-top:7px">${progress(plan.amort > 0 ? amortDone : amortDone > 0 ? 1 : 0, plan.amort > 0 ? plan.amort : 1, 'var(--blue)')}</div><div class="hint">Total amortizado até agora: <b>${brl(state.amortAccumulated)}</b></div><div class="row" style="margin-top:8px"><button class="btn sm primary" data-act="amortizar">+ Registrar amortização</button></div></div>
@@ -2083,7 +2189,7 @@ function viewRenda() {
 
     <div class="card">
       <h2>Despesas fixas <button class="btn sm" data-act="addExpense">+ Despesa</button></h2>
-      ${state.expenses.map(e => `<div class="row between" style="padding:6px 0"><span>${esc(e.label)}</span><span class="row"><input class="inl num" type="number" step="5" value="${e.amount}" data-chg="expenseChange" data-id="${e.id}" /><button class="btn sm ghost danger" data-act="delExpense" data-id="${e.id}" title="Remover">✕</button></span></div>`).join('') || '<div class="empty">Sem despesas cadastradas.</div>'}
+      ${state.expenses.filter(e => expActive(e, m)).map(e => `<div class="row between" style="padding:6px 0"><span>${esc(e.label)}</span><span class="row"><input class="inl num" type="number" step="5" value="${expAmount(e, m)}" data-chg="expenseChange" data-id="${e.id}" /><button class="btn sm ghost danger" data-act="delExpense" data-id="${e.id}" title="Remover">✕</button></span></div>`).join('') || '<div class="empty">Sem despesas cadastradas.</div>'}
       <div class="item"><div class="row between"><span class="lbl">Total</span><b class="num rose">${brl(exp)}</b></div>
         <div class="row between" style="margin-top:8px"><span class="lbl">Sobra para investir</span><b class="num ${sobra >= 0 ? 'green' : 'rose'}" style="font-size:18px">${brl(sobra)}</b></div>
         <div class="hint">Margem de poupança: ${inc.value > 0 ? pct(sobra / inc.value * 100) : '—'}</div></div>
@@ -2196,16 +2302,98 @@ function viewFiis() {
     </tbody></table></div></div>` : ''}`;
 }
 
-function viewProj() {
-  const N = 20, start = state.selectedMonth, T = totals(), P = passiveMonthly();
-  let patr = T.patrimonio; const rows = [];
+/* ---------- Relatório (PDF pelo botão de imprimir do navegador) ---------- */
+const _k = v => { const a = Math.abs(v), sg = v < 0 ? '-' : ''; return a >= 1e6 ? sg + (a / 1e6).toFixed(1).replace('.', ',') + ' mi' : a >= 1e3 ? sg + Math.round(a / 1e3) + ' mil' : sg + Math.round(a); };
+function svgLine(rows, W, H) {   // patrimônio: linha cheia = real, tracejada = projeção
+  const pts = rows.map((r, i) => ({ i, m: r.m, v: r.patr, real: r.real })).filter(p => p.v != null);
+  if (pts.length < 2) return '<div class="m">Ainda não há meses suficientes para o gráfico de evolução.</div>';
+  const L = 50, R = 12, T = 12, B = 26, mx = Math.max(...pts.map(p => p.v), 1), mn = Math.min(0, ...pts.map(p => p.v)), sx = i => L + (W - L - R) * i / Math.max(1, rows.length - 1), sy = v => T + (H - T - B) * (1 - (v - mn) / (mx - mn || 1));
+  const seg = (list, dash) => list.length > 1 ? `<polyline fill="none" stroke="#0e9f6e" stroke-width="2.2" ${dash ? 'stroke-dasharray="6 4"' : ''} points="${list.map(p => sx(p.i) + ',' + sy(p.v)).join(' ')}"/>` : '';
+  const real = pts.filter(p => p.real), proj = pts.filter(p => !p.real), join = real.length && proj.length ? [real[real.length - 1], ...proj] : proj;
+  const grid = [0, .25, .5, .75, 1].map(f => { const v = mn + (mx - mn) * f, y = sy(v); return `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#e5e7eb"/><text x="${L - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#666">${_k(v)}</text>`; }).join('');
+  const step = Math.ceil(rows.length / 10), xl = rows.map((r, i) => i % step === 0 ? `<text x="${sx(i)}" y="${H - 8}" font-size="10" text-anchor="middle" fill="#666">${mlabel(r.m)}</text>` : '').join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${grid}${seg(real, false)}${seg(join, true)}${pts.map(p => `<circle cx="${sx(p.i)}" cy="${sy(p.v)}" r="2.6" fill="${p.real ? '#0e9f6e' : '#fff'}" stroke="#0e9f6e"/>`).join('')}${xl}</svg>`;
+}
+function svgBars(rows, series, W, H) {   // barras agrupadas por mês
+  const L = 50, R = 12, T = 12, B = 26, mx = Math.max(...rows.flatMap(r => series.map(s => s.f(r))), 1), n = rows.length, gw = (W - L - R) / n, bw = Math.max(3, Math.min(18, gw / (series.length + 1))), sy = v => T + (H - T - B) * (1 - v / mx);
+  const grid = [0, .25, .5, .75, 1].map(f => { const y = sy(mx * f); return `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#e5e7eb"/><text x="${L - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#666">${_k(mx * f)}</text>`; }).join('');
+  const step = Math.ceil(n / 10);
+  const bars = rows.map((r, i) => series.map((s, j) => { const v = Math.max(0, s.f(r)), x = L + gw * i + (gw - bw * series.length) / 2 + bw * j; return `<rect x="${x}" y="${sy(v)}" width="${bw - 1}" height="${Math.max(0, H - B - sy(v))}" fill="${s.c}" ${r.real ? '' : 'fill-opacity=".55"'}/>`; }).join('') + (i % step === 0 ? `<text x="${L + gw * (i + .5)}" y="${H - 8}" font-size="10" text-anchor="middle" fill="#666">${mlabel(r.m)}</text>` : '')).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${grid}${bars}</svg>`;
+}
+function svgDonut(items, size) {
+  const tot = items.reduce((t, i) => t + i.v, 0); if (!(tot > 0)) return '';
+  const r = size / 2 - 15, c = size / 2, circ = 2 * Math.PI * r; let off = 0;
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#eee" stroke-width="22"/>${items.map(i => { const len = i.v / tot * circ, o = `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${i.c}" stroke-width="22" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${c} ${c})"/>`; off += len; return o; }).join('')}<text x="${c}" y="${c - 2}" text-anchor="middle" font-size="11" fill="#666">Total</text><text x="${c}" y="${c + 14}" text-anchor="middle" font-size="13" font-weight="700" fill="#111">${_k(tot)}</text></svg>`;
+}
+function reportHtml() {
+  const T = totals(), cm = curMonth(), m = state.selectedMonth, today = new Date().toLocaleDateString('pt-BR');
+  const keys = [...Object.keys(state.snapshots || {}), ...state.aportes.map(a => (a.date || '').slice(0, 7)), ...Object.keys(state.yieldByMonth || {}), cm].filter(k => /^\d{4}-\d{2}$/.test(k)).sort();
+  const first = keys[0] < cm ? keys[0] : cm, span = Math.min(48, (() => { const [y1, m1] = first.split('-').map(Number), [y2, m2] = cm.split('-').map(Number); return (y2 - y1) * 12 + (m2 - m1); })());
+  const rows = projRows(addMonths(cm, -span), span + 13), cur = rows.find(r => r.m === cm) || rows[0], last = rows[rows.length - 1];
+  const tb = (head, body) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body.join('') || `<tr><td colspan="${head.length}" class="m">Sem registros.</td></tr>`}</tbody></table>`;
+  const td = (v, cls) => `<td class="${cls || ''}">${v}</td>`;
+  const pl = planFor(m), exs = toArr(pl.extra).map(g => ({ ...g, amount: Number(g.amount) || 0 }));
+  const ap = aportesOfMonth(m).filter(a => a.cat !== 'amort'), gOf = a => (a.goal && exs.some(g => g.id === a.goal)) ? a.goal : (exs.find(g => g.dest && a.kind && a.target && g.dest === `${a.kind}:${a.target}`) || {}).id || '';
+  const dn = c => ap.filter(a => a.cat === c && !gOf(a)).reduce((t, a) => t + a.amount, 0);
+  const inc = incomeFor(m).value, exp = totalExpenses(m), sobra = inc - exp, amortP = Number(pl.amort) || 0, exSum = exs.reduce((t, g) => t + g.amount, 0);
+  const caixaAuto = !(Number(pl.caixa) > 0) && !(pl.off && pl.off.caixa), caixaPlan = pl.off && pl.off.caixa ? 0 : caixaAuto ? Math.max(0, sobra - amortP - (Number(pl.tesouro) || 0) - (Number(pl.fii) || 0) - exSum) : Number(pl.caixa);
+  const nm = c => (pl.names && pl.names[c]) || BASE_NAMES[c];
+  const metaRows = [['tesouro', Number(pl.tesouro) || 0], ['caixa', caixaPlan], ['fii', Number(pl.fii) || 0]].filter(([c, v]) => v > 0 || dn(c) > 0).map(([c, v]) => [nm(c), v, dn(c)])
+    .concat(exs.map(g => [g.name, g.amount, ap.filter(a => gOf(a) === g.id).reduce((t, a) => t + a.amount, 0)]));
+  const metaBars = metaRows.map(([n, v, d]) => { const pc = v > 0 ? Math.min(100, d / v * 100) : (d > 0 ? 100 : 0); return `<div class="mr"><div class="row2"><b>${esc(n)}</b><span>${brl(d)} / ${brl(v)} <span class="m">(${Math.round(pc)}%)</span></span></div><div class="pb"><i style="width:${pc}%"></i></div></div>`; }).join('') || '<div class="m">Sem metas neste mês.</div>';
+  const D = irYearData(cm.slice(0, 4)), P = passiveMonth(cm);
+  const clsC = { fii: '#7c3aed', acao: '#0e9f6e', etf: '#0891b2', etf_usd: '#38bdf8' };
+  const comp = [{ n: 'Caixa / renda fixa', v: T.caixa, c: '#0e9f6e' }, { n: 'Tesouro Direto', v: T.tesouro, c: '#0891b2' }, { n: 'Ações, FIIs e ETFs', v: T.fiis, c: '#7c3aed' }, { n: 'Meli Dólar', v: T.meli || 0, c: '#d97706' }].filter(x => x.v > 0.005).map(x => ({ ...x }));
+  const compTot = comp.reduce((t, x) => t + x.v, 0) || 1;
+  const pc1 = v => (v / compTot * 100).toFixed(1).replace('.', ',') + '%';
+  const realRows = rows.filter(r => r.real), avgSobra = realRows.length ? realRows.reduce((t, r) => t + r.sobra, 0) / realRows.length : null;
+  const css = `#reportView{font:12px/1.5 Arial,Helvetica,sans-serif;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #reportView h1{font-size:22px;margin:0} #reportView h2{font-size:14px;margin:22px 0 8px;padding:5px 9px;background:#0e9f6e;color:#fff;border-radius:4px;break-after:avoid}
+  #reportView table{width:100%;border-collapse:collapse;margin-bottom:6px} #reportView th,#reportView td{border-bottom:1px solid #e3e6e8;padding:4px 6px;text-align:right} #reportView th:first-child,#reportView td:first-child{text-align:left} #reportView th{background:#eef3f2;font-size:11px}
+  #reportView tr:nth-child(even) td{background:#fafbfb} #reportView .k{display:flex;gap:8px;flex-wrap:wrap} #reportView .k div{flex:1;min-width:120px;border:1px solid #d5dbd9;border-left:4px solid #0e9f6e;border-radius:6px;padding:7px 10px} #reportView .k b{display:block;font-size:16px;margin-top:2px}
+  #reportView .m{color:#666;font-size:11px} #reportView .legend{display:flex;gap:14px;flex-wrap:wrap;margin:2px 0 6px;font-size:11px;color:#444} #reportView .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  #reportView .rbar{position:sticky;top:0;z-index:2;background:#eaf6f1;border-bottom:1px solid #bfe3d4;padding:10px 14px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap} #reportView .rbar button{padding:8px 14px;border-radius:8px;border:1px solid #0e9f6e;background:#0e9f6e;color:#fff;font-weight:700} #reportView .rbar button.sec{background:#fff;color:#0e9f6e}
+  #reportView .mr{margin:7px 0} #reportView .row2{display:flex;justify-content:space-between;gap:10px} #reportView .pb{height:9px;background:#e8ecea;border-radius:5px;overflow:hidden;margin-top:3px} #reportView .pb i{display:block;height:100%;background:#0e9f6e}
+  #reportView .cmp{display:flex;gap:18px;align-items:center;flex-wrap:wrap} #reportView .note{background:#f6f8f7;border-left:4px solid #0e9f6e;padding:8px 12px;margin:8px 0;border-radius:4px}
+  @media print{@page{margin:12mm} #reportView .rbar{display:none} body>*:not(#reportView){display:none!important} #reportView{position:static!important;overflow:visible!important} h2,table,svg,.mr,.k{break-inside:avoid} .pg{break-before:page}}`;
+  return `<style>${css}</style>
+  <div class="rbar"><span>Relatório pronto. Toque em “Salvar PDF” e escolha “Salvar como PDF” como destino.</span><span><button type="button" onclick="window.print()">Imprimir / salvar PDF</button> <button type="button" class="sec" data-act="reportClose">Fechar</button></span></div>
+  <div style="padding:18px;max-width:900px;margin:0 auto">
+  <h1>Investimentos Bernardy</h1><div class="m">Relatório gerado em ${today} · mês de referência: ${mlabel(m)} · valores em R$</div>
+  <h2>Resumo</h2>
+  <div class="k"><div>Patrimônio total<b>${brl(T.patrimonio)}</b></div><div>Renda de ${mlabel(m)}<b>${brl(inc)}</b></div><div>Despesas de ${mlabel(m)}<b>${brl(exp)}</b></div><div>Sobra do mês<b>${brl(sobra)}</b></div><div>Renda passiva recebida em ${mlabel(cm)}<b>${brl(P.real.total)}</b></div></div>
+  <div class="note">${avgSobra != null ? `Nos ${realRows.length} meses já fechados, a sobra média foi de <b>${brl(avgSobra)}</b>. ` : ''}Mantendo ${state.projSavePct}% da sobra investida, o patrimônio projetado para ${mlabel(last.m)} é de <b>${last.patr != null ? brl(last.patr) : '—'}</b>. A renda passiva prevista para ${mlabel(cm)} é de ${brl(P.exp.total)}, e já entraram ${brl(P.real.total)}.</div>
+  <h2>Evolução do patrimônio</h2>${svgLine(rows, 860, 230)}<div class="legend"><span><i style="background:#0e9f6e"></i>Real (linha cheia)</span><span><i style="background:#fff;border:1px solid #0e9f6e"></i>Projeção (tracejada)</span></div>
+  <h2>Renda × despesas, mês a mês</h2>${svgBars(rows, [{ f: r => r.inc, c: '#0e9f6e' }, { f: r => r.exp, c: '#e11d48' }, { f: r => r.sobra, c: '#2563eb' }], 860, 230)}<div class="legend"><span><i style="background:#0e9f6e"></i>Renda</span><span><i style="background:#e11d48"></i>Despesas</span><span><i style="background:#2563eb"></i>Sobra</span><span class="m">Barras claras = projeção</span></div>
+  <h2>Renda passiva por mês</h2>${svgBars(rows, [{ f: r => r.passivo, c: '#d97706' }], 860, 170)}<div class="legend"><span><i style="background:#d97706"></i>Rendimentos + proventos + cupons (meses passados: recebido; futuros: estimativa)</span></div>
+  <div class="pg"></div>
+  <h2>Composição do patrimônio</h2><div class="cmp">${svgDonut(comp, 170)}<div>${comp.map(x => `<div style="margin:4px 0"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${x.c};margin-right:6px"></i>${x.n}: <b>${brl(x.v)}</b> <span class="m">${pc1(x.v)}</span></div>`).join('') || '<span class="m">Sem saldos.</span>'}</div></div>
+  <h2>Metas de ${mlabel(m)}</h2>${metaBars}
+  <div class="m">Sobra disponível para investir: ${brl(Math.max(0, sobra - amortP))} (renda − despesas − financiamento de ${brl(amortP)}).</div>
+  <h2>Mês a mês: real e projeção</h2>${tb(['Mês', 'Tipo', 'Renda', 'Despesas', 'Sobra', 'Renda passiva', 'Patrimônio'], rows.map(r => `<tr>${td(mlabel(r.m))}${td(r.real ? 'real' : 'projeção')}${td(brl(r.inc))}${td(brl(r.exp))}${td(brl(r.sobra))}${td(brl(r.passivo))}${td(r.patr == null ? '—' : brl(r.patr))}</tr>`))}
+  <h2>Carteira de ações, FIIs e ETFs</h2>${tb(['Ativo', 'Tipo', 'Qtd.', 'Preço médio', 'Cotação', 'Valor', 'Resultado'], T.pos.map(p => `<tr>${td(esc(p.ticker))}${td(esc(p.cl.l))}${td(p.qty)}${td(brl(p.avg))}${td(brl(p.price))}${td(brl(p.value))}${td(`<span style="color:${p.pl >= 0 ? '#0e7a54' : '#c0213f'}">${brl(p.pl)} (${p.plPct.toFixed(1).replace('.', ',')}%)</span>`)}</tr>`))}
+  <h2>Contas, cofrinhos e CDB</h2>${tb(['Conta', 'Saldo', 'Rendeu em ' + mlabel(cm)], state.accounts.map(a => `<tr>${td(esc(a.name))}${td(brl(a.balance || 0))}${td(brl((a.earned && a.earned[cm]) || 0))}</tr>`))}
+  <h2>Tesouro Direto</h2>${tb(['Título', 'Saldo'], state.tesouro.map(t => `<tr>${td(esc(t.name))}${td(brl(t.amount || 0))}</tr>`))}
+  <h2>Imposto de renda — ano-base ${cm.slice(0, 4)} (estimativa)</h2><div class="k"><div>Rendimentos tributáveis<b>${brl(D.trib)}</b></div><div>Isentos + exclusivos<b>${brl(D.isentos)}</b></div><div>Bens e direitos<b>${brl(D.bens)}</b></div><div>Vendas na bolsa<b>${brl(D.salesBolsa)}</b></div></div>
+  <div class="note">${D.obrigado ? '<b>Provável obrigatoriedade de declarar:</b><br>' + D.reasons.map(esc).join('<br>') : 'Pelos dados lançados, nenhum critério de obrigatoriedade foi atingido até agora.'}</div>
+  <div class="m">Estimativas feitas com o que está lançado no sistema. Confira com o informe de rendimentos e com as regras da Receita Federal.</div>
+  </div>`;
+}
+function projRows(start, N) {   // meses passados = o que realmente aconteceu; atual e futuros = projeção com os valores vigentes de cada mês
+  const T = totals(), P = passiveMonthly(), cm = curMonth(); let patr = T.patrimonio; const rows = [];
   for (let i = 0; i < N; i++) {
-    const m = addMonths(start, i), inc = incomeFor(m).value, exp = totalExpenses(), sobra = inc - exp;
+    const m = addMonths(start, i), inc = incomeFor(m).value, exp = totalExpenses(m), sobra = inc - exp;
+    if (m < cm) { const pm = passiveMonth(m), sn = state.snapshots[m]; rows.push({ m, inc, exp, sobra, cup: pm.real.cup, passivo: pm.real.total, patr: sn ? sn.patrimonio : null, real: true }); continue; }
     const cup = couponsInMonth(m), passivo = P.caixa + P.fii + cup;
     const invest = (sobra > 0 ? sobra * state.projSavePct / 100 : sobra);
     patr += invest + passivo;
-    rows.push({ m, inc, exp, sobra, cup, passivo, patr });
+    rows.push({ m, inc, exp, sobra, cup, passivo, patr, real: false });
   }
+  return rows;
+}
+function viewProj() {
+  const N = 20, start = state.selectedMonth, rows = projRows(start, N);
   const maxV = Math.max(...rows.map(r => Math.max(r.inc, r.exp)), 1);
   return `
   <div class="card">
@@ -2214,12 +2402,12 @@ function viewProj() {
     <div class="legend"><span style="--c:var(--brand)">Renda prevista</span><span style="--c:var(--rose)">Despesas fixas</span></div>
   </div>
   <div class="card" style="margin-top:12px">
-    <h2>Projeção de patrimônio e proventos
+    <h2>Projeção de patrimônio e proventos <button class="btn sm" data-act="report">⬇ Relatório (PDF)</button>
       <span class="row"><label class="hint" for="sp" style="margin:0">Quanto da sobra vira investimento</label><input id="sp" class="inl num" style="width:62px" type="number" min="0" max="100" value="${state.projSavePct}" data-chg="setSavePct" /><span class="hint" style="margin:0">%</span></span></h2>
-    <div class="scroll"><table><thead><tr><th>Mês</th><th>Renda</th><th>Despesas</th><th>Sobra</th><th>Cupom Tesouro</th><th>Renda passiva</th><th>Patrimônio projetado</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${mlabel(r.m)}</td><td class="num green">${brl(r.inc)}</td><td class="num rose">${brl(r.exp)}</td><td class="num ${r.sobra >= 0 ? '' : 'rose'}">${brl(r.sobra)}</td><td class="num">${r.cup ? brl(r.cup) : '—'}</td><td class="num amber">${brl(r.passivo)}</td><td class="num" style="font-weight:700">${brl(r.patr)}</td></tr>`).join('')}
+    <div class="scroll"><table><thead><tr><th>Mês</th><th>Renda</th><th>Despesas</th><th>Sobra</th><th>Cupom Tesouro</th><th>Renda passiva</th><th>Patrimônio</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${mlabel(r.m)} <small class="mut">${r.real ? 'real' : 'projeção'}</small></td><td class="num green">${brl(r.inc)}</td><td class="num rose">${brl(r.exp)}</td><td class="num ${r.sobra >= 0 ? '' : 'rose'}">${brl(r.sobra)}</td><td class="num">${r.cup ? brl(r.cup) : '—'}</td><td class="num amber">${brl(r.passivo)}</td><td class="num" style="font-weight:700">${r.patr == null ? '—' : brl(r.patr)}</td></tr>`).join('')}
     </tbody></table></div>
-    <div class="hint" style="margin-top:10px">Como é calculado: a renda de cada mês é a soma dos projetos ativos (aba Renda). A renda passiva usa os saldos e proventos <b>de hoje</b> (juros do caixa líquidos de IR + proventos de FIIs, ações e ETFs + cupons do Tesouro), reinvestida no patrimônio. Meses com despesa maior que a renda saem do patrimônio. É uma estimativa, não uma garantia: o CDI, os proventos e as cotações mudam.</div>
+    <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Como é calculado</summary><div class="hint">Meses passados mostram o que realmente aconteceu (renda e despesas daquele mês, rendimentos e proventos recebidos, patrimônio registrado). Do mês atual em diante é projeção: a renda de cada mês é a soma dos projetos ativos (aba Renda). A renda passiva usa os saldos e proventos <b>de hoje</b> (juros do caixa líquidos de IR + proventos de FIIs, ações e ETFs + cupons do Tesouro), reinvestida no patrimônio. Meses com despesa maior que a renda saem do patrimônio. É uma estimativa, não uma garantia: o CDI, os proventos e as cotações mudam.</div></details>
   </div>`;
 }
 
@@ -2235,6 +2423,7 @@ function ensureFx() {   // com Meli Dólar no saldo, mantém a cotação do dól
 function render() {
   if (gateLocked) return;
   try {
+    state.plan = clonePlan(planFor(state.selectedMonth));   // metas valem por mês: a tela sempre vê as do mês selecionado
     $('month').value = state.selectedMonth;
     $('tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab ${tab === k ? 'active' : ''}" data-act="tab" data-tab="${k}">${l}</button>`).join('');
     const v = { hoje: viewHoje, resumo: viewResumo, renda: viewRenda, caixa: viewCaixa, fiis: viewFiis, imposto: viewImposto, analise: viewAnalise, proj: viewProj }[tab] || viewResumo;
