@@ -359,7 +359,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-07.2';
+const APP_VERSION = '2026-12-07.3';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -893,8 +893,12 @@ const A = {
       onSubmit(v) { if (String(v.v).trim() === '') delete state.incomeOverrides[m]; else state.incomeOverrides[m] = num(v.v); save(); toast('Renda do mês atualizada'); } });
   },
   addExpense() {
-    openForm({ title: 'Nova despesa fixa', fields: [{ k: 'n', label: 'Nome', required: true }, { k: 'v', label: 'Valor mensal (R$)', value: '' }],
-      onSubmit(v) { if (!v.n.trim()) return false; state.expenses.push({ id: uid('exp'), label: v.n.trim(), amount: num(v.v), from: state.selectedMonth }); save(); } });
+    openForm({ title: 'Nova despesa', note: `Será lançada em ${mlabel(state.selectedMonth)}. Depois você escolhe se vale só neste mês ou também para os próximos.`, fields: [{ k: 'n', label: 'Nome', required: true }, { k: 'v', label: 'Valor (R$)', value: '' }],
+      onSubmit(v) {
+        if (!v.n.trim()) return false;
+        const m = state.selectedMonth, item = { id: uid('exp'), label: v.n.trim(), amount: num(v.v), from: m };
+        setTimeout(() => askScope(m, scope => { if (scope === 'once') item.until = m; state.expenses.push(item); save(); }, null, 'Gasto de um mês só (ex.: conserto, compra avulsa) ou despesa que se repete todo mês (ex.: internet)? Os meses anteriores não mudam.'), 0);
+      } });
   },
   delExpense(id) {
     const e = state.expenses.find(x => x.id === id); if (!e) return; const m = state.selectedMonth;
