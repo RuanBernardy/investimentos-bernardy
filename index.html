@@ -116,6 +116,7 @@
   .gate .err{color:var(--rose);font-size:12.5px;min-height:18px;margin-bottom:8px}
   .linkbtn{background:none;border:0;color:var(--mut);font-size:12px;cursor:pointer;text-decoration:underline;margin-top:10px}
   .fab{position:fixed;right:16px;bottom:18px;z-index:20;border-radius:999px;padding:13px 20px;font-size:15px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  #view.hist button,#view.hist input,#view.hist select{pointer-events:none;opacity:.55}
   #view{padding-bottom:96px}   /* espaço no fim da página para o botão Lançar não cobrir o conteúdo */
   .fab{transition:opacity .2s,transform .2s}.fab.fab-hide{opacity:0;transform:translateY(20px);pointer-events:none}
   .lbtn{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;font-size:14px}
@@ -359,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-08.1';
+const APP_VERSION = '2026-12-08.2';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -647,7 +648,19 @@ function save(rerender = true, bump = true) {
 function updateSnapshot() {
   const m = curMonth();
   const t = totals();
-  state.snapshots[m] = { patrimonio: Math.round(t.patrimonio * 100) / 100, caixa: Math.round(t.caixa), tesouro: Math.round(t.tesouro), fiis: Math.round(t.fiis), passivo: Math.round(passiveMonthly().total * 100) / 100 };
+  state.snapshots[m] = { patrimonio: Math.round(t.patrimonio * 100) / 100, caixa: Math.round(t.caixa), tesouro: Math.round(t.tesouro), fiis: Math.round(t.fiis), passivo: Math.round(passiveMonthly().total * 100) / 100,
+    acc: Object.fromEntries(state.accounts.map(a => [a.id, Math.round((a.balance || 0) * 100) / 100])), tes: Object.fromEntries(state.tesouro.map(x => [x.id, Math.round((Number(x.amount) || 0) * 100) / 100])), meliUsd: Number(state.meli && state.meli.usd) || 0 };   // detalhe por conta/título: permite rever o mês depois
+}
+/* Visualização histórica: ao escolher um mês passado, as telas mostram como estava no fim daquele mês */
+function histOverlay(m) {
+  if (m >= curMonth() || !['resumo', 'caixa', 'fiis'].includes(tab)) return null;
+  const sn = state.snapshots[m]; if (!sn) return { restore() {}, detail: false, none: true };
+  const saved = { accounts: state.accounts, tesouro: state.tesouro, trades: state.fiis.trades, meli: state.meli }, end = m + '-31', detail = !!(sn.acc && sn.tes);
+  state.fiis.trades = saved.trades.filter(t => (t.date || '') <= end);
+  state.accounts = detail ? saved.accounts.filter(a => sn.acc[a.id] !== undefined).map(a => ({ ...a, balance: sn.acc[a.id], earned: a.earned || {} })) : [{ id: '_hist', name: 'Caixa total do mês (sem detalhe por conta)', inst: 'Histórico', balance: sn.caixa || 0, taxed: false, tiers: [], tiersAfter: [], earned: {} }];
+  state.tesouro = detail ? saved.tesouro.filter(x => sn.tes[x.id] !== undefined).map(x => ({ ...x, amount: sn.tes[x.id] })) : (sn.tesouro > 0 ? [{ id: '_histt', name: 'Tesouro total do mês (sem detalhe por título)', amount: sn.tesouro, couponMonths: [] }] : []);
+  if (sn.meliUsd !== undefined) state.meli = { ...state.meli, usd: sn.meliUsd }; else if (!detail) state.meli = { ...state.meli, usd: 0 };
+  return { restore() { state.accounts = saved.accounts; state.tesouro = saved.tesouro; state.fiis.trades = saved.trades; state.meli = saved.meli; }, detail, none: false };
 }
 
 /* =========================================================
@@ -2436,7 +2449,11 @@ function render() {
     $('month').value = state.selectedMonth;
     $('tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab ${tab === k ? 'active' : ''}" data-act="tab" data-tab="${k}">${l}</button>`).join('');
     const v = { hoje: viewHoje, resumo: viewResumo, renda: viewRenda, caixa: viewCaixa, fiis: viewFiis, imposto: viewImposto, analise: viewAnalise, proj: viewProj }[tab] || viewResumo;
-    const y = window.scrollY; $('view').innerHTML = v(); window.scrollTo(0, y);
+    const ov = histOverlay(state.selectedMonth); let html;
+    try { html = v(); } finally { if (ov) ov.restore(); }
+    if (ov) html = `<div class="card" style="margin-bottom:12px;border-color:var(--amber)"><b>📅 ${mlabel(state.selectedMonth)} — histórico (só leitura)</b><div class="hint">${ov.none ? 'O sistema não tem registro deste mês: abaixo aparece a situação de hoje. ' : ov.detail ? 'Saldos e carteira como estavam no fim deste mês.' : 'Neste mês o sistema guardou só os totais por categoria; a carteira de ações/FIIs vem das compras datadas e os saldos de caixa e Tesouro aparecem em total. O detalhe por conta e por título passa a ser guardado a partir de agora.'} Para lançar algo, volte ao mês atual.</div></div>` + html;
+    $('view').classList.toggle('hist', !!ov && !ov.none);
+    const y = window.scrollY; $('view').innerHTML = html; window.scrollTo(0, y);
     setSyncPill(); ensureFx();
   } catch (e) { console.error('Erro ao renderizar:', e); $('view').innerHTML = `<div class="empty">Erro ao desenhar a tela: ${esc(e.message)}<br>Seus dados estão salvos. Use ⚙ → Exportar backup.</div>`; }
 }
