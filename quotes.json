@@ -1,95 +1,95 @@
 {
-  "updatedAt": "2026-12-06T19:02:25.278Z",
+  "updatedAt": "2026-12-08T00:18:59.816Z",
   "quotes": {
     "MXRF11": {
-      "price": 8.76,
-      "change": -0.45,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 8.75,
+      "change": -0.11,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "HGLG11": {
-      "price": 142.8,
-      "change": -0.13,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 142,
+      "change": -0.56,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "LVBI11": {
-      "price": 102.44,
-      "change": 1.02,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 100.32,
+      "change": -2.07,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "TRXF11": {
-      "price": 52.6,
-      "change": -1.03,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 52.11,
+      "change": -0.93,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "XPML11": {
-      "price": 89.1,
-      "change": 0.04,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 89,
+      "change": -0.11,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "KNCR11": {
-      "price": 102.26,
-      "change": 0.1,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 102.44,
+      "change": 0.18,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "BTLG11": {
-      "price": 96.95,
-      "change": 0.61,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 96.8,
+      "change": -0.15,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "KNRI11": {
-      "price": 148.51,
-      "change": 0.68,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 150.15,
+      "change": 1.1,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "RZTR11": {
-      "price": 68.02,
-      "change": -1.58,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 68.69,
+      "change": 0.99,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "EGIE3": {
-      "price": 25.8,
-      "change": -0.58,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 26.05,
+      "change": 0.97,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "ALUP11": {
-      "price": 33.52,
-      "change": -2.47,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 33.9,
+      "change": 1.13,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "BBSE3": {
-      "price": 35.6,
-      "change": -0.7,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 35.46,
+      "change": -0.39,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "ITUB4": {
-      "price": 40.81,
-      "change": 0.39,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 39.79,
+      "change": -2.5,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "CMIG4": {
-      "price": 11.18,
-      "change": 0.36,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 11.29,
+      "change": 0.98,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "WEGE3": {
-      "price": 49.59,
-      "change": 1.31,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 49.1,
+      "change": -0.99,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "ITSA4": {
-      "price": 13.39,
-      "change": 0,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 13.11,
+      "change": -2.09,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "PSSA3": {
-      "price": 42.36,
-      "change": -0.84,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 41.89,
+      "change": -1.11,
+      "time": "2026-12-07T21:00:00.000Z"
     },
     "SPXI11": {
-      "price": 57.07,
-      "change": -0.99,
-      "time": "2026-12-04T21:00:00.000Z"
+      "price": 56.4,
+      "change": -1.17,
+      "time": "2026-12-07T21:00:00.000Z"
     }
   },
   "dividends": {
@@ -6972,8 +6972,8 @@
     },
     "LVBI11": {
       "priceToNav": 0.8530828,
-      "dividendYield12m": 0.08199922,
-      "dividendYield1m": 0.0078094495,
+      "dividendYield12m": 0.09176103,
+      "dividendYield1m": 0.017571261,
       "navPerShare": 120.082135,
       "equity": 1935551694.43,
       "asOf": "2026-10-01 00:00:00+00"
@@ -7020,64 +7020,64 @@
     },
     "RZTR11": {
       "priceToNav": 0.67815274,
-      "dividendYield12m": 0.15216114,
-      "dividendYield1m": 0.012496324,
+      "dividendYield12m": 0.16465746,
+      "dividendYield1m": 0.024992649,
       "navPerShare": 100.301884025967,
       "equity": 1890863033.13,
       "asOf": "2026-10-01 00:00:00+00"
     },
     "EGIE3": {
       "priceToBook": 1.7142,
-      "dividendYield": 0.0434,
+      "dividendYield": 0.043,
       "trailingEps": 2.778761897430009,
       "trailingPE": 9.284711,
       "beta": 0.840144
     },
     "ALUP11": {
-      "priceToBook": 1.1427898859277916,
-      "dividendYield": 0.0295,
+      "priceToBook": 1.1557451411978559,
+      "dividendYield": 0.0292,
       "trailingEps": 3.1269932860175502,
-      "trailingPE": 10.719562510698616,
+      "trailingPE": 10.841084997395077,
       "beta": 0.9226721
     },
     "BBSE3": {
       "priceToBook": 5.127678,
-      "dividendYield": 0.1289,
+      "dividendYield": 0.1294,
       "trailingEps": 4.732818584526631,
       "trailingPE": 7.521945,
       "beta": 0.38607144
     },
     "ITUB4": {
       "priceToBook": 1.9627799,
-      "dividendYield": 0.076,
+      "dividendYield": 0.078,
       "trailingEps": 4.330240902344423,
       "trailingPE": 9.4244175,
       "beta": 1.0775276
     },
     "CMIG4": {
       "priceToBook": 1.0415637,
-      "dividendYield": 0.1019,
+      "dividendYield": 0.1009,
       "trailingEps": 1.9272419081398935,
       "trailingPE": 5.8010364,
       "beta": 0.8506711
     },
     "WEGE3": {
       "priceToBook": 10.429761,
-      "dividendYield": 0.0313,
+      "dividendYield": 0.0316,
       "trailingEps": 1.4935261047619104,
       "trailingPE": 33.203304,
       "beta": 0.33627343
     },
     "ITSA4": {
       "priceToBook": 1.532578,
-      "dividendYield": 0.0843,
+      "dividendYield": 0.0861,
       "trailingEps": 1.686242892279765,
       "trailingPE": 7.94073,
       "beta": 1.0951613
     },
     "PSSA3": {
       "priceToBook": 1.6390554,
-      "dividendYield": 0.0708,
+      "dividendYield": 0.0716,
       "trailingEps": 5.708632196617415,
       "trailingPE": 7.4203415,
       "beta": 0.6340042
@@ -7085,9 +7085,9 @@
   },
   "fx": {
     "USDBRL": {
-      "bid": 5.6928,
-      "ask": 5.6934,
-      "at": "2026-12-04 16:09:23"
+      "bid": 5.67,
+      "ask": 5.6706,
+      "at": "2026-12-07 16:08:17"
     }
   },
   "macro": {
