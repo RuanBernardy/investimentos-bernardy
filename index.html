@@ -360,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-08.2';
+const APP_VERSION = '2026-12-10.2';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -577,17 +577,25 @@ function mergeState(b, l, r, newerLocal, path) {
 function autoMerge(r) {
   try {
     let b = {}; try { b = JSON.parse(localStorage.getItem(BASESK) || '{}'); } catch (e) {}
+    if (remoteIsOlder(r)) b = {};   // nuvem escrita por versão antiga: o que ela não tem não significa 'apagado'
     snapshotLocal('antes de juntar com a nuvem');
     const merged = mergeState(b, JSON.parse(JSON.stringify(state)), JSON.parse(JSON.stringify(r)), (state.updatedAt || 0) >= (r.updatedAt || 0), '');
     const m = state.selectedMonth; lastRemote = r.updatedAt || 0; merged.updatedAt = nowS(); merged.v = r.v || merged.v;
     state = normalize(merged); state.selectedMonth = m; persistLocal(); render(); pushNow(); toast('Juntei as alterações dos dois aparelhos');
   } catch (e) { console.error(e); conflictSheet(r); }
 }
+const remoteIsOlder = r => !r.appVer || String(r.appVer) < APP_VERSION;
 function reconcile(r, manual) {   // nuvem x este aparelho: se só um lado mudou, copia; se os dois mudaram, junta registro a registro
   const rt = r.updatedAt || 0, lt = state.updatedAt || 0, base = getBase(), dirty = lt > Math.max(base, 1);
   lastRemote = rt;
   if (rt === lt) { setBase(rt, r); if (manual) toast('Este aparelho já está igual à nuvem'); return; }
-  if (!dirty) { if (rt > lt) { snapshotLocal('antes de receber a nuvem'); applyRemote(r); if (manual) toast('Atualizado com os dados mais novos da nuvem'); } return; }
+  if (!dirty) {
+    if (rt > lt) {
+      if (remoteIsOlder(r) && (state.updatedAt > 1)) { autoMerge(r); return; }   // nuvem veio de app desatualizado (ex.: celular): junta em vez de substituir, para não perder lançamentos
+      snapshotLocal('antes de receber a nuvem'); applyRemote(r); if (manual) toast('Atualizado com os dados mais novos da nuvem');
+    }
+    return;
+  }
   if (rt === base) { pushNow(); if (manual) toast('Enviei os dados deste aparelho para a nuvem'); return; }
   autoMerge(r);
 }
@@ -640,7 +648,7 @@ async function pullNow(manual) {
 }
 function save(rerender = true, bump = true) {
   updateSnapshot();
-  if (bump) state.updatedAt = nowS();
+  if (bump) { state.updatedAt = nowS(); state.appVer = APP_VERSION; }   // carimbo: dados gravados por versão antiga do app não podem apagar os de uma versão nova
   persistLocal();
   if (bump && synced) pushNow();
   if (rerender) render();
@@ -2101,7 +2109,7 @@ function viewHoje() {
   if (bd == null || bd >= 7) todo.push({ ic: '💾', t: bd == null ? 'Você ainda não baixou um backup' : `Último backup há ${bd} dias`, s: 'Um arquivo com todos os seus dados, para restaurar se algo der errado', act: 'exportJSON', btn: 'Baixar agora' });
   // últimos lançamentos
   const last = [
-    ...state.aportes.map(a => ({ d: a.date || '', id: a.id, t: a.cat === 'amort' ? 'Amortização' : (a.label || 'Aporte'), v: a.amount, act: 'delAporte' })),
+    ...state.aportes.filter(a => !a.tradeId).map(a => ({ d: a.date || '', id: a.id, t: a.cat === 'amort' ? 'Amortização' : (a.label || 'Aporte'), v: a.amount, act: 'delAporte' })),
     ...state.fiis.trades.map(x => ({ d: x.date || '', id: x.id, t: `${x.side === 'V' ? 'Venda' : 'Compra'} ${x.ticker}`, v: x.qty * x.price + (x.side === 'V' ? 0 : (x.fees || 0)), act: 'delTrade' }))
   ].sort((a, b) => b.d.localeCompare(a.d) || (a.id < b.id ? 1 : -1)).slice(0, 3);
   const hr = new Date().getHours(), hi = hr >= 5 && hr < 12 ? 'Bom dia' : hr >= 12 && hr < 18 ? 'Boa tarde' : 'Boa noite', who = (state.userName || (authUser && authUser.displayName) || 'Ruan').trim();
@@ -2293,7 +2301,10 @@ function viewFiis() {
   <div class="grid kpis">
     <div class="card"><div class="lbl">Valor atual</div><div class="big violet">${brl(T.fiis)}</div><div class="hint">Investido: ${brl(T.fiisCost)}</div></div>
     <div class="card"><div class="lbl">Resultado</div><div class="big ${pl >= 0 ? 'green' : 'rose'}">${pl >= 0 ? '+' : ''}${brl(pl)}</div><div class="hint">${T.fiisCost > 0 ? pct(pl / T.fiisCost * 100) + ' sobre o custo' : '—'}</div></div>
-    <div class="card"><div class="lbl">Proventos / mês</div><div class="big amber">${brl(P.fii)}</div><div class="hint">Estimativa (média mensal) · recebido em ${mlabel(state.selectedMonth)}: ${brl(passiveMonth(state.selectedMonth).real.fii)}</div></div>
+    <div class="card"><div class="lbl">Proventos / mês</div><div class="big amber">${brl(P.fii)}</div><div class="hint">Estimativa (média mensal) · recebido em ${mlabel(state.selectedMonth)}: ${brl(passiveMonth(state.selectedMonth).real.fii)}</div>
+      <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">Como é calculado</summary><div class="hint">Para cada ativo: cotas × último provento por cota × pagamentos no ano ÷ 12. Ao registrar um provento, o valor por cota dele substitui o anterior, e a estimativa muda.</div>
+      ${T.pos.filter(p => p.income > 0).map(p => `<div class="hint" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(p.ticker)}: ${p.qty} × R$ ${p.dps.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} × ${p.freq}/12</span><b>${brl(p.income)}</b></div>`).join('') || '<div class="hint">Nenhum ativo com provento cadastrado.</div>'}
+      <div class="hint" style="display:flex;justify-content:space-between"><span>Soma</span><b>${brl(T.pos.reduce((t, p) => t + p.income, 0))}</b></div></details></div>
     <div class="card"><div class="lbl">Recebido em ${mlabel(state.selectedMonth)}</div><div class="big green">${brl(recMes)}</div><div class="hint">Yield projetado: ${pct(dy)} a.a.</div></div>
   </div>
   ${divisaoCard(T)}
