@@ -360,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-14.3';
+const APP_VERSION = '2026-12-14.4';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -2382,9 +2382,9 @@ function viewFiis() {
   <div class="grid kpis">
     <div class="card"><div class="lbl">Valor atual</div><div class="big violet">${brl(T.fiis)}</div><div class="hint">Investido: ${brl(T.fiisCost)}</div></div>
     <div class="card"><div class="lbl">Resultado</div><div class="big ${pl >= 0 ? 'green' : 'rose'}">${pl >= 0 ? '+' : ''}${brl(pl)}</div><div class="hint">${T.fiisCost > 0 ? pct(pl / T.fiisCost * 100) + ' sobre o custo' : '—'}</div></div>
-    <div class="card"><div class="lbl">Proventos previstos · ${mlabel(state.selectedMonth)}</div><div class="big amber">${brl(FEm.exp)}</div><div class="hint">Só as cotas que contam na Data-Com deste mês · recebido: ${brl(passiveMonth(state.selectedMonth).real.fii)}</div>
-      ${FEm.pot - FEm.exp > 0.005 ? `<div class="hint" style="margin-top:2px"><b>Com todas as cotas contando: ${brl(FEm.pot)}/mês</b> (+${brl(FEm.pot - FEm.exp)})</div>` : ''}
-      <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">Como é calculado</summary><div class="hint">Para cada ativo: cotas que valem na Data-Com do mês × último provento por cota × pagamentos no ano ÷ 12. Cotas compradas depois da Data-Com só entram no mês seguinte. Ao registrar o provento de um FII, o valor por cota dele (total ÷ cotas que você tinha na Data-Com) substitui o anterior. Para ações e ETFs, a estimativa segue a média dos últimos 12 meses (JCP e dividendos somados), sem cair por um pagamento só.</div>
+    <div class="card"><div class="lbl">Proventos previstos · ${mlabel(state.selectedMonth)}</div><div class="big amber">${brl(FEm.exp)}</div><div class="hint">Recebido: ${brl(passiveMonth(state.selectedMonth).real.fii)}</div>
+      ${FEm.pot - FEm.exp > 0.005 ? `<div class="hint" style="margin-top:2px">Com todas as cotas: <b>${brl(FEm.pot)}</b></div>` : ''}
+      <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">Como é calculado</summary><div class="hint">Só contam as cotas que você tinha na Data-Com do mês; as compradas depois entram no mês seguinte. "Com todas as cotas" é a previsão com tudo o que você tem hoje.</div>
       ${FEm.rows.map(r => `<div class="hint" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(r.ticker)}: ${r.q}${r.q !== r.qty ? ' de ' + r.qty : ''} ${r.qty === 1 ? 'cota' : 'cotas'} × R$ ${r.dps.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} × ${r.freq}/12${r.dc ? ' · Data-Com ' + dmy(r.dc) : ''}</span><b>${brl(r.exp)}</b></div>`).join('') || '<div class="hint">Nenhum ativo com provento cadastrado.</div>'}
       <div class="hint" style="display:flex;justify-content:space-between"><span>Soma prevista</span><b>${brl(FEm.exp)}</b></div></details></div>
     <div class="card"><div class="lbl">Recebido em ${mlabel(state.selectedMonth)}</div><div class="big green">${brl(recMes)}</div><div class="hint">Yield projetado: ${pct(dy)} a.a.</div></div>
