@@ -360,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-10.2';
+const APP_VERSION = '2026-12-11.2';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -529,14 +529,19 @@ function firstSyncDone() { if (synced) return; synced = true; applyDailyCompound
 function persistLocal() { try { localStorage.setItem(SK, JSON.stringify(state)); } catch (e) {} }
 let lastRemote = 0, pushBusy = false, pushAgain = false, serverOff = 0, lastSyncAt = 0;
 const nowS = () => Date.now() + serverOff;   // relógio corrigido pelo servidor: celular e computador não discordam por causa da hora
-const BASEK = 'FINANCE_SYNC_BASE', SNAPK = 'FINANCE_SNAPS';
+const BASEK = 'FINANCE_SYNC_BASE', SNAPK = 'FINANCE_SNAPS', SLOGK = 'FINANCE_SLOG';
+function slog(msg) {   // diário curto da sincronização (últimos 40 eventos), para descobrir qual aparelho trocou o quê
+  try { const l = JSON.parse(localStorage.getItem(SLOGK) || '[]'); l.unshift({ t: Date.now(), m: msg }); localStorage.setItem(SLOGK, JSON.stringify(l.slice(0, 40))); } catch (e) {}
+}
 const getBase = () => { try { return Number(localStorage.getItem(BASEK)) || 0; } catch (e) { return 0; } };
 const setBase = (v, st) => { try { localStorage.setItem(BASEK, String(v || 0)); if (st) localStorage.setItem(BASESK, JSON.stringify(st)); } catch (e) {} };
 function snapshotLocal(why) {   // guarda uma cópia deste aparelho antes de qualquer troca por dados da nuvem
   try {
     if (!(state.updatedAt > 1)) return;
-    const list = JSON.parse(localStorage.getItem(SNAPK) || '[]'); list.unshift({ t: Date.now(), why, upd: state.updatedAt, data: JSON.stringify(state) });
-    while (list.length > 3) list.pop();
+    const list = JSON.parse(localStorage.getItem(SNAPK) || '[]');
+    if (list.length && list[0].upd === state.updatedAt) { list[0].t = Date.now(); localStorage.setItem(SNAPK, JSON.stringify(list)); return; }   // mesma versão já guardada: não gasta outra vaga
+    list.unshift({ t: Date.now(), why, upd: state.updatedAt, data: JSON.stringify(state) });
+    while (list.length > 6) list.pop();
     localStorage.setItem(SNAPK, JSON.stringify(list));
   } catch (e) { try { localStorage.removeItem(SNAPK); } catch (e2) {} }
 }
@@ -577,17 +582,20 @@ function mergeState(b, l, r, newerLocal, path) {
 function autoMerge(r) {
   try {
     let b = {}; try { b = JSON.parse(localStorage.getItem(BASESK) || '{}'); } catch (e) {}
-    if (remoteIsOlder(r)) b = {};   // nuvem escrita por versão antiga: o que ela não tem não significa 'apagado'
+    const old = remoteIsOlder(r);
+    if (old) b = {};   // nuvem escrita por versão antiga: o que ela não tem não significa 'apagado'
     snapshotLocal('antes de juntar com a nuvem');
-    const merged = mergeState(b, JSON.parse(JSON.stringify(state)), JSON.parse(JSON.stringify(r)), (state.updatedAt || 0) >= (r.updatedAt || 0), '');
+    slog(`juntei com a nuvem (nuvem: versão ${r.appVer || 'antiga, sem carimbo'}, ${stSummary(r)}; aqui: ${stSummary(state)})`);
+    const merged = mergeState(b, JSON.parse(JSON.stringify(state)), JSON.parse(JSON.stringify(r)), old || (state.updatedAt || 0) >= (r.updatedAt || 0), '');   // versão antiga na nuvem: valores soltos (saldos, planos) deste aparelho prevalecem
     const m = state.selectedMonth; lastRemote = r.updatedAt || 0; merged.updatedAt = nowS(); merged.v = r.v || merged.v;
-    state = normalize(merged); state.selectedMonth = m; persistLocal(); render(); pushNow(); toast('Juntei as alterações dos dois aparelhos');
+    state = normalize(merged); state.selectedMonth = m; persistLocal(); render(); pushNow(); toast(old ? 'Outro aparelho está com versão antiga do app. Atualize-o (Configurações → Buscar atualização)' : 'Juntei as alterações dos dois aparelhos');
   } catch (e) { console.error(e); conflictSheet(r); }
 }
 const remoteIsOlder = r => !r.appVer || String(r.appVer) < APP_VERSION;
 function reconcile(r, manual) {   // nuvem x este aparelho: se só um lado mudou, copia; se os dois mudaram, junta registro a registro
   const rt = r.updatedAt || 0, lt = state.updatedAt || 0, base = getBase(), dirty = lt > Math.max(base, 1);
   lastRemote = rt;
+  if (rt !== lt) slog(`nuvem ≠ aqui (nuvem ${fmtT(rt)} v${r.appVer || '?'} · aqui ${fmtT(lt)} v${state.appVer || '?'} · ${dirty ? 'tenho alterações não enviadas' : 'sem alterações pendentes'})`);
   if (rt === lt) { setBase(rt, r); if (manual) toast('Este aparelho já está igual à nuvem'); return; }
   if (!dirty) {
     if (rt > lt) {
@@ -619,7 +627,7 @@ function conflictSheet(r) {
     <div class="actions"><button type="button" class="btn" data-act="confCloud">Usar a da nuvem</button><button type="button" class="btn primary" data-act="confLocal">Manter a deste aparelho</button></div>`);
 }
 let _conf = null;
-function applyRemote(r) { lastRemote = r.updatedAt || 0; setBase(r.updatedAt || 0, r); const m = state.selectedMonth; state = normalize(r); state.selectedMonth = m; persistLocal(); render(); }
+function applyRemote(r) { slog(`recebi a nuvem (versão ${r.appVer || '?'}, ${stSummary(r)})`); lastRemote = r.updatedAt || 0; setBase(r.updatedAt || 0, r); const m = state.selectedMonth; state = normalize(r); state.selectedMonth = m; persistLocal(); render(); }
 function pushNow() {
   if (!fb || !authUser) return;
   clearTimeout(pushTimer);
@@ -628,7 +636,7 @@ function pushNow() {
 function doPush() {   // só grava se ninguém mais mexeu na nuvem desde a última vez que vimos; senão traz a versão mais nova
   if (!fb || !authUser) return;
   if (pushBusy) { pushAgain = true; return; }
-  pushBusy = true; const snap = JSON.parse(JSON.stringify(state)), mine = snap.updatedAt || 0;
+  pushBusy = true; const snap = JSON.parse(JSON.stringify(state)), mine = snap.updatedAt || 0; snap.appVer = APP_VERSION;   // toda gravação leva a versão de quem gravou (o banco pode recusar versões antigas)
   fb.ref(dbPath()).transaction(cur => { if (cur && (cur.updatedAt || 0) > lastRemote && (cur.updatedAt || 0) !== mine) return; return snap; }, (err, ok, ds) => {
     pushBusy = false;
     if (err) console.error(err);
@@ -1475,6 +1483,7 @@ function snapsSheetOpen() {
   let l = []; try { l = JSON.parse(localStorage.getItem(SNAPK) || '[]'); } catch (e) {}
   openSheet(`<h3>Cópias de segurança deste aparelho</h3><div class="hint" style="margin-bottom:8px">O sistema guarda aqui uma cópia sempre que os dados deste aparelho vão ser trocados pelos da nuvem.</div>
     ${l.map((x, i) => { let sm = ''; try { sm = stSummary(JSON.parse(x.data)); } catch (e) {} return `<div class="item"><div class="row between"><span class="name">${fmtT(x.t)} <small class="mut">· ${esc(x.why)}</small></span><button type="button" class="btn sm" data-act="snapRestore" data-id="${i}">Restaurar</button></div><div class="hint">${sm}</div></div>`; }).join('') || '<div class="hint">Nenhuma cópia ainda.</div>'}
+    <details style="margin:10px 0"><summary class="hint" style="cursor:pointer">Diário da sincronização (para diagnóstico)</summary>${(() => { let g = []; try { g = JSON.parse(localStorage.getItem(SLOGK) || '[]'); } catch (e) {} return g.map(x => `<div class="hint" style="margin:4px 0"><b>${fmtT(x.t)}</b> · ${esc(x.m)}</div>`).join('') || '<div class="hint">Nada registrado ainda.</div>'; })()}</details>
     <div class="actions"><button type="button" class="btn" data-act="closeSheet">Fechar</button></div>`);
 }
 function settingsSheet() {
