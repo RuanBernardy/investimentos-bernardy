@@ -360,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-14.4';
+const APP_VERSION = '2026-12-14.5';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -2233,7 +2233,7 @@ function viewResumo() {
     <div class="card"><div class="lbl">Patrimônio total</div><div class="big">${brl(T.patrimonio)}</div><div class="hint" style="margin-top:2px"><b class="green">+${brl(state.yieldByMonth[m] || 0)}</b> no mês</div></div>
     <div class="card"><div class="lbl">Renda de ${mlabel(m)}</div><div class="big green">${brl(inc.value)}</div></div>
     <div class="card"><div class="lbl">Despesas fixas</div><div class="big rose">${brl(exp)}</div><div class="hint">Sobra: <b class="${sobra >= 0 ? 'green' : 'rose'}">${brl(sobra)}</b></div></div>
-    <div class="card"><div class="lbl">Renda passiva em ${mlabel(m)}${PM.future ? ' (prevista)' : ''}</div><div class="big amber">${brl(PM.future ? PM.exp.total : PM.past ? PM.eff.total : PM.real.total)}</div><div class="hint">${PM.future ? `Caixa ${brl(PM.exp.caixa)} · Ações/FIIs ${brl(PM.exp.fii)} · Cupons ${brl(PM.exp.cup)}` : PM.past ? `Caixa ${brl(PM.eff.caixa)} · ações/FIIs ${brl(PM.eff.fii)}${PM.estFii ? ' (estimado pela carteira da época)' : ''} · cupons ${brl(PM.eff.cup)}` : `Recebido: caixa ${brl(PM.real.caixa)} · ações/FIIs ${brl(PM.real.fii)} · cupons ${brl(PM.real.cup)}`}</div>${PM.past || PM.future ? '' : `<div class="hint">Previsto no mês ${brl(PM.exp.total)} · falta ${brl(PM.falta)}</div>${PM.fe.pot - PM.exp.fii > 0.005 ? `<div class="hint">Com todas as cotas contando: ${brl(PM.exp.total - PM.exp.fii + PM.fe.pot)}</div>` : ''}`}</div>
+    <div class="card"><div class="lbl">Renda passiva em ${mlabel(m)}${PM.future ? ' (prevista)' : ''}</div><div class="big amber">${brl(PM.future ? PM.exp.total : PM.past ? PM.eff.total : PM.real.total)}</div><div class="hint">${PM.future ? `Caixa ${brl(PM.exp.caixa)} · Ações/FIIs ${brl(PM.exp.fii)} · Cupons ${brl(PM.exp.cup)}` : PM.past ? `Caixa ${brl(PM.eff.caixa)} · ações/FIIs ${brl(PM.eff.fii)}${PM.estFii ? ' (estimado pela carteira da época)' : ''} · cupons ${brl(PM.eff.cup)}` : `Caixa ${brl(PM.real.caixa)} · Ações/FIIs ${brl(PM.real.fii)}${PM.real.cup > 0 ? ` · Cupons ${brl(PM.real.cup)}` : ''}`}</div>${PM.past || PM.future ? '' : `<div class="hint">Previsto ${brl(PM.exp.total)} · falta ${brl(PM.falta)}${PM.fe.pot - PM.exp.fii > 0.005 ? ` · com todas as cotas ${brl(PM.exp.total - PM.exp.fii + PM.fe.pot)}` : ''}</div>`}</div>
   </div>
 
   <div class="grid cols2" style="margin-top:12px">
