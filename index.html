@@ -360,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-11.2';
+const APP_VERSION = '2026-12-14.3';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -817,6 +817,37 @@ function couponsInMonth(m) {
   }, 0);
 }
 
+/* Calendário de pregões da B3 (além de sábados e domingos) e regras de Data-Com por ativo */
+const B3_HOL = new Set(['2026-01-01', '2026-02-16', '2026-02-17', '2026-04-03', '2026-04-21', '2026-05-01', '2026-06-04', '2026-09-07', '2026-10-12', '2026-11-02', '2026-11-20', '2026-12-24', '2026-12-25', '2026-12-31',
+  '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-26', '2027-04-21', '2027-05-27', '2027-09-07', '2027-10-12', '2027-11-02', '2027-12-24', '2027-12-25', '2027-12-31']);
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const isBiz = d => { const w = d.getDay(); return w !== 0 && w !== 6 && !B3_HOL.has(ymd(d)); };
+const lastBizOf = (y, m0) => { const d = new Date(y, m0 + 1, 0, 12); let n = 0; while (!isBiz(d) && n++ < 10) d.setDate(d.getDate() - 1); return ymd(d); };
+const nthBizOf = (y, m0, n) => { const d = new Date(y, m0, 1, 12); let c = 0; while (d.getMonth() === m0) { if (isBiz(d)) { c++; if (c === n) return ymd(d); } d.setDate(d.getDate() + 1); } return ''; };
+const PROV_RULES = {
+  TRXF11: { t: 'prev', txt: 'Data-Com no último dia útil do mês anterior ao pagamento (pagamento no 10º dia útil).' },
+  MXRF11: { t: 'prev', txt: 'Data-Com no último dia útil do mês anterior ao pagamento (pagamento no 10º dia útil).' },
+  LVBI11: { t: 'prev', txt: 'Data-Com no último dia útil do mês anterior ao pagamento (pagamento no 5º dia útil).' },
+  HGLG11: { t: 'prev', txt: 'Data-Com no último dia útil do mês anterior ao pagamento (pagamento no 10º dia útil).' },
+  XPML11: { t: 'nth', n: 12, txt: 'Data-Com no 12º dia útil do próprio mês do pagamento (pagamento no 17º dia útil).' },
+  ITUB4: { t: 'm2', alt: true, txt: 'JCP mensal: Data-Com no último dia útil do mês M, pago no 1º dia útil de M+2. Extraordinário: informe a Data-Com do anúncio.' },
+  BBSE3: { t: 'free', txt: 'Pagamento semestral (fev/ago) com Data-Com variável: informe a Data-Com de cada anúncio.' },
+  EGIE3: { t: 'free', txt: 'Pagamento periódico (2 a 4x ao ano) com Data-Com variável: informe a Data-Com de cada anúncio.' },
+  SPXI11: { t: 'none' }
+};
+function provRule(tk, cls) {
+  const r = PROV_RULES[String(tk || '').toUpperCase()]; if (r) return r;
+  if (cls === 'etf_usd') return { t: 'none' };
+  return cls === 'fii' ? { t: 'prev', txt: 'FII sem regra própria: usei o último dia útil do mês anterior ao pagamento.' } : { t: 'free', txt: 'Sem regra cadastrada para este ativo: informe a Data-Com do anúncio.' };
+}
+function dataCom(rule, payDate, ev) {   // Data-Com padrão a partir da data em que o provento caiu; '' = sem regra fixa (informar à mão)
+  const [y, m] = String(payDate).split('-').map(Number); if (!y || !m) return '';
+  const back = k => new Date(y, m - 1 - k, 1);
+  if (rule.t === 'prev') { const d = back(1); return lastBizOf(d.getFullYear(), d.getMonth()); }
+  if (rule.t === 'nth') return nthBizOf(y, m - 1, rule.n);
+  if (rule.t === 'm2' && ev !== 'extra') { const d = back(2); return lastBizOf(d.getFullYear(), d.getMonth()); }
+  return '';
+}
 function fiiPositions(asOf) {   // asOf (AAAA-MM-DD): carteira como estava naquela data
   const trades = [...state.fiis.trades].filter(t => !asOf || (t.date || '') <= asOf).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.id > b.id ? 1 : -1));
   const map = {};
@@ -830,7 +861,7 @@ function fiiPositions(asOf) {   // asOf (AAAA-MM-DD): carteira como estava naque
     const cl = clsOf(p.cls), isUS = cl.cur === 'USD', k = isUS ? fxRate() : 1, key = tkKey(p.ticker);
     const q = state.fiis.quotes[key], d = state.fiis.divs[key];
     const avg = p.cost / p.qty, hasQuote = !!(q && q.price > 0), price = hasQuote ? q.price : avg;
-    const dps = d && d.value > 0 ? d.value : 0, freq = d && d.freq > 0 ? d.freq : cl.freq;
+    const noDiv = provRule(p.ticker, p.cls).t === 'none', dps = !noDiv && d && d.value > 0 ? d.value : 0, freq = d && d.freq > 0 ? d.freq : cl.freq;
     const netF = isUS ? 0.70 : 1;                       // dividendos dos EUA: 30% retidos na fonte
     return { ...p, cur: cl.cur, k, noFx: isUS && !k, cl, avg, price, hasQuote, change: q ? q.change : null, quoteAt: q ? q.at : null, dps, freq, divDate: d ? d.date : null,
       costN: p.cost, cost: p.cost * k, value: p.qty * price * k, pl: p.qty * price * k - p.cost * k, plPct: p.cost > 0 ? (price * p.qty / p.cost - 1) * 100 : 0,
@@ -852,14 +883,24 @@ function passiveMonthly() {
   const cup = state.tesouro.filter(t => t.coupon).reduce((s, t) => s + couponNet(t) * toArr(t.couponMonths).length / 12, 0);
   return { caixa, fii, cupons: cup, total: caixa + fii + cup };
 }
+function fiiExpectedMonth(m) {   // proventos PREVISTOS do mês m: só contam as cotas que já valem na Data-Com daquele mês; 'pot' = quanto seria com todas as cotas (média mensal)
+  const today = todayStr(), past = m < curMonth(), base = past ? fiiPositions(m + '-31') : fiiPositions(), rows = []; let exp = 0, pot = 0;
+  base.forEach(p => {
+    pot += p.income; const rule = provRule(p.ticker, p.cls); if (rule.t === 'none' || !(p.income > 0)) return;
+    const dc = dataCom(rule, m + '-15', 'mensal'); let q = p.qty;
+    if (dc && dc <= today) { const h = fiiPositions(dc).find(x => x.ticker === p.ticker); q = Math.min(p.qty, h ? h.qty : 0); }   // Data-Com que já passou: vale a posição daquele dia; no futuro, assume as cotas de hoje
+    const e = p.income * q / p.qty; exp += e; rows.push({ ticker: p.ticker, q, qty: p.qty, dps: p.dps, freq: p.freq, dc, exp: e, pot: p.income });
+  });
+  return { exp, pot, rows };
+}
 function passiveMonth(m) {   // renda passiva REAL do mês (o que já entrou) x previsto (média mensal)
   const mine = state.proventos.filter(x => (x.date || '').slice(0, 7) === m), sum = l => l.reduce((t, x) => t + (x.total || 0), 0);
   const real = { caixa: state.yieldByMonth[m] || 0, fii: sum(mine.filter(x => x.kind !== 'tesouro')), cup: sum(mine.filter(x => x.kind === 'tesouro')) }; real.total = real.caixa + real.fii + real.cup;
   const cm = curMonth(), past = m < cm, P = passiveMonthly();
-  const fiiExp = past ? fiiPositions(m + '-31').reduce((t, p) => t + p.income, 0) : P.fii;   // mês passado: usa o que você tinha na época, não a carteira de hoje
+  const FE = fiiExpectedMonth(m), fiiExp = FE.exp;   // só as cotas que contam na Data-Com do mês (mês passado: a carteira da época)
   const exp = { caixa: P.caixa, fii: fiiExp, cup: couponsInMonth(m) }; exp.total = exp.caixa + exp.fii + exp.cup;
   const estFii = past && !(real.fii > 0) && fiiExp > 0.005, eff = { caixa: real.caixa, fii: real.fii > 0 ? real.fii : (past ? fiiExp : 0), cup: real.cup > 0 ? real.cup : (past ? exp.cup : 0) }; eff.total = eff.caixa + eff.fii + eff.cup;
-  return { real, exp, eff, estFii, past, future: m > cm, falta: past ? 0 : Math.max(0, exp.total - real.total) };
+  return { real, exp, eff, estFii, fe: FE, past, future: m > cm, falta: past ? 0 : Math.max(0, exp.total - real.total) };
 }
 const aportesOfMonth = m => state.aportes.filter(a => (a.date || '').slice(0, 7) === m);
 const planExtras = () => toArr(state.plan.extra).map(g => ({ ...g, amount: Number(g.amount) || 0 }));
@@ -1219,20 +1260,51 @@ const A = {
       } });
   },
   addProvento() {
-    const pos = fiiPositions(); if (!pos.length) { toast('Registre uma compra primeiro'); return; }
-    openForm({ title: 'Registrar provento recebido', note: 'Dividendos, rendimentos de FII ou JCP. Isso atualiza o “provento por cota” usado na estimativa e guarda o histórico do que você recebeu.',
-      fields: [{ k: 'tk', label: 'Ativo', type: 'select', value: pos[0].ticker, options: pos.map(p => [p.ticker, `${p.ticker} (${p.qty} ${p.qty === 1 ? 'cota' : 'cotas'})`]) },
-               { row: [{ k: 'ps', label: 'Valor por cota (moeda do ativo)', required: true }, { k: 'd', label: 'Data', type: 'date', value: todayStr() }] },
-               { k: 'tot', label: 'Valor líquido recebido (R$) — opcional', hint: 'Se vazio, calculo cotas × valor (ativos dos EUA: líquido de 30% retido, convertido pelo dólar de hoje).' },
+    const pos = fiiPositions().filter(p => provRule(p.ticker, p.cls).t !== 'none'); if (!pos.length) { toast('Nenhum ativo seu paga proventos (ETFs como o SPXI11 não pagam)'); return; }
+    openForm({ title: 'Registrar provento recebido', note: 'Informe o <b>valor total que caiu na conta</b> (é o que o Nubank mostra). O valor por cota eu calculo sozinho, dividindo pelas cotas que você tinha na <b>Data-Com</b> (o dia em que o fundo “tira a foto”).',
+      fields: [{ k: 'tk', label: 'Ativo', type: 'select', value: pos[0].ticker, options: pos.map(p => [p.ticker, `${p.ticker} (${p.qty} ${p.qty === 1 ? 'cota' : 'cotas'} hoje)`]) },
+               { k: 'ev', label: 'Tipo de pagamento', type: 'select', value: 'mensal', options: [['mensal', 'JCP mensal recorrente'], ['extra', 'JCP ou dividendo extraordinário']] },
+               { k: 'd', label: 'Data em que caiu', type: 'date', value: todayStr() },
+               { k: 'dc', label: 'Data-Com', type: 'date', hint: '<span id="pvDc"></span>' },
+               { k: 'tot', label: 'Valor total recebido (R$)', placeholder: 'ex.: 1,86', hint: 'Ativos dos EUA: o valor líquido, já com os 30% retidos.' },
+               { k: 'q', label: 'Cotas que receberam', type: 'number', hint: '<span id="pvHint"></span>' },
+               { k: 'ps', label: 'Valor por cota — só se você souber', placeholder: 'deixe vazio para eu calcular', hint: 'Em moeda do ativo. Se preencher, vale o que você digitou.' },
                { k: 'cred', label: 'Creditar em qual conta?', type: 'select', value: invAcc(), options: accOptions(true) }],
+      onOpen() {
+        let qTouched = false, dcTouched = false; const g = k => $('f_' + k);
+        const upd = () => {
+          const tk = g('tk').value, cur = pos.find(x => x.ticker === tk), rule = provRule(tk, cur && cur.cls), pay = g('d').value || todayStr();
+          g('ev').closest('.field').style.display = rule.alt ? '' : 'none';
+          if (!dcTouched) g('dc').value = dataCom(rule, pay, g('ev').value);
+          const dc = g('dc').value, at = dc || pay, hh = fiiPositions(at).find(x => x.ticker === tk), q = hh ? hh.qty : (cur ? cur.qty : 0), fb = !hh;
+          if (!qTouched) g('q').value = q;
+          $('pvDc').textContent = (rule.txt || '') + (dc ? '' : ' Sem Data-Com: uso as cotas que você tinha na data do pagamento.');
+          $('pvHint').textContent = fb ? `Não achei cotas suas em ${dmy(at)}; usei as ${q} de hoje. Confira.` : `Você tinha ${q} ${q === 1 ? 'cota' : 'cotas'} em ${dmy(at)}${dc ? ' (Data-Com)' : ''}${cur && cur.qty !== q ? `; as outras ${cur.qty - q} só entram nos próximos pagamentos` : ''}. Ajuste se precisar.`;
+        };
+        g('q').addEventListener('input', () => { qTouched = true; });
+        g('dc').addEventListener('change', () => { dcTouched = true; qTouched = false; upd(); });
+        g('tk').addEventListener('change', () => { qTouched = false; dcTouched = false; upd(); });
+        g('ev').addEventListener('change', () => { qTouched = false; dcTouched = false; upd(); });
+        g('d').addEventListener('change', () => { if (!dcTouched) qTouched = false; upd(); });
+        upd();
+      },
       onSubmit(v) {
-        const p = pos.find(x => x.ticker === v.tk), ps = num(v.ps); if (!p || ps <= 0) { toast('Informe o valor por cota'); return false; }
-        const isUS = p.cur === 'USD'; if (isUS && !p.k && !String(v.tot).trim()) { toast('Informe o valor recebido em R$ (dólar indisponível)'); return false; }
-        const total = String(v.tot).trim() ? num(v.tot) : p.qty * ps * p.k * (isUS ? 0.70 : 1);
-        state.proventos.push({ id: uid('pv'), date: v.d || todayStr(), ticker: p.ticker, perShare: ps, qty: p.qty, cur: p.cur, total, credit: v.cred || '' });
-        const key = tkKey(p.ticker); state.fiis.divs[key] = { value: ps, freq: (state.fiis.divs[key] && state.fiis.divs[key].freq) || p.freq, date: v.d || todayStr(), manual: true };
+        const p = pos.find(x => x.ticker === v.tk), q = Math.round(num(v.q));
+        if (!p || q < 1) { toast('Informe quantas cotas receberam'); return false; }
+        const hasTot = String(v.tot).trim() !== '' && num(v.tot) > 0, hasPs = String(v.ps).trim() !== '' && num(v.ps) > 0;
+        if (!hasTot && !hasPs) { toast('Informe o valor total recebido'); return false; }
+        const isUS = p.cur === 'USD', k = p.k, net = isUS ? 0.70 : 1;
+        if (isUS && !k && !hasTot) { toast('Informe o valor recebido em R$ (dólar indisponível)'); return false; }
+        const total = hasTot ? num(v.tot) : q * num(v.ps) * k * net;
+        const ps = hasPs ? num(v.ps) : (isUS ? (k ? total / (q * k * net) : 0) : total / q), psR = Math.round(ps * 1e6) / 1e6;
+        state.proventos.push({ id: uid('pv'), date: v.d || todayStr(), ticker: p.ticker, perShare: psR, qty: q, cur: p.cur, total, credit: v.cred || '', dc: v.dc || '' });
+        const key = tkKey(p.ticker), cur = state.fiis.divs[key]; let keptAvg = false;
+        if (psR > 0) {
+          if (p.cls === 'fii' || !cur || cur.manual) state.fiis.divs[key] = { value: psR, freq: (cur && cur.freq) || p.freq, date: v.d || todayStr(), manual: true };   // FII: o último pagamento vira a estimativa
+          else keptAvg = true;   // ação com média de 12 meses do robô: um pagamento solto (JCP, por ex.) não derruba a média
+        }
         if (v.cred) { const acc = state.accounts.find(a => a.id === v.cred); if (acc) acc.balance = (acc.balance || 0) + total; }
-        save(); toast(`Provento de ${brl(total)} registrado`);
+        save(); toast(`Provento de ${brl(total)} registrado` + (psR > 0 ? ` · ${isUS ? usd4(psR) : brl4(psR)} por cota (${q} ${q === 1 ? 'cota' : 'cotas'})` : '') + (keptAvg ? ' · a estimativa segue a média de 12 meses' : ''));
       } });
   },
   delProvento(id) {
@@ -1572,7 +1644,7 @@ async function refreshQuotes(silent) {
   // proventos vindos do robô (nunca sobrescrevem o que você digitou à mão)
   if (robot && robot.dividends) {
     const yearAgo = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
-    pos.filter(p => p.cl.src !== 'us').forEach(p => {
+    pos.filter(p => p.cl.src !== 'us' && provRule(p.ticker, p.cls).t !== 'none').forEach(p => {
       const list = toArr(robot.dividends[p.ticker.toUpperCase()]).filter(d => Number(d.rate) > 0); if (!list.length) return;
       const key = tkKey(p.ticker), cur = state.fiis.divs[key]; if (cur && cur.manual) return;
       const d = p.cls === 'fii' ? { value: Number(list[0].rate), freq: 12, date: list[0].paymentDate || '' }
@@ -2154,14 +2226,14 @@ function viewResumo() {
   const metasSum = rows.reduce((s, r) => s + r.planned, 0), avail = Math.max(0, sobra - plan.amort);
   const totalDone = ap.filter(a => a.cat !== 'amort').reduce((s, a) => s + a.amount, 0), amortDone = ap.filter(a => a.cat === 'amort').reduce((s, a) => s + a.amount, 0);
   const tot = T.patrimonio || 1;
-  const next3 = [0, 1, 2].map(i => { const mm = addMonths(curMonth(), i); return { m: mm, cup: couponsInMonth(mm), fii: P.fii }; });
+  const next3 = [0, 1, 2].map(i => { const mm = addMonths(curMonth(), i); return { m: mm, cup: couponsInMonth(mm), fii: fiiExpectedMonth(mm).exp }; });
   const ySoFar = state.yieldByMonth[curMonth()] || 0;
   return `
   <div class="grid kpis">
     <div class="card"><div class="lbl">Patrimônio total</div><div class="big">${brl(T.patrimonio)}</div><div class="hint" style="margin-top:2px"><b class="green">+${brl(state.yieldByMonth[m] || 0)}</b> no mês</div></div>
     <div class="card"><div class="lbl">Renda de ${mlabel(m)}</div><div class="big green">${brl(inc.value)}</div></div>
     <div class="card"><div class="lbl">Despesas fixas</div><div class="big rose">${brl(exp)}</div><div class="hint">Sobra: <b class="${sobra >= 0 ? 'green' : 'rose'}">${brl(sobra)}</b></div></div>
-    <div class="card"><div class="lbl">Renda passiva em ${mlabel(m)}${PM.future ? ' (prevista)' : ''}</div><div class="big amber">${brl(PM.future ? PM.exp.total : PM.past ? PM.eff.total : PM.real.total)}</div><div class="hint">${PM.future ? `Caixa ${brl(PM.exp.caixa)} · Ações/FIIs ${brl(PM.exp.fii)} · Cupons ${brl(PM.exp.cup)}` : PM.past ? `Caixa ${brl(PM.eff.caixa)} · ações/FIIs ${brl(PM.eff.fii)}${PM.estFii ? ' (estimado pela carteira da época)' : ''} · cupons ${brl(PM.eff.cup)}` : `Recebido: caixa ${brl(PM.real.caixa)} · ações/FIIs ${brl(PM.real.fii)} · cupons ${brl(PM.real.cup)}`}</div>${PM.past || PM.future ? '' : `<div class="hint">Previsto no mês ${brl(PM.exp.total)} · falta ${brl(PM.falta)}</div>`}</div>
+    <div class="card"><div class="lbl">Renda passiva em ${mlabel(m)}${PM.future ? ' (prevista)' : ''}</div><div class="big amber">${brl(PM.future ? PM.exp.total : PM.past ? PM.eff.total : PM.real.total)}</div><div class="hint">${PM.future ? `Caixa ${brl(PM.exp.caixa)} · Ações/FIIs ${brl(PM.exp.fii)} · Cupons ${brl(PM.exp.cup)}` : PM.past ? `Caixa ${brl(PM.eff.caixa)} · ações/FIIs ${brl(PM.eff.fii)}${PM.estFii ? ' (estimado pela carteira da época)' : ''} · cupons ${brl(PM.eff.cup)}` : `Recebido: caixa ${brl(PM.real.caixa)} · ações/FIIs ${brl(PM.real.fii)} · cupons ${brl(PM.real.cup)}`}</div>${PM.past || PM.future ? '' : `<div class="hint">Previsto no mês ${brl(PM.exp.total)} · falta ${brl(PM.falta)}</div>${PM.fe.pot - PM.exp.fii > 0.005 ? `<div class="hint">Com todas as cotas contando: ${brl(PM.exp.total - PM.exp.fii + PM.fe.pot)}</div>` : ''}`}</div>
   </div>
 
   <div class="grid cols2" style="margin-top:12px">
@@ -2299,7 +2371,7 @@ function divisaoCard(T) {
 }
 function viewFiis() {
   const T = totals(), pos = T.pos, P = passiveMonthly();
-  const pl = T.fiis - T.fiisCost, dy = T.fiisCost > 0 ? P.fii * 12 / T.fiisCost * 100 : 0;
+  const pl = T.fiis - T.fiisCost, dy = T.fiisCost > 0 ? P.fii * 12 / T.fiisCost * 100 : 0, FEm = fiiExpectedMonth(state.selectedMonth);
   const trades = [...state.fiis.trades].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id > a.id ? 1 : -1));
   const provs = state.proventos.filter(x => x.kind !== 'tesouro').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const recMes = state.proventos.filter(x => x.kind !== 'tesouro').filter(x => (x.date || '').slice(0, 7) === state.selectedMonth).reduce((s, x) => s + x.total, 0);
@@ -2310,10 +2382,11 @@ function viewFiis() {
   <div class="grid kpis">
     <div class="card"><div class="lbl">Valor atual</div><div class="big violet">${brl(T.fiis)}</div><div class="hint">Investido: ${brl(T.fiisCost)}</div></div>
     <div class="card"><div class="lbl">Resultado</div><div class="big ${pl >= 0 ? 'green' : 'rose'}">${pl >= 0 ? '+' : ''}${brl(pl)}</div><div class="hint">${T.fiisCost > 0 ? pct(pl / T.fiisCost * 100) + ' sobre o custo' : '—'}</div></div>
-    <div class="card"><div class="lbl">Proventos / mês</div><div class="big amber">${brl(P.fii)}</div><div class="hint">Estimativa (média mensal) · recebido em ${mlabel(state.selectedMonth)}: ${brl(passiveMonth(state.selectedMonth).real.fii)}</div>
-      <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">Como é calculado</summary><div class="hint">Para cada ativo: cotas × último provento por cota × pagamentos no ano ÷ 12. Ao registrar um provento, o valor por cota dele substitui o anterior, e a estimativa muda.</div>
-      ${T.pos.filter(p => p.income > 0).map(p => `<div class="hint" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(p.ticker)}: ${p.qty} × R$ ${p.dps.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} × ${p.freq}/12</span><b>${brl(p.income)}</b></div>`).join('') || '<div class="hint">Nenhum ativo com provento cadastrado.</div>'}
-      <div class="hint" style="display:flex;justify-content:space-between"><span>Soma</span><b>${brl(T.pos.reduce((t, p) => t + p.income, 0))}</b></div></details></div>
+    <div class="card"><div class="lbl">Proventos previstos · ${mlabel(state.selectedMonth)}</div><div class="big amber">${brl(FEm.exp)}</div><div class="hint">Só as cotas que contam na Data-Com deste mês · recebido: ${brl(passiveMonth(state.selectedMonth).real.fii)}</div>
+      ${FEm.pot - FEm.exp > 0.005 ? `<div class="hint" style="margin-top:2px"><b>Com todas as cotas contando: ${brl(FEm.pot)}/mês</b> (+${brl(FEm.pot - FEm.exp)})</div>` : ''}
+      <details style="margin-top:6px"><summary class="hint" style="cursor:pointer">Como é calculado</summary><div class="hint">Para cada ativo: cotas que valem na Data-Com do mês × último provento por cota × pagamentos no ano ÷ 12. Cotas compradas depois da Data-Com só entram no mês seguinte. Ao registrar o provento de um FII, o valor por cota dele (total ÷ cotas que você tinha na Data-Com) substitui o anterior. Para ações e ETFs, a estimativa segue a média dos últimos 12 meses (JCP e dividendos somados), sem cair por um pagamento só.</div>
+      ${FEm.rows.map(r => `<div class="hint" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(r.ticker)}: ${r.q}${r.q !== r.qty ? ' de ' + r.qty : ''} ${r.qty === 1 ? 'cota' : 'cotas'} × R$ ${r.dps.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} × ${r.freq}/12${r.dc ? ' · Data-Com ' + dmy(r.dc) : ''}</span><b>${brl(r.exp)}</b></div>`).join('') || '<div class="hint">Nenhum ativo com provento cadastrado.</div>'}
+      <div class="hint" style="display:flex;justify-content:space-between"><span>Soma prevista</span><b>${brl(FEm.exp)}</b></div></details></div>
     <div class="card"><div class="lbl">Recebido em ${mlabel(state.selectedMonth)}</div><div class="big green">${brl(recMes)}</div><div class="hint">Yield projetado: ${pct(dy)} a.a.</div></div>
   </div>
   ${divisaoCard(T)}
@@ -2425,7 +2498,7 @@ function projRows(start, N) {   // meses passados = o que realmente aconteceu; a
   for (let i = 0; i < N; i++) {
     const m = addMonths(start, i), inc = incomeFor(m).value, exp = totalExpenses(m), sobra = inc - exp;
     if (m < cm) { const pm = passiveMonth(m), sn = state.snapshots[m]; rows.push({ m, inc, exp, sobra, cup: pm.eff.cup, passivo: pm.eff.total, passivoEst: pm.estFii, patr: sn ? sn.patrimonio : null, real: true }); continue; }
-    const cup = couponsInMonth(m), passivo = P.caixa + P.fii + cup;
+    const cup = couponsInMonth(m), passivo = P.caixa + fiiExpectedMonth(m).exp + cup;
     const invest = (sobra > 0 ? sobra * state.projSavePct / 100 : sobra);
     patr += invest + passivo;
     rows.push({ m, inc, exp, sobra, cup, passivo, patr, real: false, atual: m === cm });
