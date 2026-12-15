@@ -360,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-14.5';
+const APP_VERSION = '2026-12-15.1';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -2245,7 +2245,7 @@ function viewResumo() {
       <div class="item"><div class="row between"><span class="lbl">Disponível para investir</span><b class="num" style="font-size:16px">${brl(avail)}</b></div><div class="hint">Renda ${brl(inc.value)} − despesas ${brl(exp)} − financiamento ${brl(plan.amort)}.${metasSum > avail + 0.005 ? ` <span class="rose">As metas passam ${brl(metasSum - avail)} do que está disponível.</span>` : avail > metasSum + 0.005 ? ` Sobram ${brl(avail - metasSum)} sem meta.` : ''}</div></div>
       <div class="row" style="margin-top:12px"><button class="btn primary" data-act="addAporte">+ Registrar aporte</button><button class="btn" data-act="addTrade" data-v="C">+ Compra de ativo</button><button class="btn ghost" data-act="addMeta">+ Meta</button><button class="btn ghost" data-act="metasSheet">Gerenciar metas</button></div>
       <div class="item" style="margin-top:14px"><div class="row between"><span class="name">Financiamento <small class="mut">(não é investimento)</small> <button class="btn sm ghost" data-act="editCatAporte" data-id="amort" title="Corrigir o valor pago no mês">✎</button></span><span class="num mut">${plan.amort > 0 ? `${brl(amortDone)} / ${brl(plan.amort)}` : brl(amortDone)}</span></div><div style="margin-top:7px">${progress(plan.amort > 0 ? amortDone : amortDone > 0 ? 1 : 0, plan.amort > 0 ? plan.amort : 1, 'var(--blue)')}</div><div class="hint">Total amortizado até agora: <b>${brl(state.amortAccumulated)}</b></div><div class="row" style="margin-top:8px"><button class="btn sm primary" data-act="amortizar">+ Registrar amortização</button></div></div>
-      ${(() => { const metas = plan.amort + plan.tesouro + plan.fii + extrasSum + (plan.caixa != null && plan.caixa !== '' ? Number(plan.caixa) : 0); return sobra < metas ? `<div class="hint rose" style="margin-top:10px">As metas somam mais do que a sobra do mês (${brl(metas)}).</div>` : ''; })()}
+      ${(() => { const metas = plan.amort + metasSum; return sobra < metas - 0.005 ? `<div class="hint rose" style="margin-top:10px">As metas (${brl(metas)}, com o financiamento) passam da sobra do mês (${brl(sobra)}) em ${brl(metas - sobra)}.</div>` : ''; })()}
     </div>
 
     <div class="card">
