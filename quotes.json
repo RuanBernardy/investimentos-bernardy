@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T04:56:39.921Z",
+  "updatedAt": "2026-12-16T06:19:33.802Z",
   "quotes": {
     "MXRF11": {
       "price": 8.42,
@@ -259,36 +259,5 @@
       "date": "2026-10-01"
     }
   },
-  "errors": [
-    {
-      "what": "fii/dividends LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/dividends EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "fii/indicators LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/statistics EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "dólar",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "macro",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    }
-  ]
+  "errors": []
 }
