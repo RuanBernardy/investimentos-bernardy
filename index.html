@@ -360,7 +360,7 @@ function loadState() {
 let state = loadState();
 state.selectedMonth = curMonth();   // ao abrir, sempre o mês de hoje (dá para navegar depois)
 (function () { let ly = window.scrollY, tk = false; window.addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { const y = window.scrollY, f = document.querySelector('.fab'); if (f) f.classList.toggle('fab-hide', y > ly + 6 && y > 120 ? true : y < ly - 6 ? false : f.classList.contains('fab-hide')); ly = y; tk = false; }); }, { passive: true }); })();
-const APP_VERSION = '2026-12-15.1';
+const APP_VERSION = '2026-12-15.2';
 async function checkUpdate(manual) {   // celular com o app aberto há dias pode estar rodando uma versão velha: compara com a do site
   try {
     if (!/^https?:/.test(location.protocol)) return;
@@ -2180,7 +2180,7 @@ function viewHoje() {
     if (a.until) { const d = daysTo(a.until); if (d >= 0 && d <= 30) todo.push({ ic: '⏳', t: `${esc(a.name)}: a taxa promocional acaba ${d === 0 ? 'hoje' : `em ${d} dia${d === 1 ? '' : 's'}`}`, s: `${toArr(a.tiersAfter).length ? 'Depois vale ' + tiersLabel(a.tiersAfter) + '. ' : ''}Veja se compensa mover o dinheiro.`, act: 'editAccount', id: a.id, btn: 'Ver conta' }); }
     if (a.mat) { const d = daysTo(a.mat); if (d >= 0 && d <= 30) todo.push({ ic: '📅', t: `${esc(a.name)} vence ${d === 0 ? 'hoje' : `em ${d} dia${d === 1 ? '' : 's'}`} (${dmy(a.mat)})`, s: 'Decida o que fazer com o dinheiro', act: 'editAccount', id: a.id, btn: 'Ver conta' }); }
   });
-  [['tesouro', 'Tesouro Direto', 'addAporte'], ['fii', 'renda variável', 'addTrade']].forEach(([c, nm, act]) => { const g = Number(plan[c]) || 0, d = dn(c); if (g > 0 && d + 0.005 < g) todo.push({ ic: '🎯', t: `Faltam ${brl(g - d)} para a meta de ${nm}`, s: `Feito ${brl(d)} de ${brl(g)}`, act, btn: c === 'fii' ? 'Comprar' : 'Aportar' }); });
+  [['tesouro', 'Tesouro Direto', 'addAporte'], ['fii', 'renda variável', 'addTrade']].forEach(([c, nm, act]) => { const g = planOff(c) ? 0 : Number(plan[c]) || 0, d = dn(c); if (g > 0 && !goalHit(d, g)) todo.push({ ic: '🎯', t: `Faltam ${brl(g - d)} para a meta de ${nm}`, s: `Feito ${brl(d)} de ${brl(g)}`, act, btn: c === 'fii' ? 'Comprar' : 'Aportar' }); });
   try {   // imposto: DARF perto do vencimento ou atrasado; vendas de ações perto do limite de isenção
     const TE = taxEngine();
     TE.months.forEach(mm => { if (mm.darf > 0 && !(state.tax.paid && state.tax.paid[mm.ym])) { const d = daysTo(mm.due); if (d <= 10) todo.unshift({ ic: '🧾', t: d < 0 ? `DARF de ${mlabel(mm.ym)} atrasado (venceu ${dmy(mm.due)})` : `DARF de ${mlabel(mm.ym)}: ${brl(mm.darf)} vence ${d === 0 ? 'hoje' : `em ${d} dia${d === 1 ? '' : 's'}`}`, s: 'Código 6015. Depois de pagar, marque como pago na aba Imposto.', act: 'tab', id: '', btn: 'Ver DARF', tab: 'imposto' }); } });
