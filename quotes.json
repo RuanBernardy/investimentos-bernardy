@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:49:02.959Z",
+  "updatedAt": "2026-12-24T17:32:36.407Z",
   "quotes": {
     "MXRF11": {
       "price": 8.8,
@@ -230,17 +230,17 @@
   },
   "indicators": {
     "MXRF11": {
-      "priceToNav": 0.9274646,
-      "dividendYield12m": 0.13747099,
-      "dividendYield1m": 0.011020882,
+      "priceToNav": 0.94683164,
+      "dividendYield12m": 0.1346591,
+      "dividendYield1m": 0.0107954545,
       "navPerShare": 9.294155,
       "equity": 5271703285.17,
       "asOf": "2026-11-01 00:00:00+00"
     },
     "HGLG11": {
-      "priceToNav": 0.88018465,
-      "dividendYield12m": 0.09223334,
-      "dividendYield1m": 0.00796406,
+      "priceToNav": 0.89102894,
+      "dividendYield12m": 0.09111081,
+      "dividendYield1m": 0.007867133,
       "navPerShare": 166.908161810053,
       "equity": 7799558815.17,
       "asOf": "2026-11-01 00:00:00+00"
@@ -259,5 +259,36 @@
       "date": "2026-10-01"
     }
   },
-  "errors": []
+  "errors": [
+    {
+      "what": "fii/dividends LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/dividends EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "fii/indicators LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/statistics EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "dólar",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "macro",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    }
+  ]
 }
