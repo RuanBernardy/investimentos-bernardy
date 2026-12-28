@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T21:21:19.192Z",
+  "updatedAt": "2026-12-28T23:11:17.352Z",
   "quotes": {
     "MXRF11": {
       "price": 8.83,
@@ -32,13 +32,13 @@
       "time": "2026-12-28T21:00:00.000Z"
     },
     "BTLG11": {
-      "price": 97.63,
-      "change": -0.38,
+      "price": 97.64,
+      "change": -0.37,
       "time": "2026-12-28T21:00:00.000Z"
     },
     "KNRI11": {
-      "price": 155.38,
-      "change": -1.63,
+      "price": 154.86,
+      "change": -1.96,
       "time": "2026-12-28T21:00:00.000Z"
     },
     "RZTR11": {
@@ -47,8 +47,8 @@
       "time": "2026-12-28T21:00:00.000Z"
     },
     "EGIE3": {
-      "price": 25.99,
-      "change": -0.76,
+      "price": 26.04,
+      "change": -0.57,
       "time": "2026-12-28T21:00:00.000Z"
     },
     "ALUP11": {
@@ -62,8 +62,8 @@
       "time": "2026-12-28T21:00:00.000Z"
     },
     "ITUB4": {
-      "price": 39.27,
-      "change": 0.1,
+      "price": 39.34,
+      "change": 0.28,
       "time": "2026-12-28T21:00:00.000Z"
     },
     "CMIG4": {
@@ -72,23 +72,23 @@
       "time": "2026-12-28T21:00:00.000Z"
     },
     "WEGE3": {
-      "price": 47.13,
-      "change": 0.08,
+      "price": 47.14,
+      "change": 0.11,
       "time": "2026-12-28T21:00:00.000Z"
     },
     "ITSA4": {
-      "price": 12.85,
-      "change": 0.23,
+      "price": 12.86,
+      "change": 0.31,
       "time": "2026-12-28T21:00:00.000Z"
     },
     "PSSA3": {
-      "price": 40.45,
-      "change": 0.32,
+      "price": 40.51,
+      "change": 0.47,
       "time": "2026-12-28T21:00:00.000Z"
     },
     "SPXI11": {
-      "price": 57.99,
-      "change": 1.03,
+      "price": 58.09,
+      "change": 1.2,
       "time": "2026-12-28T21:00:00.000Z"
     }
   },
@@ -259,36 +259,5 @@
       "date": "2026-10-01"
     }
   },
-  "errors": [
-    {
-      "what": "fii/dividends LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/dividends EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "fii/indicators LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/statistics EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "dólar",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "macro",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    }
-  ]
+  "errors": []
 }
