@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-28T23:11:17.352Z",
+  "updatedAt": "2026-12-29T18:29:51.322Z",
   "quotes": {
     "MXRF11": {
-      "price": 8.83,
-      "change": 0.34,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 8.88,
+      "change": 0.57,
+      "time": "2026-12-29T18:29:30.000Z"
     },
     "HGLG11": {
-      "price": 147.8,
-      "change": -0.62,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 149.09,
+      "change": 0.87,
+      "time": "2026-12-29T18:27:30.000Z"
     },
     "LVBI11": {
       "price": 102.5,
@@ -17,79 +17,79 @@
       "time": "2026-12-14T21:00:00.000Z"
     },
     "TRXF11": {
-      "price": 47.5,
-      "change": -0.31,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 47.45,
+      "change": -0.11,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "XPML11": {
-      "price": 90.2,
-      "change": -0.91,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 91.54,
+      "change": 1.49,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "KNCR11": {
-      "price": 103.77,
-      "change": -0.32,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 104.07,
+      "change": 0.29,
+      "time": "2026-12-29T18:29:30.000Z"
     },
     "BTLG11": {
-      "price": 97.64,
-      "change": -0.37,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 98.21,
+      "change": 0.58,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "KNRI11": {
-      "price": 154.86,
-      "change": -1.96,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 156.87,
+      "change": 1.3,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "RZTR11": {
-      "price": 67.12,
-      "change": -0.81,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 68.56,
+      "change": 2.15,
+      "time": "2026-12-29T18:29:30.000Z"
     },
     "EGIE3": {
-      "price": 26.04,
-      "change": -0.57,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 26.16,
+      "change": 0.46,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "ALUP11": {
-      "price": 32.35,
-      "change": -0.89,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 32.47,
+      "change": 0.37,
+      "time": "2026-12-29T18:29:30.000Z"
     },
     "BBSE3": {
-      "price": 36.85,
-      "change": 1.63,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 37.31,
+      "change": 1.25,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "ITUB4": {
-      "price": 39.34,
-      "change": 0.28,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 39.33,
+      "change": -0.03,
+      "time": "2026-12-29T18:29:30.000Z"
     },
     "CMIG4": {
-      "price": 10.8,
-      "change": -0.64,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 10.9,
+      "change": 0.93,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "WEGE3": {
-      "price": 47.14,
-      "change": 0.11,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 47.42,
+      "change": 0.59,
+      "time": "2026-12-29T18:28:30.000Z"
     },
     "ITSA4": {
-      "price": 12.86,
-      "change": 0.31,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 12.92,
+      "change": 0.47,
+      "time": "2026-12-29T18:29:30.000Z"
     },
     "PSSA3": {
-      "price": 40.51,
-      "change": 0.47,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 40.89,
+      "change": 0.94,
+      "time": "2026-12-29T18:29:30.000Z"
     },
     "SPXI11": {
-      "price": 58.09,
-      "change": 1.2,
-      "time": "2026-12-28T21:00:00.000Z"
+      "price": 57.67,
+      "change": -0.72,
+      "time": "2026-12-29T18:29:30.000Z"
     }
   },
   "dividends": {
@@ -230,17 +230,17 @@
   },
   "indicators": {
     "MXRF11": {
-      "priceToNav": 0.94683164,
-      "dividendYield12m": 0.1346591,
-      "dividendYield1m": 0.0107954545,
+      "priceToNav": 0.9500595,
+      "dividendYield12m": 0.13420159,
+      "dividendYield1m": 0.010758777,
       "navPerShare": 9.294155,
       "equity": 5271703285.17,
       "asOf": "2026-11-01 00:00:00+00"
     },
     "HGLG11": {
-      "priceToNav": 0.89102894,
-      "dividendYield12m": 0.09111081,
-      "dividendYield1m": 0.007867133,
+      "priceToNav": 0.88551694,
+      "dividendYield12m": 0.09167794,
+      "dividendYield1m": 0.007916103,
       "navPerShare": 166.908161810053,
       "equity": 7799558815.17,
       "asOf": "2026-11-01 00:00:00+00"
@@ -259,5 +259,36 @@
       "date": "2026-10-01"
     }
   },
-  "errors": []
+  "errors": [
+    {
+      "what": "fii/dividends LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/dividends EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "fii/indicators LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/statistics EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "dólar",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "macro",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    }
+  ]
 }
