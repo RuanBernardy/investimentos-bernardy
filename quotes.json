@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-29T18:29:51.322Z",
+  "updatedAt": "2026-12-29T20:37:42.178Z",
   "quotes": {
     "MXRF11": {
-      "price": 8.88,
-      "change": 0.57,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 8.9,
+      "change": 0.79,
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "HGLG11": {
-      "price": 149.09,
-      "change": 0.87,
-      "time": "2026-12-29T18:27:30.000Z"
+      "price": 149.22,
+      "change": 0.96,
+      "time": "2026-12-29T20:35:30.000Z"
     },
     "LVBI11": {
       "price": 102.5,
@@ -17,79 +17,79 @@
       "time": "2026-12-14T21:00:00.000Z"
     },
     "TRXF11": {
-      "price": 47.45,
-      "change": -0.11,
-      "time": "2026-12-29T18:28:30.000Z"
+      "price": 47.25,
+      "change": -0.53,
+      "time": "2026-12-29T20:37:30.000Z"
     },
     "XPML11": {
-      "price": 91.54,
-      "change": 1.49,
-      "time": "2026-12-29T18:28:30.000Z"
+      "price": 91.95,
+      "change": 1.94,
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "KNCR11": {
-      "price": 104.07,
-      "change": 0.29,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 104.35,
+      "change": 0.56,
+      "time": "2026-12-29T20:35:30.000Z"
     },
     "BTLG11": {
-      "price": 98.21,
-      "change": 0.58,
-      "time": "2026-12-29T18:28:30.000Z"
+      "price": 98.43,
+      "change": 0.81,
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "KNRI11": {
-      "price": 156.87,
-      "change": 1.3,
-      "time": "2026-12-29T18:28:30.000Z"
+      "price": 157.36,
+      "change": 1.61,
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "RZTR11": {
-      "price": 68.56,
-      "change": 2.15,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 68.47,
+      "change": 2.01,
+      "time": "2026-12-29T20:37:30.000Z"
     },
     "EGIE3": {
-      "price": 26.16,
-      "change": 0.46,
-      "time": "2026-12-29T18:28:30.000Z"
+      "price": 26.24,
+      "change": 0.77,
+      "time": "2026-12-29T20:35:30.000Z"
     },
     "ALUP11": {
-      "price": 32.47,
-      "change": 0.37,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 32.57,
+      "change": 0.68,
+      "time": "2026-12-29T20:37:30.000Z"
     },
     "BBSE3": {
-      "price": 37.31,
-      "change": 1.25,
-      "time": "2026-12-29T18:28:30.000Z"
+      "price": 37.55,
+      "change": 1.9,
+      "time": "2026-12-29T20:37:30.000Z"
     },
     "ITUB4": {
-      "price": 39.33,
-      "change": -0.03,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 39.39,
+      "change": 0.13,
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "CMIG4": {
-      "price": 10.9,
-      "change": 0.93,
-      "time": "2026-12-29T18:28:30.000Z"
+      "price": 10.92,
+      "change": 1.11,
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "WEGE3": {
       "price": 47.42,
       "change": 0.59,
-      "time": "2026-12-29T18:28:30.000Z"
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "ITSA4": {
-      "price": 12.92,
-      "change": 0.47,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 12.95,
+      "change": 0.7,
+      "time": "2026-12-29T20:36:30.000Z"
     },
     "PSSA3": {
-      "price": 40.89,
-      "change": 0.94,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 40.97,
+      "change": 1.14,
+      "time": "2026-12-29T20:35:30.000Z"
     },
     "SPXI11": {
-      "price": 57.67,
-      "change": -0.72,
-      "time": "2026-12-29T18:29:30.000Z"
+      "price": 57.7,
+      "change": -0.67,
+      "time": "2026-12-29T20:35:30.000Z"
     }
   },
   "dividends": {
@@ -259,36 +259,5 @@
       "date": "2026-10-01"
     }
   },
-  "errors": [
-    {
-      "what": "fii/dividends LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/dividends EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "fii/indicators LVBI11",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "stocks/statistics EGIE3",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "dólar",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    },
-    {
-      "what": "macro",
-      "status": 403,
-      "message": "o seu plano da brapi não inclui este dado"
-    }
-  ]
+  "errors": []
 }
