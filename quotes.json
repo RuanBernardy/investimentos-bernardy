@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T01:13:12.541Z",
+  "updatedAt": "2026-12-31T18:23:34.178Z",
   "quotes": {
     "MXRF11": {
       "price": 8.85,
@@ -96,6 +96,11 @@
     "MXRF11": [
       {
         "rate": 0.095,
+        "paymentDate": "2027-01-15",
+        "label": "RENDIMENTO"
+      },
+      {
+        "rate": 0.095,
         "paymentDate": "2026-12-14",
         "label": "RENDIMENTO"
       },
@@ -161,6 +166,11 @@
       }
     ],
     "HGLG11": [
+      {
+        "rate": 1.17,
+        "paymentDate": "2027-01-15",
+        "label": "RENDIMENTO"
+      },
       {
         "rate": 1.17,
         "paymentDate": "2026-12-14",
@@ -230,17 +240,17 @@
   },
   "indicators": {
     "MXRF11": {
-      "priceToNav": 0.95974296,
-      "dividendYield12m": 0.13284753,
-      "dividendYield1m": 0.010650224,
+      "priceToNav": 0.9522114,
+      "dividendYield12m": 0.1338983,
+      "dividendYield1m": 0.010734463,
       "navPerShare": 9.294155,
       "equity": 5271703285.17,
       "asOf": "2026-11-01 00:00:00+00"
     },
     "HGLG11": {
-      "priceToNav": 0.8970202,
-      "dividendYield12m": 0.09050227,
-      "dividendYield1m": 0.007814587,
+      "priceToNav": 0.8926466,
+      "dividendYield12m": 0.0909457,
+      "dividendYield1m": 0.007852876,
       "navPerShare": 166.908161810053,
       "equity": 7799558815.17,
       "asOf": "2026-11-01 00:00:00+00"
@@ -259,5 +269,36 @@
       "date": "2026-10-01"
     }
   },
-  "errors": []
+  "errors": [
+    {
+      "what": "fii/dividends LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/dividends EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "fii/indicators LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/statistics EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "dólar",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "macro",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    }
+  ]
 }
