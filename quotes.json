@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:30:19.507Z",
+  "updatedAt": "2027-01-01T18:43:49.496Z",
   "quotes": {
     "MXRF11": {
       "price": 8.85,
@@ -158,11 +158,6 @@
         "rate": 0.1,
         "paymentDate": "2026-01-15",
         "label": "RENDIMENTO"
-      },
-      {
-        "rate": 0.1,
-        "paymentDate": "2025-12-12",
-        "label": "RENDIMENTO"
       }
     ],
     "HGLG11": [
@@ -230,11 +225,6 @@
         "rate": 1.1,
         "paymentDate": "2026-01-15",
         "label": "RENDIMENTO"
-      },
-      {
-        "rate": 1.1,
-        "paymentDate": "2025-12-12",
-        "label": "RENDIMENTO"
       }
     ]
   },
@@ -269,5 +259,36 @@
       "date": "2026-10-01"
     }
   },
-  "errors": []
+  "errors": [
+    {
+      "what": "fii/dividends LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/dividends EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "fii/indicators LVBI11",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "stocks/statistics EGIE3",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "dólar",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    },
+    {
+      "what": "macro",
+      "status": 403,
+      "message": "o seu plano da brapi não inclui este dado"
+    }
+  ]
 }
